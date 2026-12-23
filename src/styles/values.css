@@ -284,22 +284,19 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Center Sculptural Orbital XY Lissajous Console — Deeply Recessed Brushed-Aluminum Bay */
+/* Center Sculptural Orbital XY Lissajous Console — Borderless Countersunk Bay (135° Top-Left Key Light) */
 .liss-console {
   inline-size: 100%;
   max-inline-size: 365px;
-  background: linear-gradient(155deg, #9baac4 0%, #bcc7db 38%, #d4ddec 78%, #e3e9f4 100%);
+  background: linear-gradient(135deg, #98a8c4 0%, #b8c5db 32%, #d3dced 72%, #e6ecf7 100%);
   border-radius: var(--r-panel);
-  border-block-start: 2px solid #162344;
-  border-inline-start: 2px solid #22335c;
-  border-inline-end: 2px solid #eef3fb;
-  border-block-end: 2px solid #ffffff;
+  border: none;
   box-shadow:
-    0 0 0 1px rgba(16, 28, 64, 0.34),
-    inset 2px 3px 0 rgba(9, 16, 38, 0.38),
-    inset 4px 8px 14px rgba(8, 15, 36, 0.54),
-    inset 0 16px 30px rgba(10, 18, 42, 0.24),
-    inset -1px -2px 0 rgba(255, 255, 255, 0.82);
+    inset 1px 1px 0 rgba(8, 15, 36, 0.68),
+    inset 4px 6px 12px rgba(9, 17, 40, 0.48),
+    inset 10px 14px 28px rgba(10, 18, 42, 0.22),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.78),
+    1px 1px 0 rgba(255, 255, 255, 0.96);
   padding: 1rem 1.05rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -307,48 +304,37 @@
   justify-content: space-between;
   gap: 0.85rem;
   color: #101e47;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: box-shadow 0.25s ease, background 0.25s ease;
 }
 
 :root[data-polarity='midnight'] .liss-console {
-  background: linear-gradient(155deg, #95a4bf 0%, #b5c1d6 38%, #cdd7e8 78%, #dce3f0 100%);
-  border-block-start-color: #050814;
-  border-inline-start-color: #0d1429;
-  border-inline-end-color: #5b6d91;
-  border-block-end-color: #7488ad;
+  background: linear-gradient(135deg, #8e9eba 0%, #b1bed5 32%, #cbd6e8 72%, #dde4f2 100%);
   box-shadow:
-    0 0 0 1px rgba(164, 186, 224, 0.28),
-    inset 2px 3px 0 rgba(4, 8, 22, 0.62),
-    inset 5px 10px 16px rgba(4, 8, 22, 0.72),
-    inset 0 18px 32px rgba(4, 8, 22, 0.34),
-    inset -1px -2px 0 rgba(255, 255, 255, 0.58);
+    inset 1px 1px 0 rgba(3, 6, 16, 0.92),
+    inset 5px 7px 14px rgba(3, 6, 18, 0.72),
+    inset 12px 16px 30px rgba(4, 8, 22, 0.34),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.6),
+    1px 1px 0 rgba(176, 198, 236, 0.34);
 }
 
 .values-triptych.is-noise .liss-console {
-  background: linear-gradient(155deg, #9e93a4 0%, #bfb5c5 38%, #d6cedc 78%, #e5dfe9 100%);
-  border-block-start: 2px solid #300814;
-  border-inline-start: 2px solid #4a0f20;
-  border-inline-end: 2px solid #f0e8ee;
-  border-block-end: 2px solid #ffffff;
+  background: linear-gradient(135deg, #9d90a2 0%, #bdb2c3 32%, #d5cddb 72%, #e6e0ea 100%);
+  border: none;
   box-shadow:
-    0 0 0 1px rgba(64, 12, 26, 0.38),
-    inset 2px 3px 0 rgba(36, 5, 14, 0.42),
-    inset 4px 8px 14px rgba(42, 6, 16, 0.56),
-    inset 0 16px 30px rgba(42, 6, 16, 0.26),
-    inset -1px -2px 0 rgba(255, 255, 255, 0.78);
+    inset 1px 1px 0 rgba(34, 5, 14, 0.72),
+    inset 4px 6px 12px rgba(40, 6, 16, 0.5),
+    inset 10px 14px 28px rgba(42, 6, 16, 0.24),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.74),
+    1px 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 :root[data-polarity='midnight'] .values-triptych.is-noise .liss-console {
-  border-block-start-color: #120206;
-  border-inline-start-color: #24050e;
-  border-inline-end-color: #7d4757;
-  border-block-end-color: #995a6d;
   box-shadow:
-    0 0 0 1px rgba(255, 130, 156, 0.26),
-    inset 2px 3px 0 rgba(20, 2, 7, 0.65),
-    inset 5px 10px 16px rgba(20, 2, 7, 0.74),
-    inset 0 18px 32px rgba(20, 2, 7, 0.36),
-    inset -1px -2px 0 rgba(255, 255, 255, 0.54);
+    inset 1px 1px 0 rgba(16, 2, 6, 0.94),
+    inset 5px 7px 14px rgba(18, 2, 7, 0.74),
+    inset 12px 16px 30px rgba(20, 2, 7, 0.36),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.54),
+    1px 1px 0 rgba(232, 146, 168, 0.32);
 }
 
 .liss-console-head {

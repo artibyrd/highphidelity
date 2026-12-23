@@ -300,7 +300,19 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
       );
     });
 
-    pbCounter.textContent = `PATCHED: ${Object.keys(pbConn).length} / ${PATCH_TARGETS.length}`;
+    const patchedCount = Object.keys(pbConn).length;
+    pbCounter.textContent = `PATCHED: ${patchedCount} / ${PATCH_TARGETS.length}`;
+
+    const autoBtn = document.getElementById('pb-auto');
+    const unplugBtn = document.getElementById('pb-unplug');
+    const isRewiring = pbGuided || patchedCount < PATCH_TARGETS.length;
+    if (autoBtn) {
+      autoBtn.setAttribute('aria-pressed', String(!isRewiring));
+      autoBtn.textContent = isRewiring ? '↺ Reset Cables' : '◉ Studio Patch';
+    }
+    if (unplugBtn) {
+      unplugBtn.setAttribute('aria-pressed', String(isRewiring));
+    }
 
     const st = FOUNDER_STAGES[pbFocusStage];
     pbHealth = computeStageHealth(pbFocusStage, pbConn);

@@ -26,11 +26,13 @@
             studio yourself.
           </div>
         </div>
-        <div class="rack-actions">
-          <button type="button" class="rack-btn rack-btn--hot" id="pb-unplug">
-            ⚡ Rewire It Yourself
+        <div class="mode-rocker rack-rocker" role="group" aria-label="Patchbay wiring mode">
+          <button type="button" class="mode-btn" id="pb-auto" aria-pressed="true">
+            ◉ Studio Patch
           </button>
-          <button type="button" class="rack-btn rack-btn--cyan" id="pb-auto">Reset Cables</button>
+          <button type="button" class="mode-btn" id="pb-unplug" aria-pressed="false">
+            ⚡ Rewire Mode
+          </button>
         </div>
       </div>
 
