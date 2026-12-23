@@ -286,8 +286,8 @@
   inline-size: 42px;
   block-size: 42px;
   border-radius: 50%;
-  border: 2px solid var(--cyan);
-  background: rgba(247, 194, 68, 0.08);
+  border: 2px solid #ffd15c;
+  background: #141c36;
   color: #ffffff;
   font-weight: 900;
   font-size: 1.15rem;
@@ -295,6 +295,7 @@
   place-items: center;
   flex-shrink: 0;
   margin-block-end: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -395,9 +396,9 @@
   inline-size: 100%;
   padding: 0.52rem 0.2rem;
   border-radius: var(--r-panel);
-  border: 1px solid rgba(247, 194, 68, 0.55);
-  background: rgba(247, 194, 68, 0.12);
-  color: var(--cyan);
+  border: 1px solid #ffd15c;
+  background: #141c36;
+  color: #ffd15c;
   font-family: var(--font-mono);
   font-size: 0.54rem;
   font-weight: 800;
@@ -408,13 +409,13 @@
   align-items: center;
   gap: 0.18rem;
   flex-shrink: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.4);
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
     transform 0.12s ease;
 }
 
 .spine-theme-btn:hover {
-  background: rgba(247, 194, 68, 0.24);
+  background: #1e2c57;
   border-color: #ffffff;
   color: #ffffff;
 }

@@ -119,16 +119,16 @@ export function initJournalRoom(): void {
     x2: '100%',
     y2: '100%',
   });
-  addSvg(pRimGrad, 'stop', { offset: '0%', 'stop-color': '#f5e7c4' });
-  addSvg(pRimGrad, 'stop', { offset: '42%', 'stop-color': '#c7b897' });
-  addSvg(pRimGrad, 'stop', { offset: '100%', 'stop-color': '#4c556e' });
+  addSvg(pRimGrad, 'stop', { offset: '0%', 'stop-color': '#f0f5fc' });
+  addSvg(pRimGrad, 'stop', { offset: '45%', 'stop-color': '#c4cfdf' });
+  addSvg(pRimGrad, 'stop', { offset: '100%', 'stop-color': '#566685' });
   addSvg(baseSvg, 'circle', {
     cx: '185',
     cy: '190',
     r: '174',
-    fill: 'rgba(5,10,26,0.82)',
-    stroke: 'rgba(247,194,68,0.45)',
-    'stroke-width': '1.2',
+    fill: '#0b132b',
+    stroke: '#8a9ab8',
+    'stroke-width': '1.4',
   });
   addSvg(baseSvg, 'circle', {
     cx: '185',
@@ -152,8 +152,8 @@ export function initJournalRoom(): void {
     cy: '190',
     r: '158',
     fill: 'none',
-    stroke: 'rgba(247,194,68,0.55)',
-    'stroke-width': '2',
+    stroke: '#ffd15c',
+    'stroke-width': '1.8',
     'stroke-dasharray': '3 6',
     class: 'lp-rotor',
   });
@@ -187,31 +187,49 @@ export function initJournalRoom(): void {
   });
   const jLblTop = addSvg(lblG, 'text', {
     x: '185',
-    y: '175',
+    y: '165',
     'text-anchor': 'middle',
     fill: '#ffffff',
     'font-family': 'ui-monospace, monospace',
     'font-weight': '800',
-    'font-size': '9',
+    'font-size': '8.5',
     'letter-spacing': '1.4',
   });
   const jLblBot = addSvg(lblG, 'text', {
     x: '185',
-    y: '214',
+    y: '223',
     'text-anchor': 'middle',
     fill: 'rgba(255,255,255,0.92)',
     'font-family': 'ui-monospace, monospace',
     'font-weight': '800',
-    'font-size': '8',
+    'font-size': '7.8',
     'letter-spacing': '1.2',
+  });
+  // Pressed High Phidelity Phi (Φ) center emblem around the spindle
+  addSvg(lblG, 'circle', {
+    cx: '185',
+    cy: '190',
+    r: '11.5',
+    fill: 'none',
+    stroke: '#ffffff',
+    'stroke-width': '2.4',
+  });
+  addSvg(lblG, 'line', {
+    x1: '185',
+    y1: '173',
+    x2: '185',
+    y2: '207',
+    stroke: '#ffffff',
+    'stroke-width': '2.4',
+    'stroke-linecap': 'round',
   });
   addSvg(lblG, 'circle', {
     cx: '185',
     cy: '190',
-    r: '6',
+    r: '4.2',
     fill: '#060b18',
     stroke: '#ffffff',
-    'stroke-width': '1.5',
+    'stroke-width': '1.2',
   });
   // Stationary overhead light reflection wedges
   addSvg(discSvg, 'path', {
@@ -234,16 +252,16 @@ export function initJournalRoom(): void {
   armSvg.setAttribute('class', 'platter-layer tonearm-overlay');
   const aDefs = addSvg(armSvg, 'defs', {});
   const gimbG = addSvg(aDefs, 'radialGradient', { id: 'gimbal-g', cx: '32%', cy: '28%', r: '70%' });
-  addSvg(gimbG, 'stop', { offset: '0%', 'stop-color': '#ede3cc' });
-  addSvg(gimbG, 'stop', { offset: '55%', 'stop-color': '#8c8678' });
-  addSvg(gimbG, 'stop', { offset: '100%', 'stop-color': '#2c2f3b' });
+  addSvg(gimbG, 'stop', { offset: '0%', 'stop-color': '#f0f5fc' });
+  addSvg(gimbG, 'stop', { offset: '55%', 'stop-color': '#9aa8c2' });
+  addSvg(gimbG, 'stop', { offset: '100%', 'stop-color': '#35435e' });
   addSvg(armSvg, 'circle', {
     cx: '338',
     cy: '54',
     r: '26',
-    fill: 'rgba(5,10,26,0.82)',
-    stroke: 'rgba(247,194,68,0.42)',
-    'stroke-width': '1',
+    fill: '#0b132b',
+    stroke: '#8a9ab8',
+    'stroke-width': '1.2',
   });
   addSvg(armSvg, 'circle', { cx: '341', cy: '57', r: '22', fill: 'rgba(0,0,0,0.52)' });
   addSvg(armSvg, 'circle', {
@@ -653,6 +671,27 @@ export function initJournalRoom(): void {
       sl.style.setProperty('--vol-accent', v.accentA);
       const peek = document.createElement('div');
       peek.className = 'crate-disc-peek';
+      const cratePhi = document.createElementNS(SVG_NS, 'svg');
+      cratePhi.setAttribute('viewBox', '0 0 46 28');
+      cratePhi.setAttribute('class', 'crate-disc-phi');
+      cratePhi.setAttribute('aria-hidden', 'true');
+      addSvg(cratePhi, 'circle', {
+        cx: '23',
+        cy: '24',
+        r: '8.5',
+        fill: 'none',
+        stroke: '#ffffff',
+        'stroke-width': '2',
+      });
+      addSvg(cratePhi, 'line', {
+        x1: '23',
+        y1: '10',
+        x2: '23',
+        y2: '28',
+        stroke: '#ffffff',
+        'stroke-width': '2',
+      });
+      peek.appendChild(cratePhi);
       const front = document.createElement('div');
       front.className = 'crate-jacket-front';
       if (v.coverSrc) {
