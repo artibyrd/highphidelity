@@ -1,6 +1,7 @@
 import { COVER_PRESSINGS } from '../data/pressings';
 import { renderGenreAlbumArt } from './pressing-art';
 import { createPressingDeck, formatPressingCounter } from './pressings';
+import { initReleasesRoom } from './releases-controller';
 import {
   ROOMS,
   getTurnDirection,
@@ -18,6 +19,7 @@ import {
   writeStoredScheme,
   type Polarity,
 } from './theme';
+import { initValuesRoom } from './values-controller';
 
 export interface StudioShellHandle {
   getActiveRoom: () => RoomId;
@@ -345,4 +347,23 @@ export function bootStudioShell(): StudioShellHandle | null {
   };
 }
 
-bootStudioShell();
+const shellHandle = bootStudioShell();
+
+if (shellHandle) {
+  initReleasesRoom();
+  const valuesRoom = initValuesRoom();
+
+  const reducedMotionQuery = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+
+  let phase = 0;
+  function tick(): void {
+    phase += reducedMotionQuery?.matches ? 0.002 : 0.028;
+    if (shellHandle && shellHandle.isStudioOpen() && shellHandle.getActiveRoom() === 'values') {
+      valuesRoom?.renderFrame(phase);
+    }
+    window.requestAnimationFrame(tick);
+  }
+  window.requestAnimationFrame(tick);
+}
