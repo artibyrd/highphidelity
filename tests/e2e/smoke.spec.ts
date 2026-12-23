@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('homepage tracer bullet renders cleanly with zero console or page errors', async ({ page }) => {
+test('homepage renders cleanly with zero console or page errors', async ({ page }) => {
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
 
@@ -11,9 +11,10 @@ test('homepage tracer bullet renders cleanly with zero console or page errors', 
     pageErrors.push(err.message);
   });
 
-  await page.goto('/');
+  await page.goto('/?pressing=1');
   await expect(page).toHaveTitle(/High Phidelity/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('High Phidelity');
+  await expect(page.locator('#cover-cat-code')).toContainText('CAT. HP-001');
+  await expect(page.locator('#cover-tagline')).toBeVisible();
 
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);

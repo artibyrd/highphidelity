@@ -1,0 +1,383 @@
+/* =========================================================================
+   FULL-ALBUM SWAP + 8 MUSICAL-GENRE HOMEPAGE PRESSINGS & TYPOGRAPHY
+   ========================================================================= */
+
+.album-sleeve-wrap.is-ejecting {
+  transform: translateX(-84px) rotateY(-22deg) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.22s ease;
+}
+
+.album-sleeve-wrap.is-ejecting .peeking-lp {
+  transform: translateX(-28px) rotate(-14deg);
+}
+
+.album-sleeve-wrap.is-entering-prep {
+  transition: none;
+  transform: translateX(88px) rotateY(18deg) scale(0.93);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.album-sleeve-wrap.is-entering-prep .peeking-lp {
+  transition: none;
+  transform: translateX(-34px) rotate(-18deg);
+}
+
+.jacket-art-layer {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.jacket-art-svg,
+.jacket-art-img {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.jacket-topbar,
+.jacket-hero-slot,
+.jacket-footbar {
+  position: relative;
+  z-index: 2;
+}
+
+.jacket-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jacket-footbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.jacket-hero-slot {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: 0.65rem;
+  inline-size: 100%;
+  text-align: left;
+}
+
+.jacket-hero-inner {
+  max-inline-size: 100%;
+}
+
+.jacket-kicker {
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+}
+
+.jacket-intro {
+  margin: 0.55rem 0 0;
+  font-size: 0.89rem;
+  line-height: 1.48;
+  color: #dbe6fc;
+  max-inline-size: 31ch;
+  text-shadow: 0 1px 10px rgba(4, 8, 22, 0.8);
+}
+
+.genre-pill {
+  display: inline-block;
+  padding: 0.16rem 0.42rem;
+  border-radius: var(--r-panel);
+  border: 1px solid rgba(247, 194, 68, 0.62);
+  background: rgba(8, 12, 28, 0.68);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-block-end: 0.42rem;
+  backdrop-filter: blur(4px);
+}
+
+/* 1. BLUE NOTE JAZZ — Asymmetric TOP-LEFT Reid Miles placement */
+.album-jacket[data-genre='jazz'] {
+  background: linear-gradient(155deg, #1b388c 0%, #0d1c4a 62%, #07102c 100%);
+}
+.album-jacket[data-genre='jazz'] .jacket-hero-slot {
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding-block-start: 0.85rem;
+}
+.album-jacket[data-genre='jazz'] .jacket-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.05rem, 1.15rem + 3vw, 3.1rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+/* 2. MINIMAL SYNTH / TECHNO — Symmetrical DEAD-CENTER Horizon Grid */
+.album-jacket[data-genre='synth'] {
+  background: linear-gradient(180deg, #0b1130 0%, #16245e 52%, #080c21 100%);
+}
+.album-jacket[data-genre='synth'] .jacket-hero-slot {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.album-jacket[data-genre='synth'] .jacket-intro {
+  margin-inline: auto;
+  max-inline-size: 29ch;
+}
+.album-jacket[data-genre='synth'] .jacket-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.62rem, 1rem + 2.2vw, 2.42rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+}
+.album-jacket[data-genre='synth'] .jacket-title span {
+  color: var(--cyan);
+  text-shadow: 0 0 22px rgba(247, 194, 68, 0.58);
+}
+
+/* 3. ECM CHAMBER / CLASSICAL — Quiet Serif Anchored BOTTOM-LEFT */
+.album-jacket[data-genre='classical'] {
+  background: linear-gradient(180deg, #18274a 0%, #0d1429 64%, #080c1a 100%);
+}
+.album-jacket[data-genre='classical'] .jacket-hero-slot {
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-block-end: 0.85rem;
+}
+.album-jacket[data-genre='classical'] .jacket-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.15rem + 2.9vw, 3.05rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+.album-jacket[data-genre='classical'] .jacket-title span {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cyan);
+}
+.album-jacket[data-genre='classical'] .jacket-intro {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+}
+
+/* 4. INDIE PUNK 7" ZINE — Slashed Center-Diagonal Collage */
+.album-jacket[data-genre='punk'] {
+  background: linear-gradient(135deg, #161824 0%, #0d0f1a 55%, #241022 100%);
+}
+.album-jacket[data-genre='punk'] .jacket-hero-slot {
+  justify-content: center;
+  align-items: flex-start;
+  padding-inline-start: 0.25rem;
+}
+.album-jacket[data-genre='punk'] .jacket-title {
+  font-family: Impact, 'Arial Narrow', Haettenschweiler, var(--font-sans);
+  font-size: clamp(1.95rem, 1.1rem + 2.8vw, 2.95rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+  transform: rotate(-2.4deg);
+  transform-origin: left center;
+}
+.album-jacket[data-genre='punk'] .jacket-title span {
+  display: inline-block;
+  background: var(--vermilion);
+  color: #ffffff;
+  padding: 0.05em 0.24em;
+  margin-block-start: 0.08em;
+  transform: rotate(2.1deg);
+}
+.album-jacket[data-genre='punk'] .jacket-intro {
+  margin-inline-start: auto;
+  text-align: right;
+  max-inline-size: 27ch;
+}
+
+/* 5. 70S FUNK & SOUL GROOVE — UPPER-RIGHT Aligned Display */
+.album-jacket[data-genre='funk'] {
+  background: linear-gradient(145deg, #212c66 0%, #1a1840 52%, #3b172c 100%);
+}
+.album-jacket[data-genre='funk'] .jacket-hero-slot {
+  justify-content: flex-start;
+  align-items: flex-end;
+  text-align: right;
+  padding-block-start: 0.7rem;
+}
+.album-jacket[data-genre='funk'] .jacket-intro {
+  margin-inline-start: auto;
+}
+.album-jacket[data-genre='funk'] .jacket-title {
+  font-family: Georgia, 'Palatino Linotype', var(--font-serif);
+  font-size: clamp(1.9rem, 1.1rem + 2.7vw, 2.92rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-shadow: 3px 3px 0 rgba(224, 43, 64, 0.88);
+}
+.album-jacket[data-genre='funk'] .jacket-title span {
+  color: var(--cyan);
+  text-shadow: 3px 3px 0 rgba(12, 16, 40, 0.95);
+}
+
+/* 6. LO-FI / CITY-POP PRESS — Obi-Strip Left + LOWER-RIGHT Whisper Sans */
+.album-jacket[data-genre='lofi'] {
+  background: linear-gradient(180deg, #1e326e 0%, #2b295e 46%, #0c1736 100%);
+}
+.album-jacket[data-genre='lofi'] .jacket-hero-slot {
+  justify-content: flex-end;
+  align-items: flex-end;
+  text-align: right;
+  padding-inline-start: 2.2rem;
+  padding-block-end: 0.7rem;
+}
+.album-jacket[data-genre='lofi'] .jacket-intro {
+  margin-inline-start: auto;
+  max-inline-size: 27ch;
+}
+.album-jacket[data-genre='lofi'] .jacket-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.82rem, 1.05rem + 2.5vw, 2.72rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1.08;
+  text-transform: lowercase;
+}
+.album-jacket[data-genre='lofi'] .jacket-title span {
+  font-weight: 800;
+  color: var(--cyan);
+  letter-spacing: 0.11em;
+}
+
+/* 7. MODULAR KRAUTROCK — Bauhaus Left Signal Column + RIGHT-OFFSET Block */
+.album-jacket[data-genre='krautrock'] {
+  background: linear-gradient(160deg, #1b3070 0%, #101d47 65%, #09122e 100%);
+}
+.album-jacket[data-genre='krautrock'] .jacket-hero-slot {
+  justify-content: center;
+  align-items: flex-start;
+  padding-inline-start: clamp(3.2rem, 11vw, 5.2rem);
+}
+.album-jacket[data-genre='krautrock'] .jacket-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 1rem + 2.4vw, 2.62rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.04;
+  padding-block: 0.35rem;
+  border-block: 1.5px solid rgba(247, 194, 68, 0.65);
+}
+.album-jacket[data-genre='krautrock'] .jacket-title span {
+  color: var(--vermilion);
+}
+.album-jacket[data-genre='krautrock'] .jacket-intro {
+  max-inline-size: 25ch;
+}
+
+/* 8. INDUSTRIAL FORGE EDITION — Centered-Bottom Hollow Gold-Stroke Type */
+.album-jacket[data-genre='industrial'] {
+  background: linear-gradient(165deg, #1c1f2e 0%, #10121c 58%, #211019 100%);
+}
+.album-jacket[data-genre='industrial'] .jacket-hero-slot {
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding-block-end: 0.65rem;
+}
+.album-jacket[data-genre='industrial'] .jacket-intro {
+  margin-inline: auto;
+  max-inline-size: 30ch;
+}
+.album-jacket[data-genre='industrial'] .jacket-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.92rem, 1.1rem + 2.7vw, 2.92rem);
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+}
+.album-jacket[data-genre='industrial'] .jacket-title span {
+  color: transparent;
+  -webkit-text-stroke: 1.6px var(--cyan);
+  letter-spacing: 0.02em;
+}
+
+/* Remix Pressing Bar beneath the Album Sleeve */
+.remix-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  z-index: 3;
+}
+
+.remix-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--r-panel);
+  border: 1.5px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: 3px 5px 0 rgba(10, 16, 38, 0.1), 0 8px 20px rgba(10, 16, 38, 0.09);
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.12s ease,
+    background-color 0.15s ease;
+}
+
+.remix-btn:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+  transform: translateY(-1px);
+}
+
+.remix-btn:active {
+  transform: translateY(1px);
+}
+
+:root[data-polarity='midnight'] .remix-btn {
+  border-color: rgba(247, 194, 68, 0.48);
+  color: var(--cyan);
+  box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.52), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-polarity='midnight'] .remix-btn:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: #1c2033;
+}
+
+.remix-idx {
+  padding: 0.14rem 0.36rem;
+  border-radius: var(--r-panel);
+  background: rgba(36, 72, 189, 0.12);
+  color: var(--cobalt);
+  font-size: 0.56rem;
+}
+
+:root[data-polarity='midnight'] .remix-idx {
+  background: rgba(247, 194, 68, 0.16);
+  color: var(--cyan);
+}

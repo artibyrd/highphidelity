@@ -1,4 +1,8 @@
 ---
+import '../styles/tokens.css';
+import '../styles/shell.css';
+import '../styles/pressings.css';
+
 interface Props {
   title: string;
   description?: string;
@@ -15,6 +19,36 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (() => {
+        try {
+          const mode = new URLSearchParams(window.location.search).get('mode');
+          const stored = window.localStorage.getItem('hp-color-scheme');
+          const prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const polarity =
+            mode === 'midnight'
+              ? 'midnight'
+              : mode === 'cream'
+                ? 'cream'
+                : stored === 'dark'
+                  ? 'midnight'
+                  : stored === 'light'
+                    ? 'cream'
+                    : prefersDark
+                      ? 'midnight'
+                      : 'cream';
+          document.documentElement.setAttribute('data-polarity', polarity);
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) {
+            meta.setAttribute('content', polarity === 'midnight' ? 'dark' : 'light');
+          }
+        } catch {
+          // Fallback to CSS prefers-color-scheme
+        }
+      })();
+    </script>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>

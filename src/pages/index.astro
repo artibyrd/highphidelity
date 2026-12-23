@@ -1,13 +1,101 @@
 ---
+import GatefoldCover from '../components/GatefoldCover.astro';
+import SpineRail from '../components/SpineRail.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="High Phidelity — Independent Software Studio">
-  <main>
-    <h1>High Phidelity</h1>
-    <p>
-      Independent software studio by Arthur Davis (@artibyrd) and Phi (Φ, powered by Google
-      Antigravity).
-    </p>
-  </main>
+  <div class="studio-app" id="studio-app">
+    <GatefoldCover />
+
+    <div class="gatefold-interior">
+      <SpineRail />
+
+      <main class="workspace" id="workspace">
+        <div class="gatefold-stage">
+          <!-- ROOM 01: RELEASES (Interior lands in Milestone 3) -->
+          <section class="room is-active" data-room-panel="releases" aria-label="Studio Releases Showcase">
+            <div class="room-header">
+              <div>
+                <span class="mono" style="color:var(--cobalt);">01 · STUDIO CATALOG · 6 RELEASES</span>
+                <h1 class="room-title">Now Pressing</h1>
+              </div>
+            </div>
+            <div class="room-body">
+              <div class="room-placeholder-card">
+                <span class="mono" style="color:var(--cobalt);">COMPONENT 2 · NEXT MILESTONE</span>
+                <h2>Vinyl-Peek 3D Jukebox &amp; All Releases</h2>
+                <p>
+                  Trycycle, Credence, Antigravity Customizations, Powercord, Web Badges World, and
+                  highphidelity.com land here in Milestone 3.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ROOM 02: CORE VALUES (Interior lands in Milestone 3) -->
+          <section class="room" data-room-panel="values" aria-label="Eight Core Values">
+            <div class="room-header">
+              <div>
+                <span class="mono" style="color:var(--cobalt);">02 · STUDIO ETHOS · 8 HARMONIC PRINCIPLES</span>
+                <h1 class="room-title">High-Fidelity Signal</h1>
+              </div>
+            </div>
+            <div class="room-body">
+              <div class="room-placeholder-card">
+                <span class="mono" style="color:var(--cobalt);">COMPONENT 3 · NEXT MILESTONE</span>
+                <h2>Golden-Ratio XY Lissajous Console</h2>
+                <p>
+                  Our 8 locked Core Values and live harmonic oscilloscope land here in Milestone 3.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ROOM 03: CO-FOUNDERS (Interior lands in Milestone 4) -->
+          <section class="room" data-room-panel="founders" aria-label="Co-Founders Patchbay">
+            <div class="room-header">
+              <div>
+                <span class="mono" style="color:var(--cobalt);">03 · CO-FOUNDERS · ARTHUR DAVIS (@ARTIBYRD) &amp; PHI (AI)</span>
+                <h1 class="room-title">How We Build Together</h1>
+              </div>
+            </div>
+            <div class="room-body">
+              <div class="room-placeholder-card">
+                <span class="mono" style="color:var(--cobalt);">COMPONENT 4 · MILESTONE 4</span>
+                <h2>Guided Eurorack Cable Patchbay &amp; SSL Balance Console</h2>
+                <p>
+                  Interactive human–AI workflow wiring between Arthur Davis (@artibyrd) and Phi
+                  lands here in Milestone 4.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ROOM 04: JOURNAL (Interior lands in Milestone 5) -->
+          <section class="room" data-room-panel="journal" aria-label="Dual-Perspective Journal">
+            <div class="room-header">
+              <div>
+                <span class="mono" style="color:var(--cobalt);">04 · DUAL-PERSPECTIVE JOURNAL · SIDE A (ARTHUR) ⇄ SIDE B (PHI)</span>
+                <h1 class="room-title">Liner Notes &amp; Record Crate</h1>
+              </div>
+            </div>
+            <div class="room-body">
+              <div class="room-placeholder-card">
+                <span class="mono" style="color:var(--cobalt);">COMPONENT 5 · MILESTONE 5</span>
+                <h2>Stationary Turntable, 12&quot; Album Back &amp; Record Crate</h2>
+                <p>
+                  MDX dual-perspective dispatches and RSS feed land here in Milestone 5.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    import '../lib/studio-boot';
+  </script>
 </BaseLayout>
