@@ -176,33 +176,33 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
       addSvg(pbSvg, 'path', {
         d,
         fill: 'none',
-        stroke: 'rgba(4, 10, 28, 0.45)',
-        'stroke-width': focus ? '8.5' : '6',
+        stroke: 'rgba(10, 18, 42, 0.62)',
+        'stroke-width': focus ? '8' : '6.2',
         'stroke-linecap': 'round',
-        transform: 'translate(0 3)',
+        transform: 'translate(0 2)',
+      });
+      addSvg(pbSvg, 'path', {
+        d,
+        fill: 'none',
+        stroke: '#101a38',
+        'stroke-width': focus ? '6.4' : '5',
+        'stroke-linecap': 'round',
       });
       addSvg(pbSvg, 'path', {
         d,
         fill: 'none',
         stroke: col,
-        'stroke-width': focus ? '5.2' : '3.8',
-        'stroke-opacity': focus ? '1' : '0.94',
+        'stroke-width': focus ? '4.4' : '3.4',
+        'stroke-opacity': '1',
         'stroke-linecap': 'round',
         'data-cable': `${sId}->${tId}`,
-      });
-      addSvg(pbSvg, 'path', {
-        d,
-        fill: 'none',
-        stroke: 'rgba(255, 255, 255, 0.42)',
-        'stroke-width': focus ? '1.4' : '1',
-        'stroke-linecap': 'round',
       });
       if (focus) {
         addSvg(pbSvg, 'path', {
           d,
           fill: 'none',
           stroke: '#ffffff',
-          'stroke-width': '2.2',
+          'stroke-width': '2',
           class: 'cable-pulse',
         });
       }
@@ -212,8 +212,8 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
           cy: pt.y.toFixed(1),
           r: focus ? '4.8' : '4',
           fill: col,
-          stroke: '#ffffff',
-          'stroke-width': '1.2',
+          stroke: '#101a38',
+          'stroke-width': '1.5',
         });
       }
     }
