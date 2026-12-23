@@ -1,6 +1,7 @@
 ---
 import GatefoldCover from '../components/GatefoldCover.astro';
 import RoomFounders from '../components/RoomFounders.astro';
+import RoomJournal from '../components/RoomJournal.astro';
 import RoomReleases from '../components/RoomReleases.astro';
 import RoomValues from '../components/RoomValues.astro';
 import SpineRail from '../components/SpineRail.astro';
@@ -19,25 +20,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <RoomReleases />
           <RoomValues />
           <RoomFounders />
-
-          <!-- ROOM 04: JOURNAL (Interior lands in Milestone 5) -->
-          <section class="room" data-room-panel="journal" aria-label="Dual-Perspective Journal">
-            <div class="room-header">
-              <div>
-                <span class="mono" style="color:var(--cobalt);">04 · DUAL-PERSPECTIVE JOURNAL · SIDE A (ARTHUR) ⇄ SIDE B (PHI)</span>
-                <h1 class="room-title">Liner Notes &amp; Record Crate</h1>
-              </div>
-            </div>
-            <div class="room-body">
-              <div class="room-placeholder-card">
-                <span class="mono" style="color:var(--cobalt);">COMPONENT 5 · MILESTONE 5</span>
-                <h2>Stationary Turntable, 12&quot; Album Back &amp; Record Crate</h2>
-                <p>
-                  MDX dual-perspective dispatches and RSS feed land here in Milestone 5.
-                </p>
-              </div>
-            </div>
-          </section>
+          <RoomJournal />
         </div>
       </main>
     </div>

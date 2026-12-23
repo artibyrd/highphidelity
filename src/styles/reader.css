@@ -1,0 +1,212 @@
+/* =========================================================================
+   CANONICAL LONG-FORM MDX ARTICLE READER (/journal/[slug]/)
+   ========================================================================= */
+
+.reader-page {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(0.75rem, 2.5vw, 1.8rem) clamp(0.75rem, 3vw, 2rem) 4rem;
+}
+
+.reader-progress-track {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 80;
+  block-size: 4px;
+  background: rgba(128, 150, 190, 0.2);
+}
+
+.reader-progress-fill {
+  block-size: 100%;
+  inline-size: 0%;
+  background: linear-gradient(90deg, var(--cobalt), var(--vermilion));
+  transition: width 0.08s linear;
+}
+
+.reader-progress-fill.is-phi {
+  background: linear-gradient(90deg, var(--cyan), var(--vermilion));
+}
+
+.reader-sheet {
+  inline-size: 100%;
+  max-inline-size: 860px;
+  background: var(--card-bg);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-panel);
+  box-shadow: var(--sh-card);
+  overflow: hidden;
+}
+
+.reader-sheet.is-phi {
+  background: linear-gradient(160deg, #14192b 0%, #0b0e19 100%);
+  color: #edf2ff;
+  border: 1.5px solid rgba(247, 194, 68, 0.45);
+  box-shadow:
+    6px 10px 0 rgba(0, 0, 0, 0.48),
+    14px 28px 64px rgba(0, 0, 0, 0.56);
+}
+
+.reader-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  border-block-end: 1.5px solid rgba(128, 150, 190, 0.24);
+}
+
+.reader-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.reader-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--r-panel);
+  border: 1.5px solid rgba(128, 150, 190, 0.42);
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.reader-nav-btn:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.reader-nav-btn--partner {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.reader-sheet.is-phi .reader-nav-btn--partner {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.reader-body {
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 5vw, 4rem) 3.5rem;
+}
+
+.reader-article {
+  max-inline-size: 64ch;
+  margin-inline: auto;
+}
+
+.reader-title {
+  margin: 0.5rem 0 0.75rem;
+  font-size: clamp(1.8rem, 1.15rem + 2.4vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.reader-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.1rem;
+  align-items: center;
+  padding-block: 0.85rem;
+  margin-block-end: 1.75rem;
+  border-block: 1px solid rgba(128, 150, 190, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reader-prose :global(p) {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 0.96rem + 0.35vw, 1.18rem);
+  line-height: 1.78;
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+  opacity: 0.92;
+}
+
+.reader-sheet.is-phi .reader-prose :global(p) {
+  color: #dce5f8;
+}
+
+.reader-prose :global(h2),
+.reader-prose :global(h3) {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 2rem 0 0.75rem;
+}
+
+.reader-prose :global(blockquote) {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.25rem;
+  border-inline-start: 4px solid var(--vermilion);
+  background: rgba(224, 43, 64, 0.08);
+  border-radius: 0 var(--r-panel) var(--r-panel) 0;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.reader-prose :global(blockquote p) {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.reader-prose :global(code) {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.12em 0.36em;
+  border-radius: 2px;
+  background: rgba(128, 150, 190, 0.16);
+}
+
+.reader-prose :global(pre) {
+  padding: 1rem 1.15rem;
+  border-radius: var(--r-panel);
+  overflow-x: auto;
+  border: 1px solid rgba(128, 150, 190, 0.25);
+  margin: 1.4rem 0;
+}
+
+.reader-prose :global(pre code) {
+  background: transparent;
+  padding: 0;
+}
+
+.reader-prose :global(ul),
+.reader-prose :global(ol) {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.72;
+  padding-inline-start: 1.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.reader-footer-bar {
+  margin-block-start: 2.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1.5px solid rgba(128, 150, 190, 0.28);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

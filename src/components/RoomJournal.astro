@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import { JOURNAL_VOLUMES } from '../data/volumes';
+import { groupTracksIntoVolumes, type JournalTrack } from '../lib/journal';
+
+const entries = await getCollection('journal');
+const tracks: JournalTrack[] = entries.map((entry) => ({
+  slug: entry.id,
+  code: entry.data.code,
+  side: entry.data.side,
+  author: entry.data.author,
+  volumeId: entry.data.volumeId,
+  dateLabel: entry.data.dateLabel,
+  publishedAt: entry.data.publishedAt.toISOString().slice(0, 10),
+  readTime: entry.data.readTime,
+  category: entry.data.category,
+  pairedSlug: entry.data.pairedSlug,
+  title: entry.data.title,
+  intro: entry.data.intro,
+}));
+
+const volumes = groupTracksIntoVolumes(JOURNAL_VOLUMES, tracks);
+const totalDispatches = tracks.length;
+const serializedCatalog = JSON.stringify(volumes).replace(/</g, '\\u003c');
+---
+
+<section class="room" data-room-panel="journal" aria-label="Dual-Perspective Journal">
+  <div class="room-header">
+    <div>
+      <span class="mono" style="color:var(--cobalt);">
+        04 · DUAL-PERSPECTIVE JOURNAL · SIDE A (ARTHUR) ⇄ SIDE B (PHI)
+      </span>
+      <h1 class="room-title">Liner Notes &amp; Record Crate</h1>
+    </div>
+    <div class="j-header-controls">
+      <a class="journal-rss-link" href="/rss.xml" title="Subscribe to High Phidelity Journal RSS">
+        RSS ↗
+      </a>
+      <div class="mode-rocker" role="group" aria-label="Switch between Now Spinning and Dig the Crate">
+        <button type="button" class="mode-btn" id="j-mode-spin" aria-pressed="true">
+          ◉ Now Spinning
+        </button>
+        <button type="button" class="mode-btn" id="j-mode-crate" aria-pressed="false">
+          ▤ Dig Crate ({totalDispatches})
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="room-body" id="j-room-body">
+    <div id="j-mount"></div>
+  </div>
+
+  <script type="application/json" id="journal-catalog-data" set:html={serializedCatalog}></script>
+</section>

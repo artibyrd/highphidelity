@@ -5,16 +5,23 @@ import '../styles/pressings.css';
 import '../styles/releases.css';
 import '../styles/values.css';
 import '../styles/founders.css';
+import '../styles/journal.css';
 
 interface Props {
   title: string;
   description?: string;
+  ogType?: 'website' | 'article';
+  canonicalPath?: string;
 }
 
 const {
   title,
   description = 'High Phidelity — independent software studio by Arthur Davis (@artibyrd) and Phi (powered by Google Antigravity).',
+  ogType = 'website',
+  canonicalPath = '/',
 } = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://highphidelity.com').toString();
 ---
 
 <!doctype html>
@@ -53,6 +60,17 @@ const {
       })();
     </script>
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="High Phidelity Journal RSS"
+      href="/rss.xml"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
