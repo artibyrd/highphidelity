@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Astro build output
+dist/
+.astro/
+
+# Testing artifacts
+coverage/
+playwright-report/
+test-results/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Environment & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
