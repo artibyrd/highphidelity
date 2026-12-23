@@ -12,17 +12,41 @@ function addSvg(parent: SVGElement, tag: string, attrs: Record<string, string>):
   return el;
 }
 
-function buildProjectCoverNode(p: StudioRelease): HTMLElement | SVGSVGElement {
-  if (p.coverSrc) {
+function buildProjectCoverNode(
+  p: StudioRelease,
+  coverSrc?: string,
+  showPlate = false,
+): HTMLElement | SVGSVGElement {
+  const src = coverSrc ?? p.coverSrc;
+  if (src) {
+    const wrap = document.createElement('div');
+    wrap.className = 'peek-cover-art';
+
     const img = document.createElement('img');
-    img.src = p.coverSrc;
+    img.src = src;
     img.alt = `${p.name} album cover`;
-    img.width = 320;
-    img.height = 320;
+    img.width = 640;
+    img.height = 640;
     img.loading = 'lazy';
     img.decoding = 'async';
     img.className = 'peek-cover-img';
-    return img;
+    wrap.appendChild(img);
+
+    if (showPlate) {
+      const plate = document.createElement('div');
+      plate.className = 'peek-cover-plate';
+      const cat = document.createElement('span');
+      cat.className = 'mono';
+      cat.style.color = p.acc;
+      cat.textContent = `CAT. HP-${p.num} // ${p.cat}`;
+      const name = document.createElement('div');
+      name.className = 'peek-cover-name';
+      name.textContent = p.name;
+      plate.append(cat, name);
+      wrap.appendChild(plate);
+    }
+
+    return wrap;
   }
 
   const svg = document.createElementNS(SVG_NS, 'svg');
@@ -194,6 +218,16 @@ export function initReleasesRoom(): void {
   const modeAllBtn = relModeAll;
   const roomBody = relRoomBody;
 
+  let releaseCovers: Record<string, string> = {};
+  const releaseCoversEl = document.getElementById('release-covers-data');
+  if (releaseCoversEl?.textContent) {
+    try {
+      releaseCovers = JSON.parse(releaseCoversEl.textContent) as Record<string, string>;
+    } catch {
+      releaseCovers = {};
+    }
+  }
+
   let jukeIdx = 0;
   let relFilter = 'all';
   const jukeSlotEls: HTMLDivElement[] = [];
@@ -234,7 +268,7 @@ export function initReleasesRoom(): void {
     btn.type = 'button';
     btn.className = 'peek-cover-btn';
     btn.setAttribute('aria-label', `Select ${p.name}`);
-    btn.appendChild(buildProjectCoverNode(p));
+    btn.appendChild(buildProjectCoverNode(p, releaseCovers[p.id], true));
     btn.addEventListener('click', () => {
       jukeIdx = idx;
       renderJukebox();
@@ -310,7 +344,7 @@ export function initReleasesRoom(): void {
 
       const thumb = document.createElement('div');
       thumb.className = 'rel-card-thumb';
-      thumb.appendChild(buildProjectCoverNode(p));
+      thumb.appendChild(buildProjectCoverNode(p, releaseCovers[p.id], false));
 
       const meta = document.createElement('div');
       const kicker = document.createElement('span');

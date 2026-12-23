@@ -1,5 +1,9 @@
 ---
 import { RELEASES } from '../data/releases';
+import { getOptimizedReleaseCovers } from '../lib/cover-assets';
+
+const releaseCovers = await getOptimizedReleaseCovers();
+const serializedReleaseCovers = JSON.stringify(releaseCovers).replace(/</g, '\\u003c');
 ---
 
 <section class="room is-active" data-room-panel="releases" aria-label="Studio Releases Showcase">
@@ -44,4 +48,5 @@ import { RELEASES } from '../data/releases';
       <div class="all-releases-grid" id="rel-all-grid"></div>
     </div>
   </div>
+  <script type="application/json" id="release-covers-data" set:html={serializedReleaseCovers}></script>
 </section>

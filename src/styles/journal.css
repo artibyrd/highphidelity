@@ -616,6 +616,7 @@
   position: relative;
   z-index: 2;
   aspect-ratio: 1 / 1;
+  overflow: hidden;
   background:
     radial-gradient(
       circle at 82% 24%,
@@ -635,6 +636,34 @@
   justify-content: space-between;
   gap: 0.6rem;
   transition: transform 0.22s ease;
+}
+
+.crate-cover-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.crate-jacket-front.has-cover-art {
+  padding: 0;
+  box-shadow: 5px 10px 22px rgba(0, 0, 0, 0.6);
+}
+
+.crate-jacket-front.has-cover-art .crate-vol-top {
+  position: relative;
+  z-index: 1;
+  padding: 0.68rem 0.78rem 0.6rem;
+  background: linear-gradient(180deg, rgba(252, 248, 239, 0.94) 0%, rgba(252, 248, 239, 0.78) 78%, rgba(252, 248, 239, 0) 100%);
+}
+
+.crate-jacket-front.has-cover-art .crate-vol-foot {
+  position: relative;
+  z-index: 1;
+  padding: 0.52rem 0.78rem 0.62rem;
+  background: linear-gradient(0deg, rgba(252, 248, 239, 0.96) 0%, rgba(252, 248, 239, 0.84) 72%, rgba(252, 248, 239, 0) 100%);
 }
 
 .crate-sleeve:hover .crate-jacket-front {

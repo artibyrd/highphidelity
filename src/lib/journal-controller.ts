@@ -656,11 +656,20 @@ export function initJournalRoom(): void {
       const front = document.createElement('div');
       front.className = 'crate-jacket-front';
       if (v.coverSrc) {
-        front.style.backgroundImage = `linear-gradient(180deg, rgba(252,248,239,0.78), rgba(252,248,239,0.92)), url(${v.coverSrc})`;
-        front.style.backgroundSize = 'cover';
+        front.classList.add('has-cover-art');
+        const img = document.createElement('img');
+        img.src = v.coverSrc;
+        img.alt = `${v.title} LP sleeve artwork`;
+        img.width = 560;
+        img.height = 560;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.className = 'crate-cover-img';
+        front.appendChild(img);
       }
 
       const top = document.createElement('div');
+      top.className = 'crate-vol-top';
       const k = document.createElement('span');
       k.className = 'mono';
       k.style.color = 'var(--cobalt)';

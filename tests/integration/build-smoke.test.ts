@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -81,5 +81,19 @@ describe('static build, MDX journal routes, and RSS seam', () => {
     expect(xml).toContain('https://highphidelity.com/journal/life-as-the-silicon-cofounder/');
     expect(xml).toContain('Arthur Davis (@artibyrd)');
     expect(xml).toContain('Phi (Φ · AI Co-Founder)');
+  });
+
+  it('optimizes all 17 bespoke album covers into WebP assets strictly under 100 KB each', () => {
+    const astroAssetsDir = path.join(DIST_DIR, '_astro');
+    expect(existsSync(astroAssetsDir)).toBe(true);
+
+    const webpFiles = readdirSync(astroAssetsDir).filter((f) => f.endsWith('.webp'));
+    expect(webpFiles.length).toBeGreaterThanOrEqual(17);
+
+    const MAX_COVER_BYTES = 100 * 1024;
+    for (const file of webpFiles) {
+      const size = statSync(path.join(astroAssetsDir, file)).size;
+      expect(size, `${file} exceeded 100 KB budget (${size} bytes)`).toBeLessThan(MAX_COVER_BYTES);
+    }
   });
 });

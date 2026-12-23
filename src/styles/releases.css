@@ -161,11 +161,36 @@
   box-shadow: 0 0 0 1.5px rgba(247, 194, 68, 0.48), 10px 22px 48px rgba(0, 0, 0, 0.8);
 }
 
+.peek-cover-art {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
 .peek-cover-img {
   inline-size: 100%;
   block-size: 100%;
   display: block;
   object-fit: cover;
+}
+
+.peek-cover-plate {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 1.35rem 0.85rem 0.68rem;
+  text-align: left;
+  background: linear-gradient(180deg, rgba(6, 10, 24, 0) 0%, rgba(6, 10, 24, 0.82) 52%, rgba(6, 10, 24, 0.94) 100%);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.peek-cover-name {
+  margin-block-start: 0.14rem;
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .floor-glow {
