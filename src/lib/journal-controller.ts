@@ -358,7 +358,7 @@ export function initJournalRoom(): void {
 
     quickBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === jVolIdx)));
     pSideLbl.textContent = jSideB ? 'SIDE B · PHI (AI)' : 'SIDE A · ARTHUR';
-    pSideLbl.style.color = jSideB ? 'var(--vermilion)' : 'var(--cyan)';
+    pSideLbl.classList.toggle('is-side-b', jSideB);
     jLabelCircle.setAttribute('fill', jSideB ? vol.accentB : vol.accentA);
     jLblTop.textContent = jSideB ? 'SIDE B' : 'SIDE A';
     jLblBot.textContent = jSideB ? 'PHI (AI)' : 'ARTHUR';

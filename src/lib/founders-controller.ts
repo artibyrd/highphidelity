@@ -84,6 +84,7 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
   let pbFocusStage = 1;
   let pbGuided = false;
   let pbHoverId: string | null = null;
+  let pbHoverStage: number | null = null;
   let pbBaseMsg = {
     badge: 'STUDIO SIGNAL',
     tone: 'win',
@@ -114,17 +115,31 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
     renderLcd(badge, tone, text);
   }
 
+  function renderStageHoverLcd(stageIdx: number): void {
+    const st = FOUNDER_STAGES[stageIdx];
+    if (!st) return;
+    renderLcd(
+      `STAGE ${st.num} · ${st.name.toUpperCase()}`,
+      'normal',
+      `Arthur ${st.humanPct}% / Phi ${st.aiPct}% — ${st.hHead} + ${st.aHead}. Click to inspect balance below.`,
+    );
+  }
+
   function inspectJack(item: PatchSource | PatchTarget, hoverKey: string): void {
+    if (pbHoverId === hoverKey) return;
     pbHoverId = hoverKey;
     const tone = item.ring === 'gate' ? 'gate' : item.ring === 'human' ? 'human' : 'ai';
     renderLcd(item.badge, tone, item.info);
-    drawPbCables();
   }
 
   function clearInspect(): void {
+    if (pbHoverId === null) return;
     pbHoverId = null;
-    renderLcd(pbBaseMsg.badge, pbBaseMsg.tone, pbBaseMsg.text);
-    drawPbCables();
+    if (pbHoverStage !== null) {
+      renderStageHoverLcd(pbHoverStage);
+    } else {
+      renderLcd(pbBaseMsg.badge, pbBaseMsg.tone, pbBaseMsg.text);
+    }
   }
 
   /* 3D-Transform-Invariant local coordinates inside pbBoard */
@@ -159,15 +174,13 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
 
       const p1 = localCenterInBoard(srcBtn);
       const p2 = localCenterInBoard(tgtBtn);
-      const focus = tgt.stageIdx === pbFocusStage || pbHoverId === sId || pbHoverId === tId;
+      const focus = tgt.stageIdx === pbFocusStage;
       const col =
-        pbHoverId === sId || pbHoverId === tId
-          ? '#ffffff'
-          : src.ring === 'gate'
-            ? cGate
-            : src.owner === 'human'
-              ? cHuman
-              : cAi;
+        src.ring === 'gate'
+          ? cGate
+          : src.owner === 'human'
+            ? cHuman
+            : cAi;
 
       const mx = (p1.x + p2.x) / 2;
       const my = Math.max(p1.y, p2.y) + Math.max(38, Math.abs(p2.x - p1.x) * 0.2 + 34) * 0.3;
@@ -394,15 +407,13 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
       refreshPb();
     });
     bay.addEventListener('mouseenter', () => {
+      pbHoverStage = idx;
       if (!pbHoverId) {
-        renderLcd(
-          `STAGE ${st.num} · ${st.name.toUpperCase()}`,
-          'normal',
-          `Arthur ${st.humanPct}% / Phi ${st.aiPct}% — ${st.hHead} + ${st.aHead}. Click to inspect balance below.`,
-        );
+        renderStageHoverLcd(idx);
       }
     });
     bay.addEventListener('mouseleave', () => {
+      if (pbHoverStage === idx) pbHoverStage = null;
       if (!pbHoverId) renderLcd(pbBaseMsg.badge, pbBaseMsg.tone, pbBaseMsg.text);
     });
 

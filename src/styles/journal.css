@@ -39,19 +39,23 @@
   }
 }
 
+/* Satin Silver-Aluminum Turntable Plinth housing Deep Cobalt Platter Well */
 .turntable-plinth {
   inline-size: 100%;
   max-inline-size: 352px;
   border-radius: var(--r-panel);
-  background: #2244b3;
-  border: 1.5px solid var(--panel-stroke);
-  border-block-start: 2.5px solid var(--cyan);
-  box-shadow: var(--sh-panel);
-  padding: 0.72rem 0.85rem;
+  background: #cfd7e6;
+  border: 1.5px solid #9aa8c2;
+  border-block-start: 3px solid #2244b3;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    4px 8px 0 rgba(12, 18, 42, 0.16),
+    10px 20px 38px rgba(12, 18, 42, 0.22);
+  padding: 0.75rem 0.88rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #ffffff;
+  color: #102052;
   user-select: none;
 }
 
@@ -61,23 +65,29 @@
   align-items: center;
   gap: 0.4rem;
   padding-block-end: 0.48rem;
-  border-block-end: 1px solid rgba(247, 194, 68, 0.4);
+  border-block-end: 1.5px solid rgba(18, 36, 89, 0.2);
 }
 
-/* Satin Silver-Aluminum Turntable Top Deck Plate — matches Page 2 & 3 Hardware */
+#j-side-label {
+  color: #102052;
+}
+
+#j-side-label.is-side-b {
+  color: #b5192b;
+}
+
 .platter-stage {
   position: relative;
   inline-size: 100%;
   aspect-ratio: 1 / 1;
   perspective: 1100px;
   margin-block: 0.48rem;
-  background: #cfd7e6;
-  border: 1.5px solid #9aa8c2;
+  background: #172e78;
+  border: 2px solid #0e1c4d;
   border-radius: var(--r-panel);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.82),
-    inset 0 -2px 6px rgba(14, 24, 54, 0.22),
-    0 4px 12px rgba(6, 12, 34, 0.35);
+    inset 0 6px 14px rgba(4, 10, 28, 0.62),
+    0 1px 0 rgba(255, 255, 255, 0.78);
 }
 
 .platter-layer {
@@ -158,21 +168,21 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.45rem;
-  padding-block-start: 0.42rem;
-  border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+  padding-block-start: 0.48rem;
+  border-block-start: 1.5px solid rgba(18, 36, 89, 0.18);
 }
 
 .plinth-btn,
 .plinth-vol-pill {
   border-radius: var(--r-panel);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  border: 1px solid #0e1a3d;
   font-family: var(--font-mono);
   font-weight: 800;
   text-transform: uppercase;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
     0 2px 0 #070d24,
-    2px 4px 8px rgba(0, 0, 0, 0.42);
+    0 3px 6px rgba(10, 18, 42, 0.26);
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease,
     box-shadow 0.15s ease;
 }
@@ -182,9 +192,9 @@
   border-color: var(--cyan);
   transform: translateY(-1px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
     0 3px 0 #070d24,
-    3px 6px 12px rgba(0, 0, 0, 0.48);
+    0 5px 10px rgba(10, 18, 42, 0.32);
 }
 
 .plinth-btn:active,
@@ -198,8 +208,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  padding: 0.42rem 0.6rem;
-  background: rgba(255, 255, 255, 0.06);
+  padding: 0.44rem 0.6rem;
+  background: #172e78;
   color: #ffffff;
   font-size: 0.6rem;
   letter-spacing: 0.07em;
@@ -207,12 +217,12 @@
 }
 
 .plinth-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: #2244b3;
 }
 
 .plinth-btn--hot {
   background: var(--vermilion);
-  border-color: var(--vermilion);
+  border-color: #9e1526;
 }
 
 .plinth-btn--hot:hover {
@@ -226,17 +236,17 @@
 }
 
 .plinth-vol-pill {
-  padding: 0.18rem 0.42rem;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--obsidian-muted);
+  padding: 0.18rem 0.44rem;
+  background: #172e78;
+  color: #dbe7ff;
   font-size: 0.56rem;
   letter-spacing: 0.06em;
 }
 
 .plinth-vol-pill[aria-selected='true'] {
   background: var(--cyan);
-  border-color: var(--cyan);
-  color: var(--obsidian);
+  border-color: #9a6d08;
+  color: #0d1429;
 }
 
 /* 12" Album Back Cover (Cream Side A / Obsidian Side B) */

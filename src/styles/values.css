@@ -284,33 +284,36 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Center Sculptural Orbital XY Lissajous Console (Crisp Hairline Strokes) */
+/* Center Sculptural Orbital XY Lissajous Console — Satin Silver Chassis + Cobalt/Crimson Bezel */
 .liss-console {
   inline-size: 100%;
   max-inline-size: 365px;
-  background: #2244b3;
+  background: #cfd7e6;
   border-radius: var(--r-panel);
-  border: 1.5px solid var(--panel-stroke);
-  border-block-start: 2.5px solid var(--cyan);
-  box-shadow: var(--sh-panel);
+  border: 1.5px solid #9aa8c2;
+  border-block-start: 3px solid #2244b3;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    4px 8px 0 rgba(12, 18, 42, 0.16),
+    10px 20px 38px rgba(12, 18, 42, 0.22);
   padding: 1rem 1rem 1.1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  color: #ffffff;
+  color: #101e47;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .values-triptych.is-noise .liss-console {
-  background: #6b1329;
-  border: 1.5px solid rgba(255, 94, 120, 0.85);
-  border-block-start: 2.5px solid #ff7085;
+  background: #cfd7e6;
+  border: 1.5px solid #9aa8c2;
+  border-block-start: 3px solid #c81e3a;
   box-shadow:
-    6px 10px 0 rgba(80, 10, 26, 0.28),
-    12px 24px 48px rgba(220, 40, 60, 0.32),
-    inset 0 1px 0 rgba(255, 175, 190, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    5px 9px 0 rgba(80, 10, 26, 0.22),
+    12px 24px 44px rgba(180, 24, 52, 0.24);
 }
 
 .liss-console-head {
@@ -318,34 +321,54 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-block-end: 0.42rem;
-  border-block-end: 1px solid rgba(247, 194, 68, 0.36);
+  padding-block-end: 0.45rem;
+  border-block-end: 1.5px solid rgba(18, 36, 89, 0.2);
 }
 
-/* Satin Silver-Aluminum Orbital Bezel — matches Page 3 R2 Rack Hardware */
+.liss-head-title {
+  color: #102052;
+}
+
+.liss-head-freq {
+  color: #3f4b66;
+}
+
+.values-triptych.is-noise .liss-console-head {
+  border-block-end-color: rgba(140, 20, 42, 0.24);
+}
+
+.values-triptych.is-noise .liss-head-title {
+  color: #8c142a;
+}
+
+.values-triptych.is-noise .liss-head-freq {
+  color: #5c1e2a;
+}
+
+/* Deep Cobalt / Crimson Recessed Orbital Bezel Mounted in Satin Silver Chassis */
 .orbital-bezel {
   position: relative;
   inline-size: min(305px, 72vw);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: #cfd7e6;
-  border: 2px solid #9aa8c2;
+  background: #172e78;
+  border: 2px solid #0e1c4d;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.78),
-    inset 0 -3px 8px rgba(16, 26, 56, 0.24),
-    0 6px 16px rgba(6, 12, 34, 0.44);
+    inset 0 6px 14px rgba(4, 10, 28, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.78),
+    0 4px 10px rgba(10, 18, 42, 0.24);
   display: grid;
   place-items: center;
   user-select: none;
 }
 
 .values-triptych.is-noise .orbital-bezel {
-  background: #cfd7e6;
-  border-color: #ff6680;
+  background: #470a1a;
+  border-color: #2b050f;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.78),
-    inset 0 -3px 8px rgba(56, 8, 22, 0.28),
-    0 6px 16px rgba(30, 4, 12, 0.48);
+    inset 0 6px 14px rgba(16, 2, 6, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.78),
+    0 4px 10px rgba(36, 4, 12, 0.28);
 }
 
 .scope-aperture {
@@ -353,12 +376,11 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 48%, #0d1220 0%, #07090f 62%, #040508 100%);
-  border: 2px solid #14224a;
+  border: 1.5px solid rgba(247, 194, 68, 0.72);
   box-shadow:
     inset 0 10px 22px rgba(0, 0, 0, 0.96),
     inset 0 0 14px rgba(0, 0, 0, 0.8),
-    0 1px 0 rgba(255, 255, 255, 0.7),
-    0 4px 12px rgba(10, 18, 42, 0.42);
+    0 3px 10px rgba(0, 0, 0, 0.52);
   position: relative;
   overflow: hidden;
   display: grid;
@@ -386,12 +408,11 @@
 
 .scope-aperture.is-noise {
   background: radial-gradient(circle at 50% 48%, #16080d 0%, #0a0306 62%, #050203 100%);
-  border-color: #4a0b1b;
+  border-color: rgba(255, 94, 120, 0.8);
   box-shadow:
     inset 0 10px 22px rgba(0, 0, 0, 0.96),
     inset 0 0 14px rgba(0, 0, 0, 0.82),
-    0 1px 0 rgba(255, 255, 255, 0.7),
-    0 4px 12px rgba(36, 4, 12, 0.48);
+    0 3px 10px rgba(0, 0, 0, 0.56);
 }
 
 .liss-canvas {
@@ -407,12 +428,10 @@
   margin-inline-start: -19px;
   margin-block-start: -19px;
   border-radius: 50%;
-  background: #141e3b;
-  border: 1.5px solid #8a9ab8;
+  background: #0b1538;
+  border: 1.25px solid rgba(255, 255, 255, 0.36);
   color: #edf2ff;
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.88),
-    0 1px 0 rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.88);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 800;
@@ -423,37 +442,31 @@
 }
 
 .orbital-bezel.is-noise .orbital-node:not([aria-selected='true']) {
-  background: #240812;
-  border-color: #9e7d88;
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.9),
-    0 1px 0 rgba(255, 255, 255, 0.72);
+  background: #22040d;
+  border-color: rgba(255, 176, 192, 0.36);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9);
 }
 
 .orbital-node:hover {
-  border-color: #14224a;
-  background: #20377a;
+  border-color: var(--cyan);
+  background: #142763;
   color: #ffffff;
   transform: scale(1.07);
 }
 
 .orbital-node[aria-selected='true'] {
-  background: #f0b429;
-  border: 2px solid #141e3b;
+  background: var(--cyan);
+  border: 1.5px solid #ffffff;
   color: #090e1f;
   transform: scale(1.12);
-  box-shadow:
-    0 0 0 2px rgba(240, 180, 41, 0.45),
-    0 3px 8px rgba(10, 16, 36, 0.35);
+  box-shadow: 0 0 14px rgba(247, 194, 68, 0.55);
 }
 
 .orbital-bezel.is-noise .orbital-node[aria-selected='true'] {
-  background: #e02b40;
-  border: 2px solid #240812;
+  background: var(--vermilion);
+  border: 1.5px solid #ffffff;
   color: #ffffff;
-  box-shadow:
-    0 0 0 2px rgba(224, 43, 64, 0.45),
-    0 3px 8px rgba(36, 4, 12, 0.38);
+  box-shadow: 0 0 16px rgba(255, 66, 93, 0.65);
 }
 
 .gate-switch {
