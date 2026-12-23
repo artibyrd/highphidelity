@@ -3,10 +3,45 @@
    Permanent locked aesthetic: Jazz Gold × Luminous Cobalt Steel × Razor 2px
    ========================================================================= */
 
+@property --sky-top {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f8f4eb;
+}
+
+@property --sky-mid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f7f2e8;
+}
+
+@property --sky-bot {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f2e9d9;
+}
+
 :root {
   color-scheme: light dark;
 
   --canvas: #f8f4eb;
+  --sky-top: #f8f4eb;
+  --sky-mid: #f7f2e8;
+  --sky-bot: #f2e9d9;
+  --celestial-layers: radial-gradient(
+    ellipse 46% 28% at 50% 86%,
+    rgba(255, 164, 58, 0.34),
+    transparent 68%
+  ),
+  radial-gradient(
+    ellipse 96% 42% at 50% 94%,
+    rgba(251, 194, 68, 0.22),
+    transparent 74%
+  );
+  transition:
+    --sky-top 0.85s ease,
+    --sky-mid 0.85s ease,
+    --sky-bot 0.85s ease;
   --jacket-cream: #fcf8ef;
   --card-bg: #ffffff;
   --ink: #121424;
@@ -80,6 +115,19 @@
   color-scheme: dark;
 
   --canvas: #090a10;
+  --sky-top: #090a10;
+  --sky-mid: #0a0c16;
+  --sky-bot: #12162c;
+  --celestial-layers: radial-gradient(
+    ellipse 46% 28% at 50% 86%,
+    rgba(132, 118, 242, 0.36),
+    transparent 66%
+  ),
+  radial-gradient(
+    ellipse 96% 42% at 50% 94%,
+    rgba(96, 62, 224, 0.24),
+    transparent 74%
+  );
   --jacket-cream: #faf6ee;
   --card-bg: #141621;
   --ink: #f5f2ea;
@@ -130,6 +178,19 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-polarity='cream']) {
     --canvas: #090a10;
+    --sky-top: #090a10;
+    --sky-mid: #0a0c16;
+    --sky-bot: #12162c;
+    --celestial-layers: radial-gradient(
+      ellipse 46% 28% at 50% 86%,
+      rgba(132, 118, 242, 0.36),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 96% 42% at 50% 94%,
+      rgba(96, 62, 224, 0.24),
+      transparent 74%
+    );
     --card-bg: #141621;
     --ink: #f5f2ea;
     --muted: #b0b4c7;
@@ -146,16 +207,29 @@
   box-sizing: border-box;
 }
 
+:root[data-sky-mode='play'],
+:root[data-sky-mode='fast'] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   min-block-size: 100dvh;
   font-family: var(--font-sans);
-  background:
-    radial-gradient(56rem 36rem at 88% 8%, color-mix(in srgb, var(--cobalt) 8%, transparent), transparent 62%),
-    radial-gradient(46rem 32rem at 10% 90%, color-mix(in srgb, var(--cyan) 9%, transparent), transparent 62%),
-    var(--canvas);
+  background-color: var(--sky-bot);
+  background-image:
+    var(--celestial-layers),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 64%, var(--sky-bot) 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.28s ease, color 0.22s ease;
@@ -163,10 +237,10 @@ body {
 
 :root[data-polarity='midnight'],
 :root[data-polarity='midnight'] body {
-  background:
-    radial-gradient(56rem 36rem at 88% 8%, rgba(247, 194, 68, 0.05), transparent 60%),
-    radial-gradient(44rem 30rem at 12% 90%, rgba(255, 66, 93, 0.04), transparent 60%),
-    var(--canvas);
+  background-color: var(--sky-bot);
+  background-image:
+    var(--celestial-layers),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 64%, var(--sky-bot) 100%);
 }
 
 svg {

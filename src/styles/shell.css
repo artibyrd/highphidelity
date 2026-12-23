@@ -7,37 +7,69 @@
   min-block-size: 100dvh;
 }
 
-/* Integrated Bottom-Left Light / Dark Toggle on Closed Cover */
-.cover-theme-btn {
+/* Integrated Bottom-Left Sky Transport + Light / Dark Stack on Closed Cover & Reader */
+.cover-corner-controls {
   position: fixed;
   inset-block-end: 1rem;
   inset-inline-start: 0.9rem;
   z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.cover-theme-btn,
+.cover-sky-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.42rem;
+  min-inline-size: 86px;
   padding: 0.48rem 0.74rem;
   border-radius: var(--r-panel);
-  border: 1.5px solid rgba(247, 194, 68, 0.55);
-  background: #141622;
-  color: var(--cyan);
+  border: 1.5px solid #ffd15c;
+  background: #141c36;
+  color: #ffd15c;
   font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  box-shadow: 3px 5px 0 rgba(10, 14, 30, 0.16), 0 10px 24px rgba(10, 14, 30, 0.18);
-  transition: opacity 0.35s ease, visibility 0.35s ease, border-color 0.15s ease,
-    background-color 0.15s ease, color 0.15s ease;
+  box-shadow: 3px 5px 0 rgba(10, 14, 30, 0.18), 0 10px 24px rgba(10, 14, 30, 0.2);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease,
+    transform 0.12s ease;
 }
 
-.cover-theme-btn:hover {
+.cover-sky-btn {
+  border-color: #8a9ab8;
+  color: #dbe7ff;
+}
+
+.cover-sky-btn[data-sky-mode='play'] {
+  background: #2244b3;
+  border-color: #ffd15c;
+  color: #ffffff;
+}
+
+.cover-sky-btn[data-sky-mode='fast'] {
+  background: var(--vermilion);
+  border-color: #ffd15c;
+  color: #ffffff;
+}
+
+.cover-theme-btn:hover,
+.cover-sky-btn:hover {
   border-color: #ffffff;
   color: #ffffff;
-  background: #1e2236;
+  background: #1e2c57;
 }
 
-.studio-app.is-open .cover-theme-btn {
+.cover-sky-btn[data-sky-mode='fast']:hover {
+  background: var(--vermilion-deep);
+}
+
+.studio-app.is-open .cover-corner-controls {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -53,10 +85,11 @@
   justify-content: center;
   padding: 1.5rem;
   perspective: 1600px;
-  background:
-    radial-gradient(56rem 36rem at 82% 14%, color-mix(in srgb, var(--cobalt) 9%, transparent), transparent 64%),
-    radial-gradient(46rem 32rem at 12% 86%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 64%),
-    var(--canvas);
+  background-color: var(--sky-bot);
+  background-image:
+    var(--celestial-layers),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 64%, var(--sky-bot) 100%);
+  background-repeat: no-repeat;
   transition: opacity 0.48s ease, visibility 0.48s ease;
 }
 
@@ -392,9 +425,18 @@
   color: rgba(196, 204, 227, 0.48);
 }
 
+.spine-footer-controls {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  flex-shrink: 0;
+}
+
+.spine-sky-btn,
 .spine-theme-btn {
   inline-size: 100%;
-  padding: 0.52rem 0.2rem;
+  padding: 0.5rem 0.2rem;
   border-radius: var(--r-panel);
   border: 1px solid #ffd15c;
   background: #141c36;
@@ -414,12 +456,35 @@
     transform 0.12s ease;
 }
 
+.spine-sky-btn {
+  border-color: #8a9ab8;
+  color: #dbe7ff;
+}
+
+.spine-sky-btn[data-sky-mode='play'] {
+  background: #2244b3;
+  border-color: #ffd15c;
+  color: #ffffff;
+}
+
+.spine-sky-btn[data-sky-mode='fast'] {
+  background: var(--vermilion);
+  border-color: #ffd15c;
+  color: #ffffff;
+}
+
+.spine-sky-btn:hover,
 .spine-theme-btn:hover {
   background: #1e2c57;
   border-color: #ffffff;
   color: #ffffff;
 }
 
+.spine-sky-btn[data-sky-mode='fast']:hover {
+  background: var(--vermilion-deep);
+}
+
+.spine-sky-btn:active,
 .spine-theme-btn:active {
   transform: translateY(1px);
 }
@@ -429,14 +494,27 @@
   line-height: 1;
 }
 
+.spine-sky-ico {
+  font-size: 0.98rem;
+  letter-spacing: -0.18em;
+  padding-inline-end: 0.14em;
+  line-height: 1;
+}
+
 @media (max-width: 720px) {
   .spine-spacer,
   .spine-footer-stamp {
     display: none;
   }
+  .spine-footer-controls {
+    inline-size: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+  .spine-sky-btn,
   .spine-theme-btn {
     inline-size: auto;
-    padding: 0.4rem 0.65rem;
+    padding: 0.4rem 0.6rem;
     flex-direction: row;
     gap: 0.35rem;
   }
