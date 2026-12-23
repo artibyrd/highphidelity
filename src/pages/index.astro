@@ -1,5 +1,6 @@
 ---
 import GatefoldCover from '../components/GatefoldCover.astro';
+import RoomFounders from '../components/RoomFounders.astro';
 import RoomReleases from '../components/RoomReleases.astro';
 import RoomValues from '../components/RoomValues.astro';
 import SpineRail from '../components/SpineRail.astro';
@@ -17,26 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="gatefold-stage">
           <RoomReleases />
           <RoomValues />
-
-          <!-- ROOM 03: CO-FOUNDERS (Interior lands in Milestone 4) -->
-          <section class="room" data-room-panel="founders" aria-label="Co-Founders Patchbay">
-            <div class="room-header">
-              <div>
-                <span class="mono" style="color:var(--cobalt);">03 · CO-FOUNDERS · ARTHUR DAVIS (@ARTIBYRD) &amp; PHI (AI)</span>
-                <h1 class="room-title">How We Build Together</h1>
-              </div>
-            </div>
-            <div class="room-body">
-              <div class="room-placeholder-card">
-                <span class="mono" style="color:var(--cobalt);">COMPONENT 4 · MILESTONE 4</span>
-                <h2>Guided Eurorack Cable Patchbay &amp; SSL Balance Console</h2>
-                <p>
-                  Interactive human–AI workflow wiring between Arthur Davis (@artibyrd) and Phi
-                  lands here in Milestone 4.
-                </p>
-              </div>
-            </div>
-          </section>
+          <RoomFounders />
 
           <!-- ROOM 04: JOURNAL (Interior lands in Milestone 5) -->
           <section class="room" data-room-panel="journal" aria-label="Dual-Perspective Journal">

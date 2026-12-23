@@ -1,4 +1,5 @@
 import { COVER_PRESSINGS } from '../data/pressings';
+import { initFoundersRoom } from './founders-controller';
 import { renderGenreAlbumArt } from './pressing-art';
 import { createPressingDeck, formatPressingCounter } from './pressings';
 import { initReleasesRoom } from './releases-controller';
@@ -26,6 +27,7 @@ export interface StudioShellHandle {
   isStudioOpen: () => boolean;
   selectRoom: (room: RoomId, shouldSync?: boolean, instant?: boolean) => void;
   onRoomChange: (listener: (room: RoomId) => void) => void;
+  onPolarityChange: (listener: (polarity: Polarity) => void) => void;
 }
 
 function isEditableTarget(el: Element | null): boolean {
@@ -56,6 +58,7 @@ export function bootStudioShell(): StudioShellHandle | null {
 
   const spineBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.spine-btn'));
   const roomListeners: Array<(room: RoomId) => void> = [];
+  const polarityListeners: Array<(polarity: Polarity) => void> = [];
 
   let activeRoom: RoomId = 'releases';
   let isOpen = false;
@@ -276,6 +279,9 @@ export function bootStudioShell(): StudioShellHandle | null {
     if (shouldSyncUrl) {
       syncUrlParam('mode', next);
     }
+    for (const listener of polarityListeners) {
+      listener(next);
+    }
   }
 
   function togglePolarity(): void {
@@ -344,6 +350,9 @@ export function bootStudioShell(): StudioShellHandle | null {
     onRoomChange: (listener) => {
       roomListeners.push(listener);
     },
+    onPolarityChange: (listener) => {
+      polarityListeners.push(listener);
+    },
   };
 }
 
@@ -352,6 +361,22 @@ const shellHandle = bootStudioShell();
 if (shellHandle) {
   initReleasesRoom();
   const valuesRoom = initValuesRoom();
+  const foundersRoom = initFoundersRoom();
+
+  shellHandle.onRoomChange((room) => {
+    if (room === 'founders') {
+      window.requestAnimationFrame(() => foundersRoom?.redrawCables());
+    }
+  });
+  shellHandle.onPolarityChange(() => {
+    if (shellHandle.getActiveRoom() === 'founders') {
+      window.requestAnimationFrame(() => foundersRoom?.redrawCables());
+    }
+  });
+
+  if (shellHandle.isStudioOpen() && shellHandle.getActiveRoom() === 'founders') {
+    window.requestAnimationFrame(() => foundersRoom?.redrawCables());
+  }
 
   const reducedMotionQuery = window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -359,9 +384,20 @@ if (shellHandle) {
 
   let phase = 0;
   function tick(): void {
-    phase += reducedMotionQuery?.matches ? 0.002 : 0.028;
-    if (shellHandle && shellHandle.isStudioOpen() && shellHandle.getActiveRoom() === 'values') {
-      valuesRoom?.renderFrame(phase);
+    const prevPhase = phase;
+    const isReduced = Boolean(reducedMotionQuery?.matches);
+    phase += isReduced ? 0.002 : 0.028;
+
+    if (shellHandle && shellHandle.isStudioOpen()) {
+      const room = shellHandle.getActiveRoom();
+      if (room === 'values') {
+        valuesRoom?.renderFrame(phase);
+      } else if (room === 'founders' && !isReduced) {
+        // Slow expressive analog fade drift (~2.2s cadence with 1.35s velvety fade)
+        if (Math.floor(phase * 0.28) !== Math.floor(prevPhase * 0.28)) {
+          foundersRoom?.renderLedDrift(Math.sin(phase * 0.45) * 1.15);
+        }
+      }
     }
     window.requestAnimationFrame(tick);
   }
