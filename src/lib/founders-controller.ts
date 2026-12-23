@@ -176,26 +176,44 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
       addSvg(pbSvg, 'path', {
         d,
         fill: 'none',
-        stroke: 'rgba(0,0,0,0.48)',
-        'stroke-width': focus ? '8' : '5.4',
+        stroke: 'rgba(4, 10, 28, 0.45)',
+        'stroke-width': focus ? '8.5' : '6',
         'stroke-linecap': 'round',
+        transform: 'translate(0 3)',
       });
       addSvg(pbSvg, 'path', {
         d,
         fill: 'none',
         stroke: col,
-        'stroke-width': focus ? '4.8' : '3.2',
-        'stroke-opacity': focus ? '1' : '0.72',
+        'stroke-width': focus ? '5.2' : '3.8',
+        'stroke-opacity': focus ? '1' : '0.94',
         'stroke-linecap': 'round',
         'data-cable': `${sId}->${tId}`,
+      });
+      addSvg(pbSvg, 'path', {
+        d,
+        fill: 'none',
+        stroke: 'rgba(255, 255, 255, 0.42)',
+        'stroke-width': focus ? '1.4' : '1',
+        'stroke-linecap': 'round',
       });
       if (focus) {
         addSvg(pbSvg, 'path', {
           d,
           fill: 'none',
           stroke: '#ffffff',
-          'stroke-width': '2.1',
+          'stroke-width': '2.2',
           class: 'cable-pulse',
+        });
+      }
+      for (const pt of [p1, p2]) {
+        addSvg(pbSvg, 'circle', {
+          cx: pt.x.toFixed(1),
+          cy: pt.y.toFixed(1),
+          r: focus ? '4.8' : '4',
+          fill: col,
+          stroke: '#ffffff',
+          'stroke-width': '1.2',
         });
       }
     }
