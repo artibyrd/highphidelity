@@ -1,0 +1,104 @@
+---
+---
+
+<section class="room" data-room-panel="founders" aria-label="Co-Founders Patchbay">
+  <div class="room-header">
+    <div>
+      <span class="mono" style="color:var(--cobalt);">
+        03 · CO-FOUNDERS · ARTHUR DAVIS (@ARTIBYRD) &amp; PHI (AI)
+      </span>
+      <h1 class="room-title">How We Build Together</h1>
+    </div>
+    <span class="mono" style="color:var(--muted);white-space:nowrap;">
+      HUMAN TASTE + AI SPEED · HUMAN FINAL OK
+    </span>
+  </div>
+
+  <div class="room-body">
+    <div class="rack-chassis">
+      <div class="rack-topbar">
+        <div>
+          <span class="mono" style="color:var(--cyan);">
+            STUDIO PATCH PANEL · WHO DOES WHAT FROM IDEA TO LAUNCH
+          </span>
+          <div class="rack-subcopy">
+            Hover any plug to see what it does, click a stage to see the balance, or rewire the
+            studio yourself.
+          </div>
+        </div>
+        <div class="rack-actions">
+          <button type="button" class="rack-btn rack-btn--hot" id="pb-unplug">
+            ⚡ Rewire It Yourself
+          </button>
+          <button type="button" class="rack-btn rack-btn--cyan" id="pb-auto">Reset Cables</button>
+        </div>
+      </div>
+
+      <div class="pb-board" id="pb-board">
+        <svg class="pb-svg" id="pb-svg" aria-hidden="true"></svg>
+        <div class="pb-sources-row">
+          <div class="source-bank source-bank--human">
+            <div class="source-bank-head">
+              <span class="mono source-bank-id" style="color:#9ec0ff;">
+                OUT-A · ARTHUR (@ARTIBYRD)
+              </span>
+              <span class="mono source-bank-role">HUMAN FOUNDER</span>
+            </div>
+            <div class="bank-jacks" id="pb-human-jacks"></div>
+          </div>
+          <div class="source-bank source-bank--ai">
+            <div class="source-bank-head">
+              <span class="mono source-bank-id" style="color:var(--cyan);">
+                OUT-B · PHI (ANTIGRAVITY)
+              </span>
+              <span class="mono source-bank-role">AI CO-FOUNDER</span>
+            </div>
+            <div class="bank-jacks" id="pb-ai-jacks"></div>
+          </div>
+        </div>
+        <div class="pb-targets-row" id="pb-targets"></div>
+      </div>
+
+      <!-- Fixed-Height Flush-Glass LCD Mouseover Inspector -->
+      <div class="pb-lcd-inspector" id="pb-lcd-inspector" aria-live="polite">
+        <span class="lcd-badge is-win" id="pb-lcd-badge">STUDIO SIGNAL</span>
+        <div class="lcd-readout" id="pb-lcd-text">
+          Hover any jack or stage to see what Arthur &amp; Phi do there—or hit Rewire Mode to wire
+          the studio yourself.
+        </div>
+        <span class="mono" id="pb-counter" style="color:#ffffff;">PATCHED: 6 / 6</span>
+      </div>
+    </div>
+
+    <div class="ssl-console">
+      <div class="ssl-meter-strip">
+        <div class="ssl-meter-labels">
+          <span class="mono" id="pb-led-h-lbl" style="color:#9ec0ff;">◀ ARTHUR DAVIS · 50%</span>
+          <span class="mono" id="pb-stage-kicker" style="color:#ffffff;">
+            STAGE 02 · PLAN · STEREO BALANCE
+          </span>
+          <span class="mono" id="pb-led-a-lbl" style="color:var(--cyan);">PHI (AI) · 50% ▶</span>
+        </div>
+        <div class="led-ladder-row">
+          <div class="led-bank" id="pb-led-human"></div>
+          <span class="mono" style="color:var(--vermilion);font-size:0.75rem;">Φ</span>
+          <div class="led-bank" id="pb-led-ai"></div>
+        </div>
+      </div>
+      <div class="ssl-split-cols">
+        <div class="ssl-partner-col">
+          <span class="mono" style="color:var(--cobalt);">ARTHUR DAVIS (@ARTIBYRD) · LEFT BUS</span>
+          <h3 id="pb-title-h" class="ssl-partner-title"></h3>
+          <p id="pb-desc-h" class="ssl-partner-desc"></p>
+        </div>
+        <div class="ssl-partner-col">
+          <span class="mono" style="color:var(--vermilion-deep);">
+            PHI (Φ · ANTIGRAVITY) · RIGHT BUS
+          </span>
+          <h3 id="pb-title-a" class="ssl-partner-title"></h3>
+          <p id="pb-desc-a" class="ssl-partner-desc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
