@@ -39,23 +39,20 @@
   }
 }
 
-/* Satin Silver-Aluminum Turntable Plinth housing Deep Cobalt Platter Well */
+/* Signature Cobalt Turntable Plinth with Brushed Silver-Aluminum Control Buttons */
 .turntable-plinth {
   inline-size: 100%;
   max-inline-size: 352px;
   border-radius: var(--r-panel);
-  background: #cfd7e6;
-  border: 1.5px solid #9aa8c2;
-  border-block-start: 3px solid #2244b3;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.84),
-    4px 8px 0 rgba(12, 18, 42, 0.16),
-    10px 20px 38px rgba(12, 18, 42, 0.22);
-  padding: 0.75rem 0.88rem;
+  background: #2244b3;
+  border: 1.5px solid var(--panel-stroke);
+  border-block-start: 2.5px solid var(--cyan);
+  box-shadow: var(--sh-panel);
+  padding: 0.72rem 0.85rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #102052;
+  color: #ffffff;
   user-select: none;
 }
 
@@ -64,16 +61,16 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.4rem;
-  padding-block-end: 0.48rem;
-  border-block-end: 1.5px solid rgba(18, 36, 89, 0.2);
+  padding-block-end: 0.44rem;
+  border-block-end: 1px solid rgba(247, 194, 68, 0.42);
 }
 
 #j-side-label {
-  color: #102052;
+  color: var(--cyan);
 }
 
 #j-side-label.is-side-b {
-  color: #b5192b;
+  color: #ff8aa4;
 }
 
 .platter-stage {
@@ -81,13 +78,7 @@
   inline-size: 100%;
   aspect-ratio: 1 / 1;
   perspective: 1100px;
-  margin-block: 0.48rem;
-  background: #172e78;
-  border: 2px solid #0e1c4d;
-  border-radius: var(--r-panel);
-  box-shadow:
-    inset 0 6px 14px rgba(4, 10, 28, 0.62),
-    0 1px 0 rgba(255, 255, 255, 0.78);
+  margin-block: 0.15rem;
 }
 
 .platter-layer {
@@ -168,21 +159,21 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.45rem;
-  padding-block-start: 0.48rem;
-  border-block-start: 1.5px solid rgba(18, 36, 89, 0.18);
+  padding-block-start: 0.44rem;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .plinth-btn,
 .plinth-vol-pill {
   border-radius: var(--r-panel);
-  border: 1px solid #0e1a3d;
+  border: 1px solid #8a9ab8;
   font-family: var(--font-mono);
   font-weight: 800;
   text-transform: uppercase;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 2px 0 #070d24,
-    0 3px 6px rgba(10, 18, 42, 0.26);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 0 #0b1538,
+    0 3px 6px rgba(6, 12, 34, 0.38);
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease,
     box-shadow 0.15s ease;
 }
@@ -192,15 +183,15 @@
   border-color: var(--cyan);
   transform: translateY(-1px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    0 3px 0 #070d24,
-    0 5px 10px rgba(10, 18, 42, 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 3px 0 #0b1538,
+    0 5px 10px rgba(6, 12, 34, 0.42);
 }
 
 .plinth-btn:active,
 .plinth-vol-pill:active {
   transform: translateY(2px);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 0 0 #070d24;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35), 0 0 0 #0b1538;
 }
 
 .plinth-btn {
@@ -209,44 +200,58 @@
   justify-content: center;
   gap: 0.35rem;
   padding: 0.44rem 0.6rem;
-  background: #172e78;
-  color: #ffffff;
+  background: linear-gradient(180deg, #dde4f0 0%, #c1cce0 100%);
+  color: #102052;
   font-size: 0.6rem;
   letter-spacing: 0.07em;
   white-space: nowrap;
 }
 
 .plinth-btn:hover {
-  background: #2244b3;
+  background: linear-gradient(180deg, #edf1f8 0%, #d2dceb 100%);
+  color: #091334;
 }
 
 .plinth-btn--hot {
   background: var(--vermilion);
   border-color: #9e1526;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 0 #0b1538,
+    0 3px 6px rgba(6, 12, 34, 0.38);
 }
 
 .plinth-btn--hot:hover {
   background: var(--vermilion-deep);
+  color: #ffffff;
 }
 
 .plinth-vol-pills {
   display: inline-flex;
-  gap: 0.22rem;
+  gap: 0.26rem;
   align-items: center;
 }
 
 .plinth-vol-pill {
-  padding: 0.18rem 0.44rem;
-  background: #172e78;
-  color: #dbe7ff;
+  padding: 0.18rem 0.46rem;
+  background: linear-gradient(180deg, #dde4f0 0%, #c1cce0 100%);
+  color: #102052;
   font-size: 0.56rem;
   letter-spacing: 0.06em;
+}
+
+.plinth-vol-pill:hover {
+  background: linear-gradient(180deg, #edf1f8 0%, #d2dceb 100%);
 }
 
 .plinth-vol-pill[aria-selected='true'] {
   background: var(--cyan);
   border-color: #9a6d08;
   color: #0d1429;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 2px 0 #0b1538;
 }
 
 /* 12" Album Back Cover (Cream Side A / Obsidian Side B) */

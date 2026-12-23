@@ -284,19 +284,21 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Center Sculptural Orbital XY Lissajous Console — Satin Silver Chassis + Cobalt/Crimson Bezel */
+/* Center Sculptural Orbital XY Lissajous Console — Machined Brushed-Aluminum Equipment Box */
 .liss-console {
   inline-size: 100%;
   max-inline-size: 365px;
-  background: #cfd7e6;
-  border-radius: var(--r-panel);
-  border: 1.5px solid #9aa8c2;
+  background: linear-gradient(152deg, #e5ebf5 0%, #cdd6e6 46%, #b2bfd4 100%);
+  border-radius: 3px;
+  border: 2px solid #566685;
   border-block-start: 3px solid #2244b3;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.82),
-    4px 8px 0 rgba(12, 18, 42, 0.16),
-    10px 20px 38px rgba(12, 18, 42, 0.22);
-  padding: 1rem 1rem 1.1rem;
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 2px 0 0 rgba(255, 255, 255, 0.52),
+    inset -2px -3px 0 rgba(34, 46, 76, 0.34),
+    0 5px 0 #1b2a52,
+    0 18px 38px rgba(10, 16, 36, 0.3);
+  padding: 1rem 1.05rem 1.15rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -306,14 +308,26 @@
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
+:root[data-polarity='midnight'] .liss-console {
+  border-color: #7c8dad;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 2px 0 0 rgba(255, 255, 255, 0.52),
+    inset -2px -3px 0 rgba(24, 34, 62, 0.44),
+    0 6px 0 #0a1024,
+    0 22px 48px rgba(0, 0, 0, 0.72);
+}
+
 .values-triptych.is-noise .liss-console {
-  background: #cfd7e6;
-  border: 1.5px solid #9aa8c2;
+  background: linear-gradient(152deg, #e6e4ec 0%, #cfc9d6 46%, #b3acb9 100%);
+  border: 2px solid #754050;
   border-block-start: 3px solid #c81e3a;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.82),
-    5px 9px 0 rgba(80, 10, 26, 0.22),
-    12px 24px 44px rgba(180, 24, 52, 0.24);
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    inset 2px 0 0 rgba(255, 255, 255, 0.48),
+    inset -2px -3px 0 rgba(72, 16, 30, 0.36),
+    0 5px 0 #470a1a,
+    0 18px 40px rgba(140, 18, 42, 0.3);
 }
 
 .liss-console-head {
