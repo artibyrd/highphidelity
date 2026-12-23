@@ -35,6 +35,6 @@ build:
 test-e2e:
     @if [ -f package.json ]; then npm run test:e2e; else echo "Astro package not yet scaffolded; skipping E2E."; fi
 
-# Full fast read-only local verification gate
+# Full fast read-only local verification gate (build before tests so dist/ checks stay fresh)
 [group('qa: safe')]
-check: lint test check-governance build
+check: lint build test check-governance

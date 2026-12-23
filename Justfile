@@ -3,6 +3,8 @@
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+export ASTRO_TELEMETRY_DISABLED := "1"
+
 import 'just/safe.just'
 import 'just/gated.just'
 
