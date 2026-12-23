@@ -300,8 +300,8 @@ export function initJournalRoom(): void {
     width: '18',
     height: '20',
     rx: '2',
-    fill: '#a8a296',
-    stroke: 'rgba(255,255,255,0.32)',
+    fill: '#b8c4d9',
+    stroke: 'rgba(255,255,255,0.42)',
     'stroke-width': '0.8',
   });
   addSvg(jArm, 'path', {
@@ -400,8 +400,8 @@ export function initJournalRoom(): void {
         r: String(r),
         class: 'lp-groove',
         'stroke-width': '25',
-        stroke: i === jTrackIdx ? (jSideB ? '#f7c244' : '#7ea2ff') : 'rgba(255,255,255,0.04)',
-        'stroke-opacity': i === jTrackIdx ? '0.45' : '1',
+        stroke: i === jTrackIdx ? (jSideB ? '#ff8c24' : '#7ea2ff') : 'rgba(255,255,255,0.04)',
+        'stroke-opacity': i === jTrackIdx ? (jSideB ? '0.78' : '0.45') : '1',
         role: 'button',
         tabindex: '0',
         'aria-label': `Cue track ${track.code}: ${track.title}`,

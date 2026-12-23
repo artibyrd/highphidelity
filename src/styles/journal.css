@@ -45,8 +45,8 @@
   max-inline-size: 352px;
   border-radius: var(--r-panel);
   background: #2244b3;
-  border: 1.5px solid var(--panel-stroke);
-  border-block-start: 2.5px solid var(--cyan);
+  border: 1.5px solid #162b73;
+  border-block-start: 2.5px solid #ff9d2e;
   box-shadow: var(--sh-panel);
   padding: 0.72rem 0.85rem;
   display: flex;
@@ -295,16 +295,16 @@
   background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
     linear-gradient(160deg, #1b2033 0%, #101320 100%);
   color: #f4f7ff;
-  border-color: rgba(247, 194, 68, 0.62);
+  border-color: #ff9429;
   box-shadow:
     5px 8px 0 rgba(8, 10, 20, 0.36),
     12px 24px 48px rgba(8, 10, 20, 0.38),
-    inset 0 0 0 8px rgba(255, 255, 255, 0.03),
-    inset 0 0 0 9px rgba(247, 194, 68, 0.22);
+    inset 0 0 0 7px #171c2e,
+    inset 0 0 0 8px rgba(255, 148, 41, 0.72);
 }
 
 .back-cover.is-dark-jacket::after {
-  border-color: rgba(247, 194, 68, 0.62);
+  border-color: #ff9429;
 }
 
 .jacket-mast {
@@ -373,7 +373,7 @@
 }
 
 .back-cover.is-dark-jacket .dotted-track:hover {
-  background: rgba(247, 194, 68, 0.12);
+  background: rgba(255, 148, 41, 0.16);
 }
 
 .dotted-track.is-cued {
@@ -528,8 +528,8 @@
 .record-crate-box {
   background: #2244b3;
   border-radius: var(--r-panel);
-  border: 1.5px solid var(--panel-stroke);
-  border-block-start: 2.5px solid var(--cyan);
+  border: 1.5px solid #162b73;
+  border-block-start: 2.5px solid #ff9d2e;
   box-shadow: var(--sh-panel);
   padding: 0.9rem 1.2rem 1.2rem;
   color: #f4f7ff;
