@@ -288,7 +288,7 @@
 .liss-console {
   inline-size: 100%;
   max-inline-size: 365px;
-  background: var(--panel-bg);
+  background: #2244b3;
   border-radius: var(--r-panel);
   border: 1.5px solid var(--panel-stroke);
   border-block-start: 2.5px solid var(--cyan);
@@ -304,7 +304,7 @@
 }
 
 .values-triptych.is-noise .liss-console {
-  background: var(--panel-noise-bg);
+  background: #6b1329;
   border: 1.5px solid rgba(255, 94, 120, 0.85);
   border-block-start: 2.5px solid #ff7085;
   box-shadow:
@@ -322,27 +322,30 @@
   border-block-end: 1px solid rgba(247, 194, 68, 0.36);
 }
 
+/* Satin Silver-Aluminum Orbital Bezel — matches Page 3 R2 Rack Hardware */
 .orbital-bezel {
   position: relative;
   inline-size: min(305px, 72vw);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: #101f52;
-  border: 1.5px solid rgba(247, 194, 68, 0.72);
+  background: #cfd7e6;
+  border: 2px solid #9aa8c2;
   box-shadow:
-    inset 0 6px 14px rgba(0, 0, 0, 0.65),
-    0 2px 6px rgba(0, 0, 0, 0.35);
+    inset 0 2px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -3px 8px rgba(16, 26, 56, 0.24),
+    0 6px 16px rgba(6, 12, 34, 0.44);
   display: grid;
   place-items: center;
   user-select: none;
 }
 
 .values-triptych.is-noise .orbital-bezel {
-  background: #330714;
-  border-color: rgba(255, 112, 136, 0.8);
+  background: #cfd7e6;
+  border-color: #ff6680;
   box-shadow:
-    inset 0 6px 14px rgba(0, 0, 0, 0.72),
-    0 2px 6px rgba(0, 0, 0, 0.4);
+    inset 0 2px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -3px 8px rgba(56, 8, 22, 0.28),
+    0 6px 16px rgba(30, 4, 12, 0.48);
 }
 
 .scope-aperture {
@@ -350,11 +353,12 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 48%, #0d1220 0%, #07090f 62%, #040508 100%);
-  border: 1.5px solid rgba(247, 194, 68, 0.72);
+  border: 2px solid #14224a;
   box-shadow:
     inset 0 10px 22px rgba(0, 0, 0, 0.96),
     inset 0 0 14px rgba(0, 0, 0, 0.8),
-    0 3px 10px rgba(0, 0, 0, 0.52);
+    0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 12px rgba(10, 18, 42, 0.42);
   position: relative;
   overflow: hidden;
   display: grid;
@@ -382,11 +386,12 @@
 
 .scope-aperture.is-noise {
   background: radial-gradient(circle at 50% 48%, #16080d 0%, #0a0306 62%, #050203 100%);
-  border-color: rgba(255, 94, 120, 0.8);
+  border-color: #4a0b1b;
   box-shadow:
     inset 0 10px 22px rgba(0, 0, 0, 0.96),
     inset 0 0 14px rgba(0, 0, 0, 0.82),
-    0 3px 10px rgba(0, 0, 0, 0.56);
+    0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 12px rgba(36, 4, 12, 0.48);
 }
 
 .liss-canvas {
@@ -402,10 +407,12 @@
   margin-inline-start: -19px;
   margin-block-start: -19px;
   border-radius: 50%;
-  background: #0a1333;
-  border: 1.25px solid rgba(255, 255, 255, 0.36);
+  background: #141e3b;
+  border: 1.5px solid #8a9ab8;
   color: #edf2ff;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.88);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 255, 255, 0.72);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 800;
@@ -416,31 +423,37 @@
 }
 
 .orbital-bezel.is-noise .orbital-node:not([aria-selected='true']) {
-  background: #22040d;
-  border-color: rgba(255, 176, 192, 0.36);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9);
+  background: #240812;
+  border-color: #9e7d88;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .orbital-node:hover {
-  border-color: var(--cyan);
-  background: #132359;
+  border-color: #14224a;
+  background: #20377a;
   color: #ffffff;
   transform: scale(1.07);
 }
 
 .orbital-node[aria-selected='true'] {
-  background: var(--cyan);
-  border: 1.5px solid #ffffff;
+  background: #f0b429;
+  border: 2px solid #141e3b;
   color: #090e1f;
   transform: scale(1.12);
-  box-shadow: 0 0 14px rgba(247, 194, 68, 0.55);
+  box-shadow:
+    0 0 0 2px rgba(240, 180, 41, 0.45),
+    0 3px 8px rgba(10, 16, 36, 0.35);
 }
 
 .orbital-bezel.is-noise .orbital-node[aria-selected='true'] {
-  background: var(--vermilion);
-  border: 1.5px solid #ffffff;
+  background: #e02b40;
+  border: 2px solid #240812;
   color: #ffffff;
-  box-shadow: 0 0 16px rgba(255, 66, 93, 0.65);
+  box-shadow:
+    0 0 0 2px rgba(224, 43, 64, 0.45),
+    0 3px 8px rgba(36, 4, 12, 0.38);
 }
 
 .gate-switch {

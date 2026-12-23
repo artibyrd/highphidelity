@@ -187,21 +187,36 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
+  padding-block-end: 0.42rem;
+  border-block-end: 1px solid rgba(18, 36, 89, 0.18);
 }
 
 .source-bank-id {
   white-space: nowrap;
-  color: #122459;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #102052;
 }
 
 .source-bank--ai .source-bank-id {
-  color: #92400e;
+  color: #7c3806;
 }
 
 .source-bank-role {
-  color: #3f4b66;
-  font-size: 0.56rem;
+  background: #14224a;
+  color: #eef3fc;
+  padding: 0.14rem 0.42rem;
+  border-radius: 2px;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
   white-space: nowrap;
+}
+
+.source-bank--ai .source-bank-role {
+  background: #7c3806;
+  color: #fef3c7;
 }
 
 .bank-jacks {
@@ -402,61 +417,64 @@
   opacity: 1;
 }
 
+/* Studio Scribble-Strip Silkscreen Labels on Satin Aluminum */
 .jack-lbl {
   font-family: var(--font-mono);
-  font-size: clamp(0.58rem, 0.5rem + 0.2cqi, 0.65rem);
+  font-size: clamp(0.56rem, 0.48rem + 0.2cqi, 0.63rem);
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   text-align: center;
-  color: #11182c;
+  color: #f4f7ff;
   line-height: 1.15;
-  padding: 0.24rem 0.5rem;
-  border-radius: var(--r-panel);
-  background: #eef2f9;
-  border: 1px solid #9aa8c2;
+  padding: 0.26rem 0.52rem;
+  border-radius: 2px;
+  background: #162140;
+  border: 1px solid #0d1429;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
   white-space: nowrap;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .jack-unit.ring-human .jack-lbl {
-  border-block-end: 2.5px solid #1d4ed8;
+  border-block-end: 2.5px solid #60a5fa;
 }
 
 .jack-unit.ring-ai .jack-lbl {
-  border-block-end: 2.5px solid #d97706;
+  border-block-end: 2.5px solid #f7c244;
 }
 
 .jack-unit.ring-gate .jack-lbl {
-  border-block-end: 2.5px solid #dc2626;
+  border-block-end: 2.5px solid #ff4a66;
 }
 
 .jack-unit.is-patched-human .jack-lbl,
 .jack-unit.is-patched-ai .jack-lbl,
 .jack-unit.is-patched-gate .jack-lbl {
-  color: #091024;
-  background: #ffffff;
-  border-color: #7c8fb0;
+  color: #ffffff;
+  background: #0f1936;
+  border-color: #091024;
 }
 
 .stage-nameplate {
   inline-size: 100%;
   text-align: center;
-  padding: 0.26rem 0.42rem;
-  border-radius: var(--r-panel);
-  background: #bcc7dc;
-  border: 1px solid #8f9fba;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  padding: 0.28rem 0.42rem;
+  border-radius: 2px;
+  background: transparent;
+  border: none;
+  border-block-end: 1.5px solid rgba(18, 36, 89, 0.24);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
   font-weight: 900;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #11182c;
+  color: #14224a;
 }
 
 .stage-bay.is-focused .stage-nameplate {
-  border-color: #142661;
-  background: #142661;
+  border-block-end-color: #f0b429;
+  background: #14224a;
   color: #f7c244;
 }
 
