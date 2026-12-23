@@ -1,0 +1,130 @@
+---
+import { COVER_PRESSINGS } from '../data/pressings';
+
+const first = COVER_PRESSINGS[0];
+---
+
+<!-- Integrated Bottom-Left Light / Dark Toggle on Closed Cover (Matches Spine Rail Position) -->
+<button
+  type="button"
+  class="cover-theme-btn"
+  id="cover-theme-btn"
+  aria-pressed="false"
+  aria-label="Switch to Midnight Dark theme"
+  title="Toggle Jazz Cream / Midnight Dark (M)"
+>
+  <span id="cover-theme-ico" aria-hidden="true">☾</span>
+  <span id="cover-theme-lbl">Dark</span>
+</button>
+
+<!-- COMPONENT 1 (1B): OPENING 3D VINYL GATEFOLD COVER -->
+<div class="gatefold-cover-layer" aria-label="High Phidelity Studio Gatefold Cover">
+  <div class="cover-stage">
+    <div class="album-sleeve-wrap" id="album-sleeve-wrap">
+      <div class="peeking-lp-track" aria-hidden="true">
+        <div class="peeking-lp">
+          <svg width="100%" height="100%" viewBox="0 0 360 360">
+            <defs>
+              <radialGradient id="home-lp-grad" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#2a3c6b"></stop>
+                <stop offset="48%" stop-color="#0a1020"></stop>
+                <stop offset="100%" stop-color="#04070e"></stop>
+              </radialGradient>
+              <path id="hp-arc-top" d="M 140,180 A 40,40 0 0,1 220,180"></path>
+              <path id="hp-arc-bot" d="M 134,180 A 46,46 0 0,0 226,180"></path>
+            </defs>
+            <circle cx="180" cy="180" r="176" fill="url(#home-lp-grad)" stroke="rgba(255,255,255,0.14)" stroke-width="2"></circle>
+            <circle cx="180" cy="180" r="158" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"></circle>
+            <circle cx="180" cy="180" r="136" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"></circle>
+            <circle cx="180" cy="180" r="114" fill="none" stroke="rgba(0,212,245,0.16)" stroke-width="1"></circle>
+            <circle cx="180" cy="180" r="92" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"></circle>
+            <g class="vinyl-spin" style="transform-box:view-box;transform-origin:180px 180px;">
+              <circle cx="180" cy="180" r="147" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" stroke-dasharray="18 52 8 64"></circle>
+              <circle cx="180" cy="180" r="103" fill="none" stroke="rgba(0,212,245,0.22)" stroke-width="1.2" stroke-dasharray="14 48 6 42"></circle>
+              <circle id="home-lp-label" cx="180" cy="180" r="60" fill={first.labelColor}></circle>
+              <circle cx="180" cy="180" r="53" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"></circle>
+              <circle cx="180" cy="180" r="13" fill="none" stroke="#ffffff" stroke-width="3"></circle>
+              <line x1="180" y1="160" x2="180" y2="200" stroke="#ffffff" stroke-width="3"></line>
+              <text fill="#ffffff" font-family="ui-monospace, monospace" font-weight="900" font-size="9.5" letter-spacing="2.8">
+                <textPath href="#hp-arc-top" startOffset="50%" text-anchor="middle">HIGH</textPath>
+              </text>
+              <text fill="rgba(255,255,255,0.94)" font-family="ui-monospace, monospace" font-weight="900" font-size="9" letter-spacing="2.1">
+                <textPath href="#hp-arc-bot" startOffset="50%" text-anchor="middle">PHIDELITY</textPath>
+              </text>
+              <circle cx="180" cy="180" r="4" fill="#070c1b"></circle>
+            </g>
+            <!-- Stationary overhead light reflection wedges on exposed upper-right arc -->
+            <path d="M180,180 L226,10 A176,176 0 0,1 322,76 Z" fill="rgba(255,255,255,0.14)"></path>
+            <path d="M180,180 L254,20 A176,176 0 0,1 298,52 Z" fill="rgba(255,255,255,0.1)"></path>
+            <path d="M180,180 L315,295 A176,176 0 0,1 240,345 Z" fill="rgba(255,255,255,0.06)"></path>
+          </svg>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="album-jacket"
+        id="gatefold-open-btn"
+        data-genre={first.genre}
+        aria-label="Open High Phidelity Studio Gatefold"
+      >
+        <div class="jacket-art-layer" aria-hidden="true">
+          <svg
+            class="jacket-art-svg"
+            id="jacket-art-svg"
+            viewBox="0 0 448 448"
+            preserveAspectRatio="xMidYMid slice"
+          ></svg>
+        </div>
+
+        <div class="jacket-topbar">
+          <span class="mono" id="cover-cat-code" style="color:var(--cyan);">
+            HIGH PHIDELITY LLC · CAT. {first.cat}
+          </span>
+          <span class="mono" id="cover-rpm-code" style="color:rgba(255,255,255,0.72);">
+            {first.rpm}
+          </span>
+        </div>
+
+        <div class="jacket-hero-slot">
+          <div class="jacket-hero-inner">
+            <span class="genre-pill" id="cover-genre-pill">{first.genreLabel}</span>
+            <div class="mono jacket-kicker">
+              INDIE PRODUCT STUDIO · ARTHUR DAVIS (@ARTIBYRD) + PHI
+            </div>
+            <h1 class="jacket-title" id="cover-tagline">
+              {first.lines.map((line) => (
+                <>
+                  {line}
+                  <br />
+                </>
+              ))}
+              <span>{first.accent}</span>
+            </h1>
+            <p class="jacket-intro" id="cover-intro">{first.intro}</p>
+          </div>
+        </div>
+
+        <div class="jacket-footbar">
+          <span class="open-cta">Open Gatefold <span aria-hidden="true">→</span></span>
+          <span class="mono" style="color:rgba(255,255,255,0.72);text-shadow:0 1px 6px rgba(0,0,0,0.75);">
+            HIGHPHIDELITY.COM
+          </span>
+        </div>
+      </button>
+    </div>
+
+    <div class="remix-bar">
+      <button
+        type="button"
+        class="remix-btn"
+        id="cover-remix-btn"
+        title="Swap to next vinyl pressing (R)"
+      >
+        <span aria-hidden="true">↻</span>
+        <span>Next Pressing</span>
+        <span class="remix-idx" id="cover-remix-idx">01 / 08</span>
+      </button>
+    </div>
+  </div>
+</div>

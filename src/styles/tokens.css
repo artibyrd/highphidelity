@@ -1,0 +1,228 @@
+/* =========================================================================
+   HIGH PHIDELITY — DESIGN TOKENS & CRISP COBALT × JAZZ GOLD VISUAL SYSTEM
+   Permanent locked aesthetic: Jazz Gold × Luminous Cobalt Steel × Razor 2px
+   ========================================================================= */
+
+:root {
+  color-scheme: light dark;
+
+  --canvas: #f8f4eb;
+  --jacket-cream: #fcf8ef;
+  --card-bg: #ffffff;
+  --ink: #121424;
+  --muted: #4f546b;
+  --line: rgba(18, 22, 42, 0.24);
+
+  --obsidian: #151926;
+  --obsidian-2: #1f2538;
+  --obsidian-3: #2a334d;
+  --obsidian-muted: #c4cce3;
+
+  --cobalt: #2448bd;
+  --cobalt-bright: #5c84ff;
+  --vermilion: #e02b40;
+  --vermilion-deep: #b5192b;
+  --cyan: #f0b429;
+  --amber: #f7c244;
+  --emerald: #189e4c;
+
+  /* Luminous Cobalt Instrument Panels */
+  --panel-bg: linear-gradient(164deg, #3558c4 0%, #2644a3 54%, #1d3685 100%);
+  --panel-noise-bg: linear-gradient(164deg, #871c36 0%, #611125 54%, #470b1a 100%);
+  --panel-well: #101b3d;
+  --panel-well-deep: #091026;
+  --panel-stroke: rgba(247, 194, 68, 0.62);
+  --panel-hairline: rgba(255, 255, 255, 0.28);
+  --panel-specular: rgba(255, 255, 255, 0.48);
+  --panel-lcd-bg: linear-gradient(180deg, #070c1c 0%, #0d1630 100%);
+  --panel-strip-bg: linear-gradient(180deg, #2d4db0 0%, #1e3785 100%);
+  --cover-bg: linear-gradient(148deg, #2b4bb0 0%, #152559 58%, #30244f 100%);
+  --scope-bg: #08090e;
+  --sig-active-bg: linear-gradient(155deg, #294bb3 0%, #162b6e 100%);
+  --noise-active-bg: linear-gradient(155deg, #70152a 0%, #3b0915 100%);
+
+  --r-panel: 2px;
+  --r-jacket: 2px 3px 3px 2px;
+
+  --sh-panel:
+    5px 8px 0 rgba(12, 18, 42, 0.16),
+    10px 20px 38px rgba(12, 18, 42, 0.24),
+    inset 0 1px 0 var(--panel-specular);
+  --sh-card:
+    3px 6px 0 rgba(12, 16, 34, 0.08),
+    6px 14px 28px rgba(12, 16, 34, 0.1);
+  --sh-cover:
+    -6px 0 0 var(--vermilion),
+    8px 14px 0 rgba(10, 16, 38, 0.18),
+    16px 30px 58px rgba(10, 16, 38, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+
+  --scope-signal: #f7c244;
+  --scope-noise: #ff4a66;
+  --cable-human: #85abff;
+  --cable-ai: #f7c244;
+  --cable-gate: #ff4a66;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, Cambria,
+    'Times New Roman', serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+    'DejaVu Sans Mono', monospace;
+}
+
+:root[data-polarity='cream'] {
+  color-scheme: light;
+}
+
+/* Midnight Dark Mode — Neutral Obsidian Canvas & High-Contrast Gold Hairlines */
+:root[data-polarity='midnight'] {
+  color-scheme: dark;
+
+  --canvas: #090a10;
+  --jacket-cream: #faf6ee;
+  --card-bg: #141621;
+  --ink: #f5f2ea;
+  --muted: #b0b4c7;
+  --line: rgba(247, 194, 68, 0.34);
+
+  --obsidian: #11131d;
+  --obsidian-2: #1a1d2b;
+  --obsidian-3: #25293d;
+  --obsidian-muted: #c2c6db;
+
+  --cobalt: #6c92ff;
+  --cobalt-bright: #94b1ff;
+  --vermilion: #ff425d;
+  --vermilion-deep: #ff7085;
+  --cyan: #f7c244;
+  --amber: #f7c244;
+  --emerald: #34d399;
+
+  --panel-bg: linear-gradient(164deg, #3c62d4 0%, #2b4bb0 54%, #20398a 100%);
+  --panel-noise-bg: linear-gradient(164deg, #941f3b 0%, #6b1329 54%, #4d0c1c 100%);
+  --panel-well: #101936;
+  --panel-well-deep: #080d1f;
+  --panel-stroke: rgba(247, 194, 68, 0.72);
+  --panel-hairline: rgba(255, 255, 255, 0.34);
+  --panel-specular: rgba(255, 255, 255, 0.56);
+  --panel-strip-bg: linear-gradient(180deg, #3457bf 0%, #243f94 100%);
+  --cover-bg: linear-gradient(148deg, #3254c2 0%, #192b66 58%, #362554 100%);
+  --sig-active-bg: linear-gradient(155deg, #2d51bf 0%, #182f78 100%);
+  --noise-active-bg: linear-gradient(155deg, #7a172e 0%, #3d0916 100%);
+
+  --sh-panel:
+    6px 10px 0 rgba(0, 0, 0, 0.58),
+    12px 24px 52px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 var(--panel-specular);
+  --sh-card:
+    4px 7px 0 rgba(0, 0, 0, 0.52),
+    8px 18px 38px rgba(0, 0, 0, 0.62);
+  --sh-cover:
+    -6px 0 0 var(--vermilion),
+    0 0 0 1px rgba(247, 194, 68, 0.52),
+    10px 16px 0 rgba(0, 0, 0, 0.62),
+    18px 34px 68px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* No-JS graceful OS preference fallback */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-polarity='cream']) {
+    --canvas: #090a10;
+    --card-bg: #141621;
+    --ink: #f5f2ea;
+    --muted: #b0b4c7;
+    --line: rgba(247, 194, 68, 0.34);
+    --cobalt: #6c92ff;
+    --vermilion: #ff425d;
+    --cyan: #f7c244;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-block-size: 100dvh;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(56rem 36rem at 88% 8%, color-mix(in srgb, var(--cobalt) 8%, transparent), transparent 62%),
+    radial-gradient(46rem 32rem at 10% 90%, color-mix(in srgb, var(--cyan) 9%, transparent), transparent 62%),
+    var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.28s ease, color 0.22s ease;
+}
+
+:root[data-polarity='midnight'],
+:root[data-polarity='midnight'] body {
+  background:
+    radial-gradient(56rem 36rem at 88% 8%, rgba(247, 194, 68, 0.05), transparent 60%),
+    radial-gradient(44rem 30rem at 12% 90%, rgba(255, 66, 93, 0.04), transparent 60%),
+    var(--canvas);
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vinyl-spin {
+    animation: spin 10s linear infinite;
+  }
+}
