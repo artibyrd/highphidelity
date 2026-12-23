@@ -38,17 +38,31 @@ const returnUrl = buildJournalReturnUrl({
     <div class={`reader-progress-fill${isPhi ? ' is-phi' : ''}`} id="reader-progress"></div>
   </div>
 
-  <button
-    type="button"
-    class="cover-theme-btn"
-    id="reader-theme-btn"
-    aria-pressed="false"
-    aria-label="Switch to Midnight Dark theme"
-    title="Toggle Jazz Cream / Midnight Dark (M)"
-  >
-    <span id="reader-theme-ico" aria-hidden="true">☾</span>
-    <span id="reader-theme-lbl">Dark</span>
-  </button>
+  <div class="cover-corner-controls">
+    <button
+      type="button"
+      class="cover-sky-btn"
+      id="reader-sky-btn"
+      data-sky-mode="live"
+      aria-pressed="false"
+      aria-label="Play day-night horizon cycle"
+      title="Play horizon day/night cycle (click again to fast-forward)"
+    >
+      <span class="spine-sky-ico" id="reader-sky-ico" aria-hidden="true">▸</span>
+      <span id="reader-sky-lbl">Play</span>
+    </button>
+    <button
+      type="button"
+      class="cover-theme-btn"
+      id="reader-theme-btn"
+      aria-pressed="false"
+      aria-label="Switch to Midnight Dark theme"
+      title="Toggle Jazz Cream / Midnight Dark (M)"
+    >
+      <span id="reader-theme-ico" aria-hidden="true">☾</span>
+      <span id="reader-theme-lbl">Dark</span>
+    </button>
+  </div>
 
   <main class="reader-page">
     <div class={`reader-sheet${isPhi ? ' is-phi' : ''}`}>
@@ -95,6 +109,7 @@ const returnUrl = buildJournalReturnUrl({
   </main>
 
   <script>
+    import { initHorizonSky } from '../../lib/horizon-sky-controller';
     import {
       computeNextPolarityToggle,
       formatPolarityToggleMeta,
@@ -128,9 +143,18 @@ const returnUrl = buildJournalReturnUrl({
       prefersDark: Boolean(colorSchemeQuery?.matches),
     });
 
+    const horizonSky = initHorizonSky(polarity, [
+      {
+        button: document.getElementById('reader-sky-btn'),
+        icon: document.getElementById('reader-sky-ico'),
+        label: document.getElementById('reader-sky-lbl'),
+      },
+    ]);
+
     const applyPolarity = (next: Polarity): void => {
       polarity = next;
       document.documentElement.setAttribute('data-polarity', next);
+      horizonSky.setPolarity(next);
       const meta = formatPolarityToggleMeta(next);
       colorSchemeMeta?.setAttribute('content', meta.colorScheme);
       themeBtn?.setAttribute('aria-pressed', meta.ariaPressed);

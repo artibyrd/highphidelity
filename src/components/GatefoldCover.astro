@@ -7,18 +7,32 @@ const pressingCovers = await getOptimizedPressingCovers();
 const serializedPressingCovers = JSON.stringify(pressingCovers).replace(/</g, '\\u003c');
 ---
 
-<!-- Integrated Bottom-Left Light / Dark Toggle on Closed Cover (Matches Spine Rail Position) -->
-<button
-  type="button"
-  class="cover-theme-btn"
-  id="cover-theme-btn"
-  aria-pressed="false"
-  aria-label="Switch to Midnight Dark theme"
-  title="Toggle Jazz Cream / Midnight Dark (M)"
->
-  <span id="cover-theme-ico" aria-hidden="true">☾</span>
-  <span id="cover-theme-lbl">Dark</span>
-</button>
+<!-- Integrated Bottom-Left Horizon Play & Light / Dark Stack on Closed Cover -->
+<div class="cover-corner-controls">
+  <button
+    type="button"
+    class="cover-sky-btn"
+    id="cover-sky-btn"
+    data-sky-mode="live"
+    aria-pressed="false"
+    aria-label="Play day-night horizon cycle"
+    title="Play horizon day/night cycle (click again to fast-forward)"
+  >
+    <span class="spine-sky-ico" id="cover-sky-ico" aria-hidden="true">▸</span>
+    <span id="cover-sky-lbl">Play</span>
+  </button>
+  <button
+    type="button"
+    class="cover-theme-btn"
+    id="cover-theme-btn"
+    aria-pressed="false"
+    aria-label="Switch to Midnight Dark theme"
+    title="Toggle Jazz Cream / Midnight Dark (M)"
+  >
+    <span id="cover-theme-ico" aria-hidden="true">☾</span>
+    <span id="cover-theme-lbl">Dark</span>
+  </button>
+</div>
 
 <!-- COMPONENT 1 (1B): OPENING 3D VINYL GATEFOLD COVER -->
 <div class="gatefold-cover-layer" aria-label="High Phidelity Studio Gatefold Cover">

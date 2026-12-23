@@ -29,15 +29,29 @@
 
   <div class="spine-spacer" aria-hidden="true"></div>
   <div class="spine-footer-stamp">HIGH PHIDELITY · STEREO</div>
-  <button
-    type="button"
-    class="spine-theme-btn"
-    id="spine-theme-btn"
-    aria-pressed="false"
-    aria-label="Switch to Midnight Dark theme"
-    title="Toggle Jazz Cream / Midnight Dark (M)"
-  >
-    <span class="spine-theme-ico" id="spine-theme-ico" aria-hidden="true">☾</span>
-    <span id="spine-theme-lbl">Dark</span>
-  </button>
+  <div class="spine-footer-controls">
+    <button
+      type="button"
+      class="spine-sky-btn"
+      id="spine-sky-btn"
+      data-sky-mode="live"
+      aria-pressed="false"
+      aria-label="Play day-night horizon cycle"
+      title="Play horizon day/night cycle (click again to fast-forward)"
+    >
+      <span class="spine-theme-ico spine-sky-ico" id="spine-sky-ico" aria-hidden="true">▸</span>
+      <span id="spine-sky-lbl">Play</span>
+    </button>
+    <button
+      type="button"
+      class="spine-theme-btn"
+      id="spine-theme-btn"
+      aria-pressed="false"
+      aria-label="Switch to Midnight Dark theme"
+      title="Toggle Jazz Cream / Midnight Dark (M)"
+    >
+      <span class="spine-theme-ico" id="spine-theme-ico" aria-hidden="true">☾</span>
+      <span id="spine-theme-lbl">Dark</span>
+    </button>
+  </div>
 </aside>

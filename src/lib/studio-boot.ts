@@ -1,5 +1,6 @@
 import { COVER_PRESSINGS } from '../data/pressings';
 import { initFoundersRoom } from './founders-controller';
+import { initHorizonSky } from './horizon-sky-controller';
 import { initJournalRoom } from './journal-controller';
 import { renderGenreAlbumArt } from './pressing-art';
 import { createPressingDeck, formatPressingCounter } from './pressings';
@@ -282,9 +283,23 @@ export function bootStudioShell(): StudioShellHandle | null {
     prefersDark: Boolean(colorSchemeQuery?.matches),
   });
 
+  const horizonSky = initHorizonSky(polarity, [
+    {
+      button: document.getElementById('cover-sky-btn'),
+      icon: document.getElementById('cover-sky-ico'),
+      label: document.getElementById('cover-sky-lbl'),
+    },
+    {
+      button: document.getElementById('spine-sky-btn'),
+      icon: document.getElementById('spine-sky-ico'),
+      label: document.getElementById('spine-sky-lbl'),
+    },
+  ]);
+
   function applyPolarity(next: Polarity, shouldSyncUrl: boolean): void {
     polarity = next;
     document.documentElement.setAttribute('data-polarity', next);
+    horizonSky.setPolarity(next);
     const meta = formatPolarityToggleMeta(next);
     colorSchemeMeta?.setAttribute('content', meta.colorScheme);
 
