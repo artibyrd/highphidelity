@@ -12,17 +12,191 @@ function addSvg(parent: SVGElement, tag: string, attrs: Record<string, string>):
   return el;
 }
 
-function buildProjectCoverNode(p: StudioRelease): HTMLElement | SVGSVGElement {
-  if (p.coverSrc) {
+function buildProjectCoverNode(
+  p: StudioRelease,
+  coverSrc?: string,
+  showPlate = false,
+): HTMLElement | SVGSVGElement {
+  const src = coverSrc ?? p.coverSrc;
+  if (src) {
+    const style = showPlate ? (p.sleeveStyle ?? 'default') : 'thumb';
+    const wrap = document.createElement('div');
+    wrap.className = `peek-cover-art peek-cover-art--${style}`;
+
     const img = document.createElement('img');
-    img.src = p.coverSrc;
+    img.src = src;
     img.alt = `${p.name} album cover`;
-    img.width = 320;
-    img.height = 320;
+    img.width = 640;
+    img.height = 640;
     img.loading = 'lazy';
     img.decoding = 'async';
     img.className = 'peek-cover-img';
-    return img;
+    wrap.appendChild(img);
+
+    if (showPlate) {
+      if (style === 'ecm') {
+        const overlay = document.createElement('div');
+        overlay.className = 'sleeve-overlay sleeve-overlay--ecm';
+
+        const title = document.createElement('div');
+        title.className = 'sleeve-ecm-title';
+        title.textContent = p.name;
+
+        const foot = document.createElement('div');
+        foot.className = 'sleeve-ecm-foot mono';
+        const catSpan = document.createElement('span');
+        catSpan.textContent = `HP-${p.num}`;
+        const subSpan = document.createElement('span');
+        subSpan.textContent = p.sleeveSub ?? p.cat;
+        foot.append(catSpan, subSpan);
+
+        overlay.append(title, foot);
+        wrap.appendChild(overlay);
+      } else if (style === 'krautrock') {
+        const overlay = document.createElement('div');
+        overlay.className = 'sleeve-overlay sleeve-overlay--krautrock';
+
+        const band = document.createElement('div');
+        band.className = 'sleeve-kr-band';
+
+        const top = document.createElement('div');
+        top.className = 'sleeve-kr-top mono';
+        const catSpan = document.createElement('span');
+        catSpan.textContent = `CAT. HP-${p.num}`;
+        const subSpan = document.createElement('span');
+        subSpan.textContent = p.sleeveSub ?? p.cat;
+        top.append(catSpan, subSpan);
+
+        const title = document.createElement('div');
+        title.className = 'sleeve-kr-title';
+        title.textContent = p.name;
+        band.append(top, title);
+
+        const foot = document.createElement('div');
+        foot.className = 'sleeve-kr-foot mono';
+        const fLeft = document.createElement('span');
+        fLeft.textContent = 'VERBATIM GROUNDING';
+        const fRight = document.createElement('span');
+        fRight.textContent = 'ED25519';
+        foot.append(fLeft, fRight);
+
+        overlay.append(band, foot);
+        wrap.appendChild(overlay);
+      } else if (style === 'vangelis') {
+        const overlay = document.createElement('div');
+        overlay.className = 'sleeve-overlay sleeve-overlay--vangelis';
+
+        const top = document.createElement('div');
+        top.className = 'sleeve-vg-top';
+        const words = p.name.split(' ');
+        const title = document.createElement('div');
+        title.className = 'sleeve-vg-title';
+        title.textContent = words[0] ?? p.name;
+        const rule = document.createElement('div');
+        rule.className = 'sleeve-vg-rule';
+        const sub = document.createElement('div');
+        sub.className = 'sleeve-vg-sub';
+        sub.textContent = words.slice(1).join(' ') || p.cat;
+        top.append(title, rule, sub);
+
+        const foot = document.createElement('div');
+        foot.className = 'sleeve-vg-foot mono';
+        const fLeft = document.createElement('span');
+        fLeft.textContent = `HP-${p.num}`;
+        const fRight = document.createElement('span');
+        fRight.textContent = p.sleeveSub ?? p.cat;
+        foot.append(fLeft, fRight);
+
+        overlay.append(top, foot);
+        wrap.appendChild(overlay);
+      } else if (style === 'doom') {
+        const overlay = document.createElement('div');
+        overlay.className = 'sleeve-overlay sleeve-overlay--doom';
+
+        const top = document.createElement('div');
+        top.className = 'sleeve-dm-top';
+        const title = document.createElement('div');
+        title.className = 'sleeve-dm-title';
+        title.textContent = p.name;
+        const sub = document.createElement('div');
+        sub.className = 'sleeve-dm-sub mono';
+        sub.textContent = p.sleeveSub ?? p.cat;
+        top.append(title, sub);
+
+        const foot = document.createElement('div');
+        foot.className = 'sleeve-dm-foot mono';
+        const fLeft = document.createElement('span');
+        fLeft.textContent = `HP-${p.num}`;
+        const fRight = document.createElement('span');
+        fRight.textContent = 'SINGLE CONTAINER';
+        foot.append(fLeft, fRight);
+
+        overlay.append(top, foot);
+        wrap.appendChild(overlay);
+      } else if (style === 'chiptune') {
+        const overlay = document.createElement('div');
+        overlay.className = 'sleeve-overlay sleeve-overlay--chiptune';
+
+        const top = document.createElement('div');
+        top.className = 'sleeve-ch-top';
+        const title = document.createElement('div');
+        title.className = 'sleeve-ch-title';
+        title.textContent = p.name;
+        const sub = document.createElement('div');
+        sub.className = 'sleeve-ch-sub mono';
+        sub.textContent = p.sleeveSub ?? p.cat;
+        top.append(title, sub);
+
+        const foot = document.createElement('div');
+        foot.className = 'sleeve-ch-foot mono';
+        const fLeft = document.createElement('span');
+        fLeft.textContent = `HP-${p.num}`;
+        const fRight = document.createElement('span');
+        fRight.textContent = 'PAGES + D1';
+        foot.append(fLeft, fRight);
+
+        overlay.append(top, foot);
+        wrap.appendChild(overlay);
+      } else if (style === 'droste') {
+        const overlay = document.createElement('div');
+        overlay.className = 'sleeve-overlay sleeve-overlay--droste';
+
+        const top = document.createElement('div');
+        top.className = 'sleeve-dr-top';
+        const title = document.createElement('div');
+        title.className = 'sleeve-dr-title';
+        title.textContent = 'High Phidelity';
+        const sub = document.createElement('div');
+        sub.className = 'sleeve-dr-sub mono';
+        sub.textContent = p.sleeveSub ?? p.status;
+        top.append(title, sub);
+
+        const foot = document.createElement('div');
+        foot.className = 'sleeve-dr-foot mono';
+        const fLeft = document.createElement('span');
+        fLeft.textContent = `HP-${p.num}`;
+        const fRight = document.createElement('span');
+        fRight.textContent = p.name.toUpperCase();
+        foot.append(fLeft, fRight);
+
+        overlay.append(top, foot);
+        wrap.appendChild(overlay);
+      } else {
+        const plate = document.createElement('div');
+        plate.className = 'peek-cover-plate';
+        const cat = document.createElement('span');
+        cat.className = 'mono';
+        cat.style.color = p.acc;
+        cat.textContent = `CAT. HP-${p.num} // ${p.cat}`;
+        const name = document.createElement('div');
+        name.className = 'peek-cover-name';
+        name.textContent = p.name;
+        plate.append(cat, name);
+        wrap.appendChild(plate);
+      }
+    }
+
+    return wrap;
   }
 
   const svg = document.createElementNS(SVG_NS, 'svg');
@@ -194,6 +368,16 @@ export function initReleasesRoom(): void {
   const modeAllBtn = relModeAll;
   const roomBody = relRoomBody;
 
+  let releaseCovers: Record<string, string> = {};
+  const releaseCoversEl = document.getElementById('release-covers-data');
+  if (releaseCoversEl?.textContent) {
+    try {
+      releaseCovers = JSON.parse(releaseCoversEl.textContent) as Record<string, string>;
+    } catch {
+      releaseCovers = {};
+    }
+  }
+
   let jukeIdx = 0;
   let relFilter = 'all';
   const jukeSlotEls: HTMLDivElement[] = [];
@@ -234,7 +418,7 @@ export function initReleasesRoom(): void {
     btn.type = 'button';
     btn.className = 'peek-cover-btn';
     btn.setAttribute('aria-label', `Select ${p.name}`);
-    btn.appendChild(buildProjectCoverNode(p));
+    btn.appendChild(buildProjectCoverNode(p, releaseCovers[p.id], true));
     btn.addEventListener('click', () => {
       jukeIdx = idx;
       renderJukebox();
@@ -310,7 +494,7 @@ export function initReleasesRoom(): void {
 
       const thumb = document.createElement('div');
       thumb.className = 'rel-card-thumb';
-      thumb.appendChild(buildProjectCoverNode(p));
+      thumb.appendChild(buildProjectCoverNode(p, releaseCovers[p.id], false));
 
       const meta = document.createElement('div');
       const kicker = document.createElement('span');

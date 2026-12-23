@@ -1,9 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import { JOURNAL_VOLUMES } from '../data/volumes';
+import { getOptimizedVolumeCovers } from '../lib/cover-assets';
 import { groupTracksIntoVolumes, type JournalTrack } from '../lib/journal';
 
 const entries = await getCollection('journal');
+const volumeCovers = await getOptimizedVolumeCovers();
 const tracks: JournalTrack[] = entries.map((entry) => ({
   slug: entry.id,
   code: entry.data.code,
@@ -19,7 +21,11 @@ const tracks: JournalTrack[] = entries.map((entry) => ({
   intro: entry.data.intro,
 }));
 
-const volumes = groupTracksIntoVolumes(JOURNAL_VOLUMES, tracks);
+const volumeMetaWithArt = JOURNAL_VOLUMES.map((vol) => ({
+  ...vol,
+  coverSrc: volumeCovers[vol.id],
+}));
+const volumes = groupTracksIntoVolumes(volumeMetaWithArt, tracks);
 const totalDispatches = tracks.length;
 const serializedCatalog = JSON.stringify(volumes).replace(/</g, '\\u003c');
 ---

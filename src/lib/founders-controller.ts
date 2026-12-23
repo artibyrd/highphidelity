@@ -84,6 +84,7 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
   let pbFocusStage = 1;
   let pbGuided = false;
   let pbHoverId: string | null = null;
+  let pbHoverStage: number | null = null;
   let pbBaseMsg = {
     badge: 'STUDIO SIGNAL',
     tone: 'win',
@@ -114,17 +115,31 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
     renderLcd(badge, tone, text);
   }
 
+  function renderStageHoverLcd(stageIdx: number): void {
+    const st = FOUNDER_STAGES[stageIdx];
+    if (!st) return;
+    renderLcd(
+      `STAGE ${st.num} · ${st.name.toUpperCase()}`,
+      'normal',
+      `Arthur ${st.humanPct}% / Phi ${st.aiPct}% — ${st.hHead} + ${st.aHead}. Click to inspect balance below.`,
+    );
+  }
+
   function inspectJack(item: PatchSource | PatchTarget, hoverKey: string): void {
+    if (pbHoverId === hoverKey) return;
     pbHoverId = hoverKey;
     const tone = item.ring === 'gate' ? 'gate' : item.ring === 'human' ? 'human' : 'ai';
     renderLcd(item.badge, tone, item.info);
-    drawPbCables();
   }
 
   function clearInspect(): void {
+    if (pbHoverId === null) return;
     pbHoverId = null;
-    renderLcd(pbBaseMsg.badge, pbBaseMsg.tone, pbBaseMsg.text);
-    drawPbCables();
+    if (pbHoverStage !== null) {
+      renderStageHoverLcd(pbHoverStage);
+    } else {
+      renderLcd(pbBaseMsg.badge, pbBaseMsg.tone, pbBaseMsg.text);
+    }
   }
 
   /* 3D-Transform-Invariant local coordinates inside pbBoard */
@@ -159,15 +174,13 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
 
       const p1 = localCenterInBoard(srcBtn);
       const p2 = localCenterInBoard(tgtBtn);
-      const focus = tgt.stageIdx === pbFocusStage || pbHoverId === sId || pbHoverId === tId;
+      const focus = tgt.stageIdx === pbFocusStage;
       const col =
-        pbHoverId === sId || pbHoverId === tId
-          ? '#ffffff'
-          : src.ring === 'gate'
-            ? cGate
-            : src.owner === 'human'
-              ? cHuman
-              : cAi;
+        src.ring === 'gate'
+          ? cGate
+          : src.owner === 'human'
+            ? cHuman
+            : cAi;
 
       const mx = (p1.x + p2.x) / 2;
       const my = Math.max(p1.y, p2.y) + Math.max(38, Math.abs(p2.x - p1.x) * 0.2 + 34) * 0.3;
@@ -176,16 +189,24 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
       addSvg(pbSvg, 'path', {
         d,
         fill: 'none',
-        stroke: 'rgba(0,0,0,0.48)',
-        'stroke-width': focus ? '8' : '5.4',
+        stroke: 'rgba(10, 18, 42, 0.62)',
+        'stroke-width': focus ? '8' : '6.2',
+        'stroke-linecap': 'round',
+        transform: 'translate(0 2)',
+      });
+      addSvg(pbSvg, 'path', {
+        d,
+        fill: 'none',
+        stroke: '#101a38',
+        'stroke-width': focus ? '6.4' : '5',
         'stroke-linecap': 'round',
       });
       addSvg(pbSvg, 'path', {
         d,
         fill: 'none',
         stroke: col,
-        'stroke-width': focus ? '4.8' : '3.2',
-        'stroke-opacity': focus ? '1' : '0.72',
+        'stroke-width': focus ? '4.4' : '3.4',
+        'stroke-opacity': '1',
         'stroke-linecap': 'round',
         'data-cable': `${sId}->${tId}`,
       });
@@ -194,8 +215,18 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
           d,
           fill: 'none',
           stroke: '#ffffff',
-          'stroke-width': '2.1',
+          'stroke-width': '2',
           class: 'cable-pulse',
+        });
+      }
+      for (const pt of [p1, p2]) {
+        addSvg(pbSvg, 'circle', {
+          cx: pt.x.toFixed(1),
+          cy: pt.y.toFixed(1),
+          r: focus ? '4.8' : '4',
+          fill: col,
+          stroke: '#101a38',
+          'stroke-width': '1.5',
         });
       }
     }
@@ -269,7 +300,19 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
       );
     });
 
-    pbCounter.textContent = `PATCHED: ${Object.keys(pbConn).length} / ${PATCH_TARGETS.length}`;
+    const patchedCount = Object.keys(pbConn).length;
+    pbCounter.textContent = `PATCHED: ${patchedCount} / ${PATCH_TARGETS.length}`;
+
+    const autoBtn = document.getElementById('pb-auto');
+    const unplugBtn = document.getElementById('pb-unplug');
+    const isRewiring = pbGuided || patchedCount < PATCH_TARGETS.length;
+    if (autoBtn) {
+      autoBtn.setAttribute('aria-pressed', String(!isRewiring));
+      autoBtn.textContent = isRewiring ? '↺ Reset Cables' : '◉ Studio Patch';
+    }
+    if (unplugBtn) {
+      unplugBtn.setAttribute('aria-pressed', String(isRewiring));
+    }
 
     const st = FOUNDER_STAGES[pbFocusStage];
     pbHealth = computeStageHealth(pbFocusStage, pbConn);
@@ -376,15 +419,13 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
       refreshPb();
     });
     bay.addEventListener('mouseenter', () => {
+      pbHoverStage = idx;
       if (!pbHoverId) {
-        renderLcd(
-          `STAGE ${st.num} · ${st.name.toUpperCase()}`,
-          'normal',
-          `Arthur ${st.humanPct}% / Phi ${st.aiPct}% — ${st.hHead} + ${st.aHead}. Click to inspect balance below.`,
-        );
+        renderStageHoverLcd(idx);
       }
     });
     bay.addEventListener('mouseleave', () => {
+      if (pbHoverStage === idx) pbHoverStage = null;
       if (!pbHoverId) renderLcd(pbBaseMsg.badge, pbBaseMsg.tone, pbBaseMsg.text);
     });
 

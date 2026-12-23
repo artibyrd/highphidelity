@@ -175,6 +175,7 @@ export function bootStudioShell(): StudioShellHandle | null {
   // --- 8 Musical-Genre Homepage Pressings (Full-Album Swap) ---
   const sleeveWrapEl = document.getElementById('album-sleeve-wrap');
   const jacketBtnEl = document.getElementById('gatefold-open-btn');
+  const jacketArtImg = document.getElementById('jacket-art-img') as HTMLImageElement | null;
   const jacketArtSvg = document.getElementById('jacket-art-svg') as SVGSVGElement | null;
   const coverCatEl = document.getElementById('cover-cat-code');
   const coverRpmEl = document.getElementById('cover-rpm-code');
@@ -184,6 +185,16 @@ export function bootStudioShell(): StudioShellHandle | null {
   const coverRemixBtn = document.getElementById('cover-remix-btn');
   const coverRemixIdx = document.getElementById('cover-remix-idx');
   const homeLpLabelEl = document.getElementById('home-lp-label');
+
+  let pressingCovers: Record<string, string> = {};
+  const pressingCoversEl = document.getElementById('pressing-covers-data');
+  if (pressingCoversEl?.textContent) {
+    try {
+      pressingCovers = JSON.parse(pressingCoversEl.textContent) as Record<string, string>;
+    } catch {
+      pressingCovers = {};
+    }
+  }
 
   const pressingDeck = createPressingDeck(
     COVER_PRESSINGS.length,
@@ -195,7 +206,16 @@ export function bootStudioShell(): StudioShellHandle | null {
   function applyPressingDom(idx: number): void {
     const item = COVER_PRESSINGS[idx] ?? COVER_PRESSINGS[0];
     jacketBtnEl?.setAttribute('data-genre', item.genre);
-    if (jacketArtSvg) renderGenreAlbumArt(jacketArtSvg, item.genre);
+    const rasterSrc = pressingCovers[item.genre] ?? item.artSrc;
+    if (rasterSrc && jacketArtImg) {
+      jacketArtImg.src = rasterSrc;
+      jacketArtImg.style.display = 'block';
+      if (jacketArtSvg) jacketArtSvg.style.display = 'none';
+    } else if (jacketArtSvg) {
+      if (jacketArtImg) jacketArtImg.style.display = 'none';
+      jacketArtSvg.style.display = 'block';
+      renderGenreAlbumArt(jacketArtSvg, item.genre);
+    }
     if (coverCatEl) coverCatEl.textContent = `HIGH PHIDELITY LLC · CAT. ${item.cat}`;
     if (coverRpmEl) coverRpmEl.textContent = item.rpm;
     if (coverGenrePillEl) coverGenrePillEl.textContent = item.genreLabel;

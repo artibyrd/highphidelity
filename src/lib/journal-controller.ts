@@ -119,16 +119,16 @@ export function initJournalRoom(): void {
     x2: '100%',
     y2: '100%',
   });
-  addSvg(pRimGrad, 'stop', { offset: '0%', 'stop-color': '#f5e7c4' });
-  addSvg(pRimGrad, 'stop', { offset: '42%', 'stop-color': '#c7b897' });
-  addSvg(pRimGrad, 'stop', { offset: '100%', 'stop-color': '#4c556e' });
+  addSvg(pRimGrad, 'stop', { offset: '0%', 'stop-color': '#f0f5fc' });
+  addSvg(pRimGrad, 'stop', { offset: '45%', 'stop-color': '#c4cfdf' });
+  addSvg(pRimGrad, 'stop', { offset: '100%', 'stop-color': '#566685' });
   addSvg(baseSvg, 'circle', {
     cx: '185',
     cy: '190',
     r: '174',
-    fill: 'rgba(5,10,26,0.82)',
-    stroke: 'rgba(247,194,68,0.45)',
-    'stroke-width': '1.2',
+    fill: '#0b132b',
+    stroke: '#8a9ab8',
+    'stroke-width': '1.4',
   });
   addSvg(baseSvg, 'circle', {
     cx: '185',
@@ -152,8 +152,8 @@ export function initJournalRoom(): void {
     cy: '190',
     r: '158',
     fill: 'none',
-    stroke: 'rgba(247,194,68,0.55)',
-    'stroke-width': '2',
+    stroke: '#ffd15c',
+    'stroke-width': '1.8',
     'stroke-dasharray': '3 6',
     class: 'lp-rotor',
   });
@@ -187,31 +187,49 @@ export function initJournalRoom(): void {
   });
   const jLblTop = addSvg(lblG, 'text', {
     x: '185',
-    y: '175',
+    y: '165',
     'text-anchor': 'middle',
     fill: '#ffffff',
     'font-family': 'ui-monospace, monospace',
     'font-weight': '800',
-    'font-size': '9',
+    'font-size': '8.5',
     'letter-spacing': '1.4',
   });
   const jLblBot = addSvg(lblG, 'text', {
     x: '185',
-    y: '214',
+    y: '223',
     'text-anchor': 'middle',
     fill: 'rgba(255,255,255,0.92)',
     'font-family': 'ui-monospace, monospace',
     'font-weight': '800',
-    'font-size': '8',
+    'font-size': '7.8',
     'letter-spacing': '1.2',
+  });
+  // Pressed High Phidelity Phi (Φ) center emblem around the spindle
+  addSvg(lblG, 'circle', {
+    cx: '185',
+    cy: '190',
+    r: '11.5',
+    fill: 'none',
+    stroke: '#ffffff',
+    'stroke-width': '2.4',
+  });
+  addSvg(lblG, 'line', {
+    x1: '185',
+    y1: '173',
+    x2: '185',
+    y2: '207',
+    stroke: '#ffffff',
+    'stroke-width': '2.4',
+    'stroke-linecap': 'round',
   });
   addSvg(lblG, 'circle', {
     cx: '185',
     cy: '190',
-    r: '6',
+    r: '4.2',
     fill: '#060b18',
     stroke: '#ffffff',
-    'stroke-width': '1.5',
+    'stroke-width': '1.2',
   });
   // Stationary overhead light reflection wedges
   addSvg(discSvg, 'path', {
@@ -234,16 +252,16 @@ export function initJournalRoom(): void {
   armSvg.setAttribute('class', 'platter-layer tonearm-overlay');
   const aDefs = addSvg(armSvg, 'defs', {});
   const gimbG = addSvg(aDefs, 'radialGradient', { id: 'gimbal-g', cx: '32%', cy: '28%', r: '70%' });
-  addSvg(gimbG, 'stop', { offset: '0%', 'stop-color': '#ede3cc' });
-  addSvg(gimbG, 'stop', { offset: '55%', 'stop-color': '#8c8678' });
-  addSvg(gimbG, 'stop', { offset: '100%', 'stop-color': '#2c2f3b' });
+  addSvg(gimbG, 'stop', { offset: '0%', 'stop-color': '#f0f5fc' });
+  addSvg(gimbG, 'stop', { offset: '55%', 'stop-color': '#9aa8c2' });
+  addSvg(gimbG, 'stop', { offset: '100%', 'stop-color': '#35435e' });
   addSvg(armSvg, 'circle', {
     cx: '338',
     cy: '54',
     r: '26',
-    fill: 'rgba(5,10,26,0.82)',
-    stroke: 'rgba(247,194,68,0.42)',
-    'stroke-width': '1',
+    fill: '#0b132b',
+    stroke: '#8a9ab8',
+    'stroke-width': '1.2',
   });
   addSvg(armSvg, 'circle', { cx: '341', cy: '57', r: '22', fill: 'rgba(0,0,0,0.52)' });
   addSvg(armSvg, 'circle', {
@@ -282,8 +300,8 @@ export function initJournalRoom(): void {
     width: '18',
     height: '20',
     rx: '2',
-    fill: '#a8a296',
-    stroke: 'rgba(255,255,255,0.32)',
+    fill: '#b8c4d9',
+    stroke: 'rgba(255,255,255,0.42)',
     'stroke-width': '0.8',
   });
   addSvg(jArm, 'path', {
@@ -358,7 +376,7 @@ export function initJournalRoom(): void {
 
     quickBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === jVolIdx)));
     pSideLbl.textContent = jSideB ? 'SIDE B · PHI (AI)' : 'SIDE A · ARTHUR';
-    pSideLbl.style.color = jSideB ? 'var(--vermilion)' : 'var(--cyan)';
+    pSideLbl.classList.toggle('is-side-b', jSideB);
     jLabelCircle.setAttribute('fill', jSideB ? vol.accentB : vol.accentA);
     jLblTop.textContent = jSideB ? 'SIDE B' : 'SIDE A';
     jLblBot.textContent = jSideB ? 'PHI (AI)' : 'ARTHUR';
@@ -382,8 +400,8 @@ export function initJournalRoom(): void {
         r: String(r),
         class: 'lp-groove',
         'stroke-width': '25',
-        stroke: i === jTrackIdx ? (jSideB ? '#f7c244' : '#7ea2ff') : 'rgba(255,255,255,0.04)',
-        'stroke-opacity': i === jTrackIdx ? '0.45' : '1',
+        stroke: i === jTrackIdx ? (jSideB ? '#ff8c24' : '#7ea2ff') : 'rgba(255,255,255,0.04)',
+        'stroke-opacity': i === jTrackIdx ? (jSideB ? '0.78' : '0.45') : '1',
         role: 'button',
         tabindex: '0',
         'aria-label': `Cue track ${track.code}: ${track.title}`,
@@ -653,14 +671,44 @@ export function initJournalRoom(): void {
       sl.style.setProperty('--vol-accent', v.accentA);
       const peek = document.createElement('div');
       peek.className = 'crate-disc-peek';
+      const cratePhi = document.createElementNS(SVG_NS, 'svg');
+      cratePhi.setAttribute('viewBox', '0 0 46 28');
+      cratePhi.setAttribute('class', 'crate-disc-phi');
+      cratePhi.setAttribute('aria-hidden', 'true');
+      addSvg(cratePhi, 'circle', {
+        cx: '23',
+        cy: '24',
+        r: '8.5',
+        fill: 'none',
+        stroke: '#ffffff',
+        'stroke-width': '2',
+      });
+      addSvg(cratePhi, 'line', {
+        x1: '23',
+        y1: '10',
+        x2: '23',
+        y2: '28',
+        stroke: '#ffffff',
+        'stroke-width': '2',
+      });
+      peek.appendChild(cratePhi);
       const front = document.createElement('div');
       front.className = 'crate-jacket-front';
       if (v.coverSrc) {
-        front.style.backgroundImage = `linear-gradient(180deg, rgba(252,248,239,0.78), rgba(252,248,239,0.92)), url(${v.coverSrc})`;
-        front.style.backgroundSize = 'cover';
+        front.classList.add('has-cover-art');
+        const img = document.createElement('img');
+        img.src = v.coverSrc;
+        img.alt = `${v.title} LP sleeve artwork`;
+        img.width = 560;
+        img.height = 560;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.className = 'crate-cover-img';
+        front.appendChild(img);
       }
 
       const top = document.createElement('div');
+      top.className = 'crate-vol-top';
       const k = document.createElement('span');
       k.className = 'mono';
       k.style.color = 'var(--cobalt)';

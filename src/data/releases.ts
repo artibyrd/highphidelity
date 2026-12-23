@@ -6,6 +6,15 @@ export type ReleaseCategory =
   | 'Indie Web'
   | 'Meta Studio';
 
+export type ReleaseSleeveStyle =
+  | 'default'
+  | 'ecm'
+  | 'krautrock'
+  | 'vangelis'
+  | 'doom'
+  | 'chiptune'
+  | 'droste';
+
 export interface StudioRelease {
   id: 'trycycle' | 'credence' | 'agy' | 'powercord' | 'badges' | 'highphidelity';
   num: string;
@@ -21,6 +30,8 @@ export interface StudioRelease {
   repoUrl: string;
   repoLabel: string;
   coverSrc?: string;
+  sleeveStyle?: ReleaseSleeveStyle;
+  sleeveSub?: string;
 }
 
 export const RELEASE_CATEGORIES: readonly ('all' | ReleaseCategory)[] = [
@@ -48,6 +59,8 @@ export const RELEASES: readonly StudioRelease[] = [
     liveLabel: 'Visit trycycle.today ↗',
     repoUrl: 'https://github.com/artibyrd/trycycle',
     repoLabel: 'GitHub Source',
+    sleeveStyle: 'ecm',
+    sleeveSub: 'DAILY RHYTHM · ZK',
   },
   {
     id: 'credence',
@@ -63,6 +76,8 @@ export const RELEASES: readonly StudioRelease[] = [
     liveLabel: 'Visit credence.run ↗',
     repoUrl: 'https://github.com/artibyrd/credence',
     repoLabel: 'GitHub Source',
+    sleeveStyle: 'krautrock',
+    sleeveSub: 'G=1.00 // P2P TRUST',
   },
   {
     id: 'agy',
@@ -78,6 +93,8 @@ export const RELEASES: readonly StudioRelease[] = [
     liveLabel: 'Browse 21 Plugins ↗',
     repoUrl: 'https://github.com/artibyrd/antigravity-customizations',
     repoLabel: 'GitHub Repo',
+    sleeveStyle: 'vangelis',
+    sleeveSub: '21 MODULAR PLUGINS',
   },
   {
     id: 'powercord',
@@ -93,6 +110,8 @@ export const RELEASES: readonly StudioRelease[] = [
     liveLabel: 'Explore Powercord ↗',
     repoUrl: 'https://github.com/artibyrd/powercord',
     repoLabel: 'GitHub Repo',
+    sleeveStyle: 'doom',
+    sleeveSub: 'LUTEBOT · MIDI · PYTHON',
   },
   {
     id: 'badges',
@@ -108,6 +127,8 @@ export const RELEASES: readonly StudioRelease[] = [
     liveLabel: 'Explore Archive ↗',
     repoUrl: 'https://github.com/artibyrd/web-badges-world',
     repoLabel: 'GitHub Repo',
+    sleeveStyle: 'chiptune',
+    sleeveSub: '80×15 INDIE WEB ARCHIVE',
   },
   {
     id: 'highphidelity',
@@ -123,5 +144,7 @@ export const RELEASES: readonly StudioRelease[] = [
     liveLabel: 'Inspect Studio Repo ↗',
     repoUrl: 'https://github.com/artibyrd/highphidelity',
     repoLabel: 'Public Source',
+    sleeveStyle: 'droste',
+    sleeveSub: 'YOU ARE HERE · RECURSIVE EDITION',
   },
 ];

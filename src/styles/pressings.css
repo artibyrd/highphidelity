@@ -36,10 +36,47 @@
 
 .jacket-art-svg,
 .jacket-art-img {
+  position: absolute;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
   display: block;
   object-fit: cover;
+}
+
+/* Calibrated radial + top/bottom contrast scrim guaranteeing crisp WCAG legibility over bespoke covers */
+.jacket-art-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 10, 24, 0.56) 0%, rgba(6, 10, 24, 0.16) 28%, rgba(6, 10, 24, 0.24) 72%, rgba(6, 10, 24, 0.68) 100%),
+    radial-gradient(circle at 50% 50%, rgba(6, 10, 24, 0.12) 0%, rgba(6, 10, 24, 0.44) 100%);
+}
+
+.album-jacket[data-genre='jazz'] .jacket-art-scrim {
+  background:
+    linear-gradient(135deg, rgba(6, 12, 32, 0.64) 0%, rgba(6, 12, 32, 0.22) 55%, rgba(6, 12, 32, 0.44) 100%);
+}
+.album-jacket[data-genre='synth'] .jacket-art-scrim {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(6, 10, 28, 0.56) 0%, rgba(6, 10, 28, 0.24) 68%, rgba(6, 10, 28, 0.52) 100%);
+}
+.album-jacket[data-genre='classical'] .jacket-art-scrim {
+  background:
+    linear-gradient(180deg, rgba(6, 10, 24, 0.34) 0%, rgba(6, 10, 24, 0.12) 42%, rgba(6, 10, 24, 0.68) 100%);
+}
+.album-jacket[data-genre='funk'] .jacket-art-scrim {
+  background:
+    linear-gradient(225deg, rgba(10, 8, 28, 0.62) 0%, rgba(10, 8, 28, 0.22) 52%, rgba(10, 8, 28, 0.46) 100%);
+}
+.album-jacket[data-genre='lofi'] .jacket-art-scrim {
+  background:
+    linear-gradient(325deg, rgba(6, 12, 34, 0.68) 0%, rgba(6, 12, 34, 0.22) 55%, rgba(6, 12, 34, 0.42) 100%);
+}
+.album-jacket[data-genre='industrial'] .jacket-art-scrim {
+  background:
+    linear-gradient(180deg, rgba(6, 8, 18, 0.32) 0%, rgba(6, 8, 18, 0.18) 46%, rgba(6, 8, 18, 0.72) 100%);
 }
 
 .jacket-topbar,

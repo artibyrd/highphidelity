@@ -1,7 +1,10 @@
 ---
 import { COVER_PRESSINGS } from '../data/pressings';
+import { getOptimizedPressingCovers } from '../lib/cover-assets';
 
 const first = COVER_PRESSINGS[0];
+const pressingCovers = await getOptimizedPressingCovers();
+const serializedPressingCovers = JSON.stringify(pressingCovers).replace(/</g, '\\u003c');
 ---
 
 <!-- Integrated Bottom-Left Light / Dark Toggle on Closed Cover (Matches Spine Rail Position) -->
@@ -69,12 +72,24 @@ const first = COVER_PRESSINGS[0];
         aria-label="Open High Phidelity Studio Gatefold"
       >
         <div class="jacket-art-layer" aria-hidden="true">
+          <img
+            class="jacket-art-img"
+            id="jacket-art-img"
+            src={pressingCovers[first.genre]}
+            alt=""
+            width="760"
+            height="760"
+            decoding="async"
+            fetchpriority="high"
+          />
           <svg
             class="jacket-art-svg"
             id="jacket-art-svg"
             viewBox="0 0 448 448"
             preserveAspectRatio="xMidYMid slice"
+            style="display:none;"
           ></svg>
+          <div class="jacket-art-scrim"></div>
         </div>
 
         <div class="jacket-topbar">
@@ -90,7 +105,7 @@ const first = COVER_PRESSINGS[0];
           <div class="jacket-hero-inner">
             <span class="genre-pill" id="cover-genre-pill">{first.genreLabel}</span>
             <div class="mono jacket-kicker">
-              INDIE PRODUCT STUDIO · ARTHUR DAVIS (@ARTIBYRD) + PHI
+              INDIE PRODUCT STUDIO · ARTHUR DAVIS + PHI
             </div>
             <h1 class="jacket-title" id="cover-tagline">
               {first.lines.map((line) => (
@@ -127,4 +142,5 @@ const first = COVER_PRESSINGS[0];
       </button>
     </div>
   </div>
+  <script type="application/json" id="pressing-covers-data" set:html={serializedPressingCovers}></script>
 </div>
