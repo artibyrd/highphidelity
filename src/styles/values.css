@@ -27,8 +27,8 @@
 }
 
 .val-wing {
-  border-radius: var(--r-panel);
-  padding: clamp(1.2rem, 2.2cqi, 1.65rem);
+  border-radius: 12px;
+  padding: clamp(1.25rem, 2.2cqi, 1.7rem);
   background: var(--card-bg);
   color: var(--ink);
   border: 1.5px solid var(--line);
@@ -36,7 +36,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.1rem;
+  gap: 1.15rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease,
     color 0.3s ease, opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
 }
@@ -60,11 +60,14 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
+  padding-block-end: 0.55rem;
+  border-block-end: 1px solid var(--line);
 }
 
 .val-wing-meta .mono {
-  font-size: 0.61rem;
-  letter-spacing: 0.1em;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
   white-space: nowrap;
 }
 
@@ -74,6 +77,10 @@
 
 .val-index-label {
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
+  background: rgba(16, 30, 71, 0.08);
 }
 
 .val-kicker--noise {
@@ -83,42 +90,63 @@
 .val-gate-badge {
   color: var(--cobalt);
   white-space: nowrap;
+  padding: 0.14rem 0.44rem;
+  border-radius: 4px;
+  background: rgba(16, 30, 71, 0.08);
 }
 
 .val-wing-head {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.95rem;
+  margin-block-start: 0.15rem;
 }
 
 .val-wing-title {
   margin: 0;
-  font-size: clamp(1.35rem, 1rem + 1.2cqi, 1.85rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  font-family: var(--font-serif);
+  font-size: clamp(1.48rem, 1.1rem + 1.15cqi, 1.92rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
 .val-wing-title--noise {
+  font-family: var(--font-sans);
+  font-size: clamp(1.26rem, 0.96rem + 1.05cqi, 1.66rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.08;
   color: var(--vermilion-deep);
 }
 
 .val-wing-copy {
   margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.62;
+  font-family: var(--font-serif);
+  font-size: 1.03rem;
+  line-height: 1.64;
+  letter-spacing: 0.004em;
   color: var(--muted);
 }
 
+.val-wing--noise .val-wing-copy {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+}
+
 .emblem-badge {
-  inline-size: 54px;
-  block-size: 54px;
-  border-radius: var(--r-panel);
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 9px;
   background: var(--obsidian);
   color: var(--cyan);
   display: grid;
   place-items: center;
-  box-shadow: 0 12px 26px rgba(7, 13, 30, 0.18);
+  box-shadow: 0 10px 22px rgba(7, 13, 30, 0.18);
   flex-shrink: 0;
 }
 
@@ -138,12 +166,18 @@
   transform: scale(1.02);
 }
 
+.values-triptych:not(.is-noise) .val-wing--signal .val-wing-meta {
+  border-block-end-color: rgba(247, 194, 68, 0.34);
+}
+
 .values-triptych:not(.is-noise) .val-wing--signal .mono {
   color: var(--cyan);
 }
 
 .values-triptych:not(.is-noise) .val-wing--signal .val-index-label {
-  color: #dce8ff;
+  color: #f4f8ff;
+  background: rgba(8, 16, 44, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .values-triptych:not(.is-noise) .val-wing--signal h2 {
@@ -151,11 +185,13 @@
 }
 
 .values-triptych:not(.is-noise) .val-wing--signal p {
-  color: #edf2ff;
+  color: #eef3ff;
 }
 
 .values-triptych:not(.is-noise) .val-wing--signal .val-wing-proof {
-  border-block-start-color: rgba(247, 194, 68, 0.42);
+  background: rgba(8, 16, 46, 0.34);
+  border: 1px solid rgba(247, 194, 68, 0.34);
+  border-inline-start: 3px solid var(--cyan);
 }
 
 .values-triptych:not(.is-noise) .val-wing--signal .emblem-badge {
@@ -182,12 +218,18 @@
   transform: scale(1.02);
 }
 
+.values-triptych.is-noise .val-wing--noise .val-wing-meta {
+  border-block-end-color: rgba(255, 138, 158, 0.34);
+}
+
 .values-triptych.is-noise .val-wing--noise .val-kicker--noise {
   color: #ffb8c6;
 }
 
 .values-triptych.is-noise .val-wing--noise .val-gate-badge {
   color: #ffe08a;
+  background: rgba(28, 4, 11, 0.52);
+  border: 1px solid rgba(255, 138, 158, 0.42);
 }
 
 .values-triptych.is-noise .val-wing--noise .emblem-badge--noise {
@@ -227,24 +269,31 @@
 }
 
 .val-wing-proof {
-  padding-block-start: 0.9rem;
-  border-block-start: 1.5px solid var(--line);
+  padding: 0.82rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--cobalt);
+  background: rgba(16, 30, 71, 0.04);
   min-block-size: 92px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 0.32rem;
 }
 
 .val-proof-label {
   display: block;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   color: var(--cobalt);
-  margin-block-end: 0.3rem;
 }
 
 .val-proof-copy {
   margin: 0;
-  font-size: 0.89rem;
-  line-height: 1.52;
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  line-height: 1.54;
   color: var(--ink);
 }
 
@@ -255,28 +304,40 @@
   padding-block-start: 0.9rem;
   border-block-start: 1.5px solid rgba(255, 41, 91, 0.2);
   min-block-size: 92px;
-  align-items: center;
+  align-items: stretch;
 }
 
 .val-telem-cell {
-  padding: 0.55rem 0.65rem;
-  border-radius: var(--r-panel);
+  padding: 0.62rem 0.72rem;
+  border-radius: 8px;
   background: rgba(7, 13, 30, 0.045);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .val-telem-key {
-  font-size: 0.56rem;
+  font-size: 0.53rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   color: var(--muted);
 }
 
 .val-telem-val {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
-  margin-block-start: 0.18rem;
+  margin-block-start: 0.24rem;
 }
 
 .val-telem-status {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
   color: var(--emerald);
-  margin-block-start: 0.18rem;
+  margin-block-start: 0.24rem;
 }
 
 :root[data-polarity='midnight'] .val-telem-cell {
@@ -334,28 +395,41 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-block-end: 0.45rem;
-  border-block-end: 1.5px solid rgba(18, 36, 89, 0.2);
+  padding-block-end: 0.5rem;
+  border-block-end: 1.5px solid rgba(18, 36, 89, 0.22);
 }
 
 .liss-head-title {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
   color: #102052;
 }
 
 .liss-head-freq {
-  color: #3f4b66;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  padding: 0.16rem 0.46rem;
+  border-radius: var(--r-panel);
+  background: #102052;
+  color: #ffd15c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .values-triptych.is-noise .liss-console-head {
-  border-block-end-color: rgba(140, 20, 42, 0.24);
+  border-block-end-color: rgba(140, 20, 42, 0.26);
 }
 
 .values-triptych.is-noise .liss-head-title {
-  color: #8c142a;
+  color: #6b0f22;
 }
 
 .values-triptych.is-noise .liss-head-freq {
-  color: #5c1e2a;
+  background: #470a1a;
+  color: #ffd6de;
 }
 
 /* Deep Cobalt / Crimson Recessed Orbital Bezel Mounted in Satin Silver Chassis */
