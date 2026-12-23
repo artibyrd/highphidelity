@@ -1,5 +1,7 @@
 ---
 import GatefoldCover from '../components/GatefoldCover.astro';
+import RoomReleases from '../components/RoomReleases.astro';
+import RoomValues from '../components/RoomValues.astro';
 import SpineRail from '../components/SpineRail.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -13,44 +15,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <main class="workspace" id="workspace">
         <div class="gatefold-stage">
-          <!-- ROOM 01: RELEASES (Interior lands in Milestone 3) -->
-          <section class="room is-active" data-room-panel="releases" aria-label="Studio Releases Showcase">
-            <div class="room-header">
-              <div>
-                <span class="mono" style="color:var(--cobalt);">01 · STUDIO CATALOG · 6 RELEASES</span>
-                <h1 class="room-title">Now Pressing</h1>
-              </div>
-            </div>
-            <div class="room-body">
-              <div class="room-placeholder-card">
-                <span class="mono" style="color:var(--cobalt);">COMPONENT 2 · NEXT MILESTONE</span>
-                <h2>Vinyl-Peek 3D Jukebox &amp; All Releases</h2>
-                <p>
-                  Trycycle, Credence, Antigravity Customizations, Powercord, Web Badges World, and
-                  highphidelity.com land here in Milestone 3.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- ROOM 02: CORE VALUES (Interior lands in Milestone 3) -->
-          <section class="room" data-room-panel="values" aria-label="Eight Core Values">
-            <div class="room-header">
-              <div>
-                <span class="mono" style="color:var(--cobalt);">02 · STUDIO ETHOS · 8 HARMONIC PRINCIPLES</span>
-                <h1 class="room-title">High-Fidelity Signal</h1>
-              </div>
-            </div>
-            <div class="room-body">
-              <div class="room-placeholder-card">
-                <span class="mono" style="color:var(--cobalt);">COMPONENT 3 · NEXT MILESTONE</span>
-                <h2>Golden-Ratio XY Lissajous Console</h2>
-                <p>
-                  Our 8 locked Core Values and live harmonic oscilloscope land here in Milestone 3.
-                </p>
-              </div>
-            </div>
-          </section>
+          <RoomReleases />
+          <RoomValues />
 
           <!-- ROOM 03: CO-FOUNDERS (Interior lands in Milestone 4) -->
           <section class="room" data-room-panel="founders" aria-label="Co-Founders Patchbay">

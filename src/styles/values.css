@@ -1,0 +1,414 @@
+/* =========================================================================
+   COMPONENT 3 (3F) — SYMMETRICAL TRI-PANEL XY LISSAJOUS HARMONIC CONSOLE
+   ========================================================================= */
+
+.values-triptych {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(305px, 365px) minmax(0, 1fr);
+  gap: clamp(1rem, 2.2cqi, 1.85rem);
+  align-items: stretch;
+}
+
+@container stage (max-width: 960px) {
+  .values-triptych {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .liss-console {
+    grid-column: 1 / -1;
+    order: -1;
+    margin-inline: auto;
+  }
+}
+
+@container stage (max-width: 600px) {
+  .values-triptych {
+    grid-template-columns: 1fr;
+  }
+}
+
+.val-wing {
+  border-radius: var(--r-panel);
+  padding: clamp(1.2rem, 2.2cqi, 1.65rem);
+  background: var(--card-bg);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--sh-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease,
+    color 0.3s ease, opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+}
+
+.val-wing--signal {
+  border-block-start: 4px solid var(--cobalt);
+}
+
+.val-wing--noise {
+  border-block-start: 4px solid var(--vermilion);
+}
+
+.val-wing-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.val-wing-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.val-wing-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.val-wing-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 1rem + 1.2cqi, 1.85rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.val-wing-title--noise {
+  color: var(--vermilion-deep);
+}
+
+.val-wing-copy {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.emblem-badge {
+  inline-size: 54px;
+  block-size: 54px;
+  border-radius: var(--r-panel);
+  background: var(--obsidian);
+  color: var(--cyan);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 26px rgba(7, 13, 30, 0.18);
+  flex-shrink: 0;
+}
+
+.emblem-badge--noise {
+  color: var(--vermilion);
+}
+
+/* Dramatic Pure Signal (Sapphire/Gold) <-> Raw Noise (Crimson/Vermilion) Polarity */
+.values-triptych:not(.is-noise) .val-wing--signal {
+  background: var(--sig-active-bg);
+  border: 1.5px solid var(--cyan);
+  color: #f4f8ff;
+  box-shadow:
+    5px 8px 0 rgba(16, 32, 86, 0.22),
+    12px 24px 48px rgba(24, 52, 136, 0.3),
+    inset 0 1px 0 rgba(247, 194, 68, 0.48);
+  transform: scale(1.02);
+}
+
+.values-triptych:not(.is-noise) .val-wing--signal .mono {
+  color: var(--cyan);
+}
+
+.values-triptych:not(.is-noise) .val-wing--signal h2 {
+  color: #ffffff;
+}
+
+.values-triptych:not(.is-noise) .val-wing--signal p {
+  color: #edf2ff;
+}
+
+.values-triptych:not(.is-noise) .val-wing--signal .val-wing-proof {
+  border-block-start-color: rgba(247, 194, 68, 0.42);
+}
+
+.values-triptych:not(.is-noise) .val-wing--signal .emblem-badge {
+  background: rgba(247, 194, 68, 0.14);
+  border: 1px solid rgba(247, 194, 68, 0.85);
+  color: var(--cyan);
+}
+
+.values-triptych:not(.is-noise) .val-wing--noise,
+.values-triptych.is-noise .val-wing--signal {
+  opacity: 0.44;
+  filter: saturate(0.22) blur(1.1px);
+  transform: scale(0.97);
+}
+
+.values-triptych.is-noise .val-wing--noise {
+  background: var(--noise-active-bg);
+  border: 1.5px solid var(--vermilion);
+  color: #fff1f4;
+  box-shadow:
+    5px 8px 0 rgba(70, 8, 22, 0.26),
+    12px 24px 48px rgba(220, 40, 60, 0.32),
+    inset 0 1px 0 rgba(255, 145, 165, 0.42);
+  transform: scale(1.02);
+}
+
+.values-triptych.is-noise .val-wing--noise p {
+  color: #ffd4de;
+}
+
+.values-triptych.is-noise .val-wing--noise h3 {
+  color: #ffffff;
+}
+
+.values-triptych.is-noise .val-telem-cell {
+  background: rgba(255, 41, 91, 0.16);
+  border: 1px solid rgba(255, 41, 91, 0.35);
+}
+
+.values-triptych.is-noise .val-telem-cell .mono {
+  color: #ffb3c5;
+}
+
+.val-wing-proof {
+  padding-block-start: 0.9rem;
+  border-block-start: 1.5px solid var(--line);
+  min-block-size: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.val-proof-label {
+  display: block;
+  color: var(--cobalt);
+  margin-block-end: 0.3rem;
+}
+
+.val-proof-copy {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.val-telemetry-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding-block-start: 0.9rem;
+  border-block-start: 1.5px solid rgba(255, 41, 91, 0.2);
+  min-block-size: 92px;
+  align-items: center;
+}
+
+.val-telem-cell {
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--r-panel);
+  background: rgba(7, 13, 30, 0.045);
+}
+
+:root[data-polarity='midnight'] .val-telem-cell {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Center Sculptural Orbital XY Lissajous Console (Crisp Hairline Strokes) */
+.liss-console {
+  inline-size: 100%;
+  max-inline-size: 365px;
+  background: var(--panel-bg);
+  border-radius: var(--r-panel);
+  border: 1.5px solid var(--panel-stroke);
+  border-block-start: 2.5px solid var(--cyan);
+  box-shadow: var(--sh-panel);
+  padding: 1rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  color: #ffffff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.values-triptych.is-noise .liss-console {
+  background: var(--panel-noise-bg);
+  border: 1.5px solid rgba(255, 94, 120, 0.85);
+  border-block-start: 2.5px solid #ff7085;
+  box-shadow:
+    6px 10px 0 rgba(80, 10, 26, 0.28),
+    12px 24px 48px rgba(220, 40, 60, 0.32),
+    inset 0 1px 0 rgba(255, 175, 190, 0.45);
+}
+
+.liss-console-head {
+  inline-size: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block-end: 0.42rem;
+  border-block-end: 1px solid rgba(247, 194, 68, 0.36);
+}
+
+.orbital-bezel {
+  position: relative;
+  inline-size: min(305px, 72vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #101f52;
+  border: 1.5px solid rgba(247, 194, 68, 0.75);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+
+.values-triptych.is-noise .orbital-bezel {
+  background: #330714;
+  border-color: rgba(255, 94, 120, 0.85);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+.scope-aperture {
+  inline-size: 62%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--scope-bg);
+  border: 1.5px solid rgba(247, 194, 68, 0.82);
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.96),
+    0 0 0 1px rgba(0, 0, 0, 0.65);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scope-aperture::before,
+.scope-aperture::after {
+  content: '';
+  position: absolute;
+  background: rgba(247, 194, 68, 0.16);
+  pointer-events: none;
+}
+
+.scope-aperture::before {
+  inline-size: 100%;
+  block-size: 1px;
+}
+
+.scope-aperture::after {
+  block-size: 100%;
+  inline-size: 1px;
+}
+
+.scope-aperture.is-noise {
+  border-color: rgba(255, 74, 102, 0.9);
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.96),
+    0 0 0 1px rgba(0, 0, 0, 0.72);
+}
+
+.scope-aperture.is-noise::before,
+.scope-aperture.is-noise::after {
+  background: rgba(255, 74, 102, 0.2);
+}
+
+.liss-canvas {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.orbital-node {
+  position: absolute;
+  inline-size: 38px;
+  block-size: 38px;
+  margin-inline-start: -19px;
+  margin-block-start: -19px;
+  border-radius: 50%;
+  background: #0a1333;
+  border: 1.25px solid rgba(255, 255, 255, 0.42);
+  color: #edf2ff;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease,
+    border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.orbital-node:hover {
+  border-color: var(--cyan);
+  background: #132359;
+  color: #ffffff;
+  transform: scale(1.07);
+}
+
+.orbital-node[aria-selected='true'] {
+  background: var(--cyan);
+  border: 1.5px solid #ffffff;
+  color: #090e1f;
+  transform: scale(1.12);
+  box-shadow: 0 0 14px rgba(247, 194, 68, 0.55);
+}
+
+.orbital-bezel.is-noise .orbital-node[aria-selected='true'] {
+  background: var(--vermilion);
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 66, 93, 0.65);
+}
+
+.gate-switch {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--panel-well-deep);
+  padding: 4px;
+  border-radius: var(--r-panel);
+  border: 1px solid rgba(247, 194, 68, 0.45);
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.85);
+  inline-size: 100%;
+  max-inline-size: 290px;
+}
+
+.gate-opt {
+  padding: 0.48rem 0.65rem;
+  border: none;
+  border-radius: var(--r-panel);
+  background: transparent;
+  color: var(--obsidian-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.gate-opt[aria-pressed='true'] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 0 rgba(5, 8, 20, 0.85),
+    0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.gate-opt[aria-pressed='true'].gate-opt--signal {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.gate-opt[aria-pressed='true'].gate-opt--noise {
+  background: var(--vermilion);
+  color: #ffffff;
+}

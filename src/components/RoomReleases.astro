@@ -1,0 +1,47 @@
+---
+import { RELEASES } from '../data/releases';
+---
+
+<section class="room is-active" data-room-panel="releases" aria-label="Studio Releases Showcase">
+  <div class="room-header">
+    <div>
+      <span class="mono" style="color:var(--cobalt);">
+        01 · STUDIO CATALOG · {RELEASES.length} RELEASES
+      </span>
+      <h1 class="room-title">Now Pressing</h1>
+    </div>
+    <div class="j-header-controls">
+      <div id="juke-step-ctrls" class="juke-step-ctrls">
+        <button type="button" class="step-btn" id="juke-prev">← Prev</button>
+        <button type="button" class="step-btn" id="juke-next">Next →</button>
+      </div>
+      <div class="mode-rocker" role="group" aria-label="Switch between Featured Carousel and All Releases">
+        <button type="button" class="mode-btn" id="rel-mode-featured" aria-pressed="true">
+          ◉ Featured
+        </button>
+        <button type="button" class="mode-btn" id="rel-mode-all" aria-pressed="false">
+          ⊞ All Releases ({RELEASES.length})
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="room-body" id="rel-room-body">
+    <div class="juke-stage-wrap" id="rel-featured-view">
+      <div class="juke-viewport" id="juke-track">
+        <div class="floor-glow" aria-hidden="true"></div>
+      </div>
+      <div class="juke-readout-deck" id="juke-info"></div>
+    </div>
+
+    <div id="rel-all-view" style="display:none;">
+      <div class="all-releases-bar">
+        <div class="rel-filters" id="rel-filters"></div>
+        <span class="mono" style="color:var(--muted);">
+          FINITE FEATURED CAROUSEL ABOVE · FULL CATALOG SCALES HERE
+        </span>
+      </div>
+      <div class="all-releases-grid" id="rel-all-grid"></div>
+    </div>
+  </div>
+</section>

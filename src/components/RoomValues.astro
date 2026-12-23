@@ -1,0 +1,106 @@
+---
+---
+
+<section class="room" data-room-panel="values" aria-label="Eight Core Values">
+  <div class="room-header">
+    <div>
+      <span class="mono" style="color:var(--cobalt);">
+        02 · STUDIO ETHOS · 8 HARMONIC PRINCIPLES
+      </span>
+      <h1 class="room-title">High-Fidelity Signal</h1>
+    </div>
+    <div class="juke-step-ctrls">
+      <button type="button" class="step-btn" id="liss-prev">↺ Prev</button>
+      <button type="button" class="step-btn" id="liss-next">Next ↻</button>
+    </div>
+  </div>
+
+  <div class="room-body">
+    <div class="values-triptych" id="values-triptych">
+      <!-- LEFT WING: PURE SIGNAL (WHAT WE BUILD) -->
+      <article class="val-wing val-wing--signal">
+        <div class="val-wing-top">
+          <div class="val-wing-meta">
+            <span class="mono" style="color:var(--cobalt);">● PURE SIGNAL · WHAT WE BUILD</span>
+            <span class="mono" id="liss-index-label" style="color:var(--muted);">01 / 08</span>
+          </div>
+          <div class="val-wing-head">
+            <div class="emblem-badge" id="liss-emblem"></div>
+            <h2 id="liss-title" class="val-wing-title">High-Fidelity Truth</h2>
+          </div>
+          <p id="liss-body" class="val-wing-copy"></p>
+        </div>
+
+        <div class="val-wing-proof">
+          <strong class="mono val-proof-label">✓ PROOF IN OUR STUDIO</strong>
+          <p id="liss-proof-text" class="val-proof-copy"></p>
+        </div>
+      </article>
+
+      <!-- CENTER PIECE: SCULPTURAL ORBITAL XY LISSAJOUS CONSOLE -->
+      <div class="liss-console">
+        <div class="liss-console-head">
+          <span class="mono" style="color:var(--cyan);">XY VECTOR SCOPE · Φ</span>
+          <span class="mono" id="liss-scope-freq" style="color:var(--obsidian-muted);">RATIO 1:1</span>
+        </div>
+
+        <div class="orbital-bezel" id="orbital-bezel" aria-label="8-Value Harmonic Orbital Dial">
+          <div class="scope-aperture" id="scope-aperture">
+            <canvas id="liss-canvas" class="liss-canvas" width="260" height="260"></canvas>
+          </div>
+        </div>
+
+        <div class="gate-switch" role="group" aria-label="Noise Gate Switch">
+          <button type="button" class="gate-opt gate-opt--signal" id="gate-signal" aria-pressed="true">
+            ● Pure Signal
+          </button>
+          <button type="button" class="gate-opt gate-opt--noise" id="gate-noise" aria-pressed="false">
+            ⚡ Raw Noise
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT WING: REFUSED NOISE (MIRROR-BALANCED TO LEFT WING) -->
+      <article class="val-wing val-wing--noise">
+        <div class="val-wing-top">
+          <div class="val-wing-meta">
+            <span class="mono" style="color:var(--vermilion-deep);">✗ NOISE FLOOR · WHAT WE REFUSE</span>
+            <span class="mono" id="liss-gate-badge" style="color:var(--cobalt);">FILTERED</span>
+          </div>
+          <div class="val-wing-head">
+            <div class="emblem-badge emblem-badge--noise" id="liss-noise-emblem">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              >
+                <path d="M3 12 L6 6 L9 17 L12 4 L15 19 L18 8 L21 12"></path>
+              </svg>
+            </div>
+            <h3 id="liss-noise-title" class="val-wing-title val-wing-title--noise"></h3>
+          </div>
+          <p id="liss-noise-body" class="val-wing-copy"></p>
+        </div>
+
+        <div class="val-telemetry-row">
+          <div class="val-telem-cell">
+            <div class="mono" style="font-size:0.56rem;color:var(--muted);">HARMONIC RATIO</div>
+            <div class="mono" id="liss-ratio-label" style="color:var(--ink);margin-block-start:0.18rem;">
+              1:1 · FUNDAMENTAL
+            </div>
+          </div>
+          <div class="val-telem-cell">
+            <div class="mono" style="font-size:0.56rem;color:var(--muted);">SIGNAL STATUS</div>
+            <div class="mono" id="liss-status-val" style="color:var(--emerald);margin-block-start:0.18rem;">
+              PHASE LOCKED
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
