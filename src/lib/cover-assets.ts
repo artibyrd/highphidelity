@@ -1,3 +1,4 @@
+import { statSync } from 'node:fs';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { PressingGenre } from '../data/pressings';
@@ -49,6 +50,19 @@ const VOLUME_RAW: Record<string, ImageMetadata> = {
   'vol-03': vol03,
 };
 
+function devAssetVersion(src: ImageMetadata): string {
+  const raw = src.src.split('?')[0] ?? '';
+  if (raw.startsWith('/@fs/')) {
+    try {
+      const fsPath = decodeURIComponent(raw.slice('/@fs'.length));
+      return String(Math.trunc(statSync(fsPath).mtimeMs));
+    } catch {
+      // Fall back to current timestamp if statSync is unavailable.
+    }
+  }
+  return String(Date.now());
+}
+
 async function optimizeSquareCover(
   src: ImageMetadata,
   size: number,
@@ -61,6 +75,9 @@ async function optimizeSquareCover(
     format: 'webp',
     quality,
   });
+  if (import.meta.env.DEV && result.src.startsWith('/_image?')) {
+    return `${result.src}&v=${devAssetVersion(src)}`;
+  }
   return result.src;
 }
 
