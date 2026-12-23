@@ -95,8 +95,28 @@ export function initValuesRoom(): ValuesRoomHandle | null {
   let curFy = CORE_VALUES[0].fy;
   const orbitalNodes: HTMLButtonElement[] = [];
 
+  // Precision outer-rim calibration hashmarks (strictly outside the sunken orbital nodes)
+  const tickSvg = document.createElementNS(SVG_NS, 'svg');
+  tickSvg.setAttribute('viewBox', '0 0 300 300');
+  tickSvg.setAttribute('aria-hidden', 'true');
+  tickSvg.classList.add('orbital-ticks');
+  for (let i = 0; i < 48; i++) {
+    const angle = ((i * 360) / 48 - 90) * (Math.PI / 180);
+    const major = i % 6 === 0;
+    const r1 = major ? 137 : 140.5;
+    const r2 = 146.5;
+    addSvg(tickSvg, 'line', {
+      x1: (150 + Math.cos(angle) * r1).toFixed(1),
+      y1: (150 + Math.sin(angle) * r1).toFixed(1),
+      x2: (150 + Math.cos(angle) * r2).toFixed(1),
+      y2: (150 + Math.sin(angle) * r2).toFixed(1),
+      class: major ? 'orbital-tick-major' : 'orbital-tick-minor',
+    });
+  }
+  bezelEl.prepend(tickSvg);
+
   CORE_VALUES.forEach((v, i) => {
-    const pos = computeOrbitalNodePosition(i, CORE_VALUES.length, 41.5);
+    const pos = computeOrbitalNodePosition(i, CORE_VALUES.length, 37.2);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'orbital-node';

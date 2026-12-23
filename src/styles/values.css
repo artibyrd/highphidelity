@@ -288,16 +288,13 @@
 .liss-console {
   inline-size: 100%;
   max-inline-size: 365px;
-  background: linear-gradient(152deg, #e5ebf5 0%, #cdd6e6 46%, #b2bfd4 100%);
+  background: linear-gradient(152deg, #e7edf6 0%, #cdd6e6 46%, #b4c1d6 100%);
   border-radius: 3px;
-  border: 2px solid #566685;
-  border-block-start: 3px solid #2244b3;
+  border: 2px solid #384a6e;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.92),
-    inset 2px 0 0 rgba(255, 255, 255, 0.52),
-    inset -2px -3px 0 rgba(34, 46, 76, 0.34),
-    0 5px 0 #1b2a52,
-    0 18px 38px rgba(10, 16, 36, 0.3);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(18, 28, 56, 0.18),
+    0 12px 28px rgba(10, 16, 36, 0.24);
   padding: 1rem 1.05rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -309,25 +306,20 @@
 }
 
 :root[data-polarity='midnight'] .liss-console {
-  border-color: #7c8dad;
+  border-color: #6d7fa3;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.92),
-    inset 2px 0 0 rgba(255, 255, 255, 0.52),
-    inset -2px -3px 0 rgba(24, 34, 62, 0.44),
-    0 6px 0 #0a1024,
-    0 22px 48px rgba(0, 0, 0, 0.72);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(14, 22, 46, 0.24),
+    0 18px 42px rgba(0, 0, 0, 0.68);
 }
 
 .values-triptych.is-noise .liss-console {
-  background: linear-gradient(152deg, #e6e4ec 0%, #cfc9d6 46%, #b3acb9 100%);
-  border: 2px solid #754050;
-  border-block-start: 3px solid #c81e3a;
+  background: linear-gradient(152deg, #e6e3eb 0%, #cfc8d6 46%, #b4acb9 100%);
+  border: 2px solid #6b2436;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.9),
-    inset 2px 0 0 rgba(255, 255, 255, 0.48),
-    inset -2px -3px 0 rgba(72, 16, 30, 0.36),
-    0 5px 0 #470a1a,
-    0 18px 40px rgba(140, 18, 42, 0.3);
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -2px 4px rgba(56, 12, 24, 0.2),
+    0 14px 32px rgba(120, 16, 38, 0.26);
 }
 
 .liss-console-head {
@@ -385,8 +377,34 @@
     0 4px 10px rgba(36, 4, 12, 0.28);
 }
 
+.orbital-ticks {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.orbital-tick-minor {
+  stroke: rgba(220, 234, 255, 0.26);
+  stroke-width: 1;
+}
+
+.orbital-tick-major {
+  stroke: rgba(247, 194, 68, 0.78);
+  stroke-width: 1.6;
+}
+
+.orbital-bezel.is-noise .orbital-tick-minor {
+  stroke: rgba(255, 200, 212, 0.26);
+}
+
+.orbital-bezel.is-noise .orbital-tick-major {
+  stroke: rgba(255, 112, 136, 0.85);
+}
+
 .scope-aperture {
-  inline-size: 62%;
+  inline-size: 56.5%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 48%, #0d1220 0%, #07090f 62%, #040508 100%);
@@ -437,17 +455,17 @@
 
 .orbital-node {
   position: absolute;
-  inline-size: 38px;
-  block-size: 38px;
-  margin-inline-start: -19px;
-  margin-block-start: -19px;
+  inline-size: 36px;
+  block-size: 36px;
+  margin-inline-start: -18px;
+  margin-block-start: -18px;
   border-radius: 50%;
   background: #0b1538;
   border: 1.25px solid rgba(255, 255, 255, 0.36);
   color: #edf2ff;
   box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.88);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
   display: grid;
   place-items: center;
