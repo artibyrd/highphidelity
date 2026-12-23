@@ -158,13 +158,11 @@ export function initValuesRoom(): ValuesRoomHandle | null {
     const gateBadgeEl = document.getElementById('liss-gate-badge');
     if (gateBadgeEl) {
       gateBadgeEl.textContent = lissNoise ? '⚡ UNFILTERED' : 'FILTERED';
-      gateBadgeEl.style.color = lissNoise ? 'var(--vermilion-deep)' : 'var(--cobalt)';
     }
 
     const statusEl = document.getElementById('liss-status-val');
     if (statusEl) {
       statusEl.textContent = lissNoise ? 'CLIPPING / NOISE' : 'PHASE LOCKED';
-      statusEl.style.color = lissNoise ? 'var(--vermilion-deep)' : 'var(--emerald)';
     }
   }
 
@@ -197,22 +195,73 @@ export function initValuesRoom(): ValuesRoomHandle | null {
         noise: lissNoise,
       });
 
-      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
-      ctx.beginPath();
-      points.forEach((pt, idx) => {
-        if (idx === 0) ctx.moveTo(pt.x, pt.y);
-        else ctx.lineTo(pt.x, pt.y);
-      });
+      const w = canvasEl.width;
+      const h = canvasEl.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      ctx.clearRect(0, 0, w, h);
 
       const cs = getComputedStyle(document.documentElement);
       const scSig = cs.getPropertyValue('--scope-signal').trim() || '#f7c244';
       const scNoi = cs.getPropertyValue('--scope-noise').trim() || '#ff4a66';
-      ctx.strokeStyle = lissNoise ? scNoi : scSig;
-      ctx.lineWidth = 2.6;
-      ctx.shadowColor = lissNoise ? scNoi : scSig;
-      ctx.shadowBlur = 14;
+      const traceCol = lissNoise ? scNoi : scSig;
+      const coreCol = lissNoise ? '#ffd6de' : '#fff5d1';
+      const gratCol = lissNoise ? 'rgba(255, 110, 134, 0.2)' : 'rgba(247, 194, 68, 0.18)';
+
+      // Recessed CRT calibration graticule (axes + division ticks + reference ring)
+      ctx.save();
+      ctx.strokeStyle = gratCol;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, cy);
+      ctx.lineTo(w, cy);
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, h);
+      const step = w / 10;
+      for (let i = 1; i < 10; i++) {
+        const p = i * step;
+        ctx.moveTo(p, cy - 4);
+        ctx.lineTo(p, cy + 4);
+        ctx.moveTo(cx - 4, p);
+        ctx.lineTo(cx + 4, p);
+      }
       ctx.stroke();
+
+      ctx.strokeStyle = lissNoise ? 'rgba(255, 110, 134, 0.13)' : 'rgba(247, 194, 68, 0.12)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, w * 0.37, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      const tracePath = new Path2D();
+      points.forEach((pt, idx) => {
+        if (idx === 0) tracePath.moveTo(pt.x, pt.y);
+        else tracePath.lineTo(pt.x, pt.y);
+      });
+
+      // Soft outer CRT phosphor bloom pass
+      ctx.save();
+      ctx.strokeStyle = traceCol;
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = 6.5;
+      ctx.shadowColor = traceCol;
+      ctx.shadowBlur = 18;
+      ctx.stroke(tracePath);
+      ctx.restore();
+
+      // Main glowing phosphor trace + bright hot core
+      ctx.save();
+      ctx.strokeStyle = traceCol;
+      ctx.lineWidth = 2.6;
+      ctx.shadowColor = traceCol;
+      ctx.shadowBlur = 12;
+      ctx.stroke(tracePath);
       ctx.shadowBlur = 0;
+      ctx.strokeStyle = coreCol;
+      ctx.globalAlpha = 0.72;
+      ctx.lineWidth = 1;
+      ctx.stroke(tracePath);
+      ctx.restore();
     },
   };
 }
