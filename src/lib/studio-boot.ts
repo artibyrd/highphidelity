@@ -1,5 +1,6 @@
 import { COVER_PRESSINGS } from '../data/pressings';
 import { initFoundersRoom } from './founders-controller';
+import { initJournalRoom } from './journal-controller';
 import { renderGenreAlbumArt } from './pressing-art';
 import { createPressingDeck, formatPressingCounter } from './pressings';
 import { initReleasesRoom } from './releases-controller';
@@ -362,6 +363,7 @@ if (shellHandle) {
   initReleasesRoom();
   const valuesRoom = initValuesRoom();
   const foundersRoom = initFoundersRoom();
+  initJournalRoom();
 
   shellHandle.onRoomChange((room) => {
     if (room === 'founders') {

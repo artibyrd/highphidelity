@@ -1,0 +1,158 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildJournalReturnUrl, getAuthorDisplay } from '../../lib/journal';
+import '../../styles/reader.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('journal');
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      pairedEntry: entry.data.pairedSlug ? (byId.get(entry.data.pairedSlug) ?? null) : null,
+    },
+  }));
+}
+
+const { entry, pairedEntry } = Astro.props;
+const { Content } = await render(entry);
+const isPhi = entry.data.author === 'phi';
+const authorMeta = getAuthorDisplay(entry.data.author);
+const partnerMeta = pairedEntry ? getAuthorDisplay(pairedEntry.data.author) : null;
+const returnUrl = buildJournalReturnUrl({
+  volumeId: entry.data.volumeId,
+  side: entry.data.side,
+});
+---
+
+<BaseLayout
+  title={`${entry.data.title} — High Phidelity Journal`}
+  description={entry.data.intro}
+  ogType="article"
+  canonicalPath={`/journal/${entry.id}/`}
+>
+  <div class="reader-progress-track" aria-hidden="true">
+    <div class={`reader-progress-fill${isPhi ? ' is-phi' : ''}`} id="reader-progress"></div>
+  </div>
+
+  <button
+    type="button"
+    class="cover-theme-btn"
+    id="reader-theme-btn"
+    aria-pressed="false"
+    aria-label="Switch to Midnight Dark theme"
+    title="Toggle Jazz Cream / Midnight Dark (M)"
+  >
+    <span id="reader-theme-ico" aria-hidden="true">☾</span>
+    <span id="reader-theme-lbl">Dark</span>
+  </button>
+
+  <main class="reader-page">
+    <div class={`reader-sheet${isPhi ? ' is-phi' : ''}`}>
+      <header class="reader-topbar">
+        <a class="reader-nav-btn" id="reader-back-link" href={returnUrl}>← Back to Journal</a>
+        <div class="reader-topbar-right">
+          {pairedEntry && partnerMeta && (
+            <a
+              class="reader-nav-btn reader-nav-btn--partner"
+              id="reader-partner-link"
+              href={`/journal/${pairedEntry.id}/`}
+            >
+              {partnerMeta.flipLabel}
+            </a>
+          )}
+          <span class="mono" style="opacity:0.65;">/journal/{entry.id}/</span>
+        </div>
+      </header>
+
+      <div class="reader-body">
+        <article class="reader-article">
+          <span class="mono" style={`color:${isPhi ? 'var(--cyan)' : 'var(--cobalt)'};`}>
+            {authorMeta.kicker}
+          </span>
+          <h1 class="reader-title">{entry.data.title}</h1>
+          <div class="reader-meta-strip">
+            <span>{authorMeta.name}</span>
+            <span>{entry.data.dateLabel}</span>
+            <span>{entry.data.readTime} READ</span>
+            <span style="color:var(--vermilion);">{entry.data.category}</span>
+            <span>TRACK {entry.data.code}</span>
+          </div>
+          <div class="reader-prose">
+            <Content />
+          </div>
+
+          <footer class="reader-footer-bar">
+            <a class="reader-nav-btn" href={returnUrl}>← Return to Turntable</a>
+            <a class="reader-nav-btn" href="/rss.xml">RSS Feed ↗</a>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    import {
+      computeNextPolarityToggle,
+      formatPolarityToggleMeta,
+      readStoredScheme,
+      resolveInitialPolarity,
+      writeStoredScheme,
+      type Polarity,
+    } from '../../lib/theme';
+
+    const progressEl = document.getElementById('reader-progress');
+    const updateProgress = (): void => {
+      if (!progressEl) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max <= 0 ? 100 : Math.min(100, (window.scrollY / max) * 100);
+      progressEl.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    const themeBtn = document.getElementById('reader-theme-btn');
+    const themeIco = document.getElementById('reader-theme-ico');
+    const themeLbl = document.getElementById('reader-theme-lbl');
+    const colorSchemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    const colorSchemeQuery = window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)')
+      : null;
+
+    let polarity: Polarity = resolveInitialPolarity({
+      search: window.location.search,
+      stored: readStoredScheme(),
+      prefersDark: Boolean(colorSchemeQuery?.matches),
+    });
+
+    const applyPolarity = (next: Polarity): void => {
+      polarity = next;
+      document.documentElement.setAttribute('data-polarity', next);
+      const meta = formatPolarityToggleMeta(next);
+      colorSchemeMeta?.setAttribute('content', meta.colorScheme);
+      themeBtn?.setAttribute('aria-pressed', meta.ariaPressed);
+      themeBtn?.setAttribute('aria-label', meta.ariaLabel);
+      if (themeIco) themeIco.textContent = meta.icon;
+      if (themeLbl) themeLbl.textContent = meta.label;
+    };
+
+    const togglePolarity = (): void => {
+      const { nextPolarity, nextStored } = computeNextPolarityToggle(
+        polarity,
+        Boolean(colorSchemeQuery?.matches),
+      );
+      writeStoredScheme(nextStored);
+      applyPolarity(nextPolarity);
+    };
+
+    themeBtn?.addEventListener('click', togglePolarity);
+    window.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.toLowerCase() === 'm') togglePolarity();
+    });
+    applyPolarity(polarity);
+  </script>
+</BaseLayout>
