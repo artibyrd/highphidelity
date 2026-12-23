@@ -284,19 +284,17 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Center Sculptural Orbital XY Lissajous Console — Borderless Countersunk Bay (135° Top-Left Key Light) */
+/* Center Sculptural Orbital XY Lissajous Console — Precision Recessed Bay (135° Top-Left Key Light) */
 .liss-console {
   inline-size: 100%;
   max-inline-size: 365px;
-  background: linear-gradient(135deg, #a6b4cd 0%, #c1cde0 34%, #d7e0ef 72%, #e8eef8 100%);
+  background: linear-gradient(135deg, #a6b4cd 0%, #c1cde0 34%, #d7e0ef 72%, #edf2fa 100%);
   border-radius: var(--r-panel);
   border: none;
   box-shadow:
-    inset 2px 2px 0 rgba(8, 15, 36, 0.86),
-    inset -1px -1px 0 rgba(16, 28, 62, 0.42),
-    inset -2.5px -2.5px 0 rgba(255, 255, 255, 0.82),
-    inset 5px 6px 4px rgba(8, 15, 36, 0.46),
-    inset 9px 11px 12px rgba(9, 17, 42, 0.24);
+    inset 0 0 0 1px rgba(12, 22, 52, 0.62),
+    inset 3px 4px 3px rgba(8, 15, 36, 0.5),
+    inset 7px 9px 11px rgba(9, 17, 42, 0.24);
   padding: 1rem 1.05rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -308,33 +306,27 @@
 }
 
 :root[data-polarity='midnight'] .liss-console {
-  background: linear-gradient(135deg, #98a8c2 0%, #b7c4d9 34%, #cfd9ea 72%, #e1e8f5 100%);
+  background: linear-gradient(135deg, #96a6c0 0%, #b6c3d8 34%, #cfd9ea 72%, #e4ebf7 100%);
   box-shadow:
-    inset 2px 2px 0 rgba(3, 6, 16, 0.96),
-    inset -1px -1px 0 rgba(188, 208, 242, 0.56),
-    inset -2.5px -2.5px 0 rgba(255, 255, 255, 0.68),
-    inset 6px 7px 5px rgba(3, 6, 18, 0.68),
-    inset 11px 13px 14px rgba(4, 8, 22, 0.34);
+    inset 0 0 0 1px rgba(164, 186, 224, 0.42),
+    inset 4px 5px 4px rgba(3, 6, 18, 0.72),
+    inset 9px 11px 13px rgba(4, 8, 22, 0.34);
 }
 
 .values-triptych.is-noise .liss-console {
-  background: linear-gradient(135deg, #ab9db0 0%, #c5bacb 34%, #d9d1df 72%, #eae4ee 100%);
+  background: linear-gradient(135deg, #ab9db0 0%, #c5bacb 34%, #d9d1df 72%, #eee9f2 100%);
   border: none;
   box-shadow:
-    inset 2px 2px 0 rgba(36, 5, 14, 0.88),
-    inset -1px -1px 0 rgba(68, 12, 28, 0.44),
-    inset -2.5px -2.5px 0 rgba(255, 255, 255, 0.78),
-    inset 5px 6px 4px rgba(40, 6, 16, 0.48),
-    inset 9px 11px 12px rgba(42, 6, 16, 0.26);
+    inset 0 0 0 1px rgba(56, 10, 24, 0.66),
+    inset 3px 4px 3px rgba(38, 5, 15, 0.52),
+    inset 7px 9px 11px rgba(42, 6, 16, 0.26);
 }
 
 :root[data-polarity='midnight'] .values-triptych.is-noise .liss-console {
   box-shadow:
-    inset 2px 2px 0 rgba(18, 2, 7, 0.96),
-    inset -1px -1px 0 rgba(240, 152, 174, 0.52),
-    inset -2.5px -2.5px 0 rgba(255, 255, 255, 0.6),
-    inset 6px 7px 5px rgba(18, 2, 7, 0.7),
-    inset 11px 13px 14px rgba(20, 2, 7, 0.36);
+    inset 0 0 0 1px rgba(236, 146, 168, 0.44),
+    inset 4px 5px 4px rgba(18, 2, 7, 0.74),
+    inset 9px 11px 13px rgba(20, 2, 7, 0.36);
 }
 
 .liss-console-head {
