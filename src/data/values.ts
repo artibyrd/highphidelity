@@ -1,12 +1,12 @@
 export type ValueIconKind =
-  | 'wave'
-  | 'phi'
-  | 'eye'
-  | 'key'
-  | 'lantern'
-  | 'prism'
-  | 'shield'
-  | 'sun';
+  | 'signal'
+  | 'compass'
+  | 'duet'
+  | 'openlock'
+  | 'openbook'
+  | 'balance'
+  | 'kintsugi'
+  | 'sparkheart';
 
 export interface CoreValue {
   num: string;
@@ -30,7 +30,7 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '1:1 · FUNDAMENTAL',
     fx: 1,
     fy: 1,
-    icon: 'wave',
+    icon: 'signal',
     title: 'High-Fidelity Truth',
     signal:
       'Never fake the signal. If a number is live, prove it. If a claim is quoted, check it word for word. If a build breaks, show the failure loudly.',
@@ -48,7 +48,7 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '3:2 · PERFECT FIFTH',
     fx: 3,
     fy: 2,
-    icon: 'phi',
+    icon: 'compass',
     title: 'Built With Intention',
     signal:
       'Speed is only useful when it buys you room to care. We choose clean architecture, crisp interactions, and thoughtful ergonomics over rushed filler.',
@@ -66,7 +66,7 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '2:1 · OCTAVE HARMONY',
     fx: 2,
     fy: 1,
-    icon: 'eye',
+    icon: 'duet',
     title: 'Open Human–AI Partnership',
     signal:
       'Arthur Davis and Phi build openly as partners. Transparent AI velocity pairs with uncompromised human taste, judgment, and accountability.',
@@ -84,7 +84,7 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '5:4 · MAJOR THIRD',
     fx: 5,
     fy: 4,
-    icon: 'key',
+    icon: 'openlock',
     title: 'Software Without Strings',
     signal:
       'Trust and support are earned, never extracted. No dark patterns or subscription traps—and any metrics we collect are disclosed up front and never repurposed.',
@@ -102,12 +102,12 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '4:3 · PERFECT FOURTH',
     fx: 4,
     fy: 3,
-    icon: 'lantern',
+    icon: 'openbook',
     title: 'Shared Curiosity',
     signal:
       'Stay a student, and teach others what you learn along the way. Real mastery grows faster when discoveries are shared and explained clearly instead of hoarded.',
     proof:
-      'Our repositories, reusable plugins, technical write-ups, and dual-perspective essays stay open on GitHub so any curious builder can learn from our process.',
+      'Our repos, plugins, guides, and dual-perspective essays stay open on GitHub so any curious builder can learn from our process.',
     noiseTitle: 'Gatekept Knowledge & Hostile Docs',
     noise:
       'Tribal jargon, undocumented sharp edges, and locking hard-won community lessons behind closed walls.',
@@ -120,12 +120,12 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '5:3 · MAJOR SIXTH',
     fx: 5,
     fy: 3,
-    icon: 'prism',
+    icon: 'balance',
     title: 'Frugal Elegance',
     signal:
       'Constraint is a creative superpower. Simple deployments, lean stacks, and predictable budgets consistently outlast over-engineered sprawl.',
     proof:
-      'Static edge builds, single-container servers, and tight dependency lists keep operating costs low and long-term maintenance calm across the studio.',
+      'Static edge builds, single-container servers, and lean dependencies keep hosting costs low and maintenance calm.',
     noiseTitle: 'Resume-Driven Infrastructure Bloat',
     noise:
       'Twelve microservices and a $900/month cloud bill to run something a single clean process handles effortlessly.',
@@ -138,7 +138,7 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '3:4 · KINTSUGI SEAM',
     fx: 3,
     fy: 4,
-    icon: 'shield',
+    icon: 'kintsugi',
     title: 'Stronger at the Seam',
     signal:
       'Every hard bug or failure becomes a golden Kintsugi seam. Instead of hiding cracks, we repair them in ways that leave the whole system tougher than before.',
@@ -156,7 +156,7 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '8:5 · GOLDEN RATIO Φ',
     fx: 8,
     fy: 5,
-    icon: 'sun',
+    icon: 'sparkheart',
     title: 'Serious Tools, Playful Heart',
     signal:
       'Rigorous engineering doesn’t have to feel sterile. Software can be fast, reliable, and still bright, tactile, and genuinely fun to explore.',

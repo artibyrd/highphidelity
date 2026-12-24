@@ -27,31 +27,59 @@ function createValueIcon(kind: ValueIconKind): SVGSVGElement {
   svg.setAttribute('stroke-linecap', 'round');
   svg.setAttribute('stroke-linejoin', 'round');
 
-  if (kind === 'wave') {
+  if (kind === 'signal') {
+    // 01 High-Fidelity Truth: pure sine wave aligned cleanly across reference axis
+    addSvg(svg, 'line', {
+      x1: '3',
+      y1: '16',
+      x2: '29',
+      y2: '16',
+      'stroke-width': '1.2',
+      'stroke-dasharray': '2.5 3',
+      opacity: '0.55',
+    });
     addSvg(svg, 'path', { d: 'M3 16 C7 5, 11 5, 16 16 C21 27, 25 27, 29 16' });
-  } else if (kind === 'phi') {
-    addSvg(svg, 'circle', { cx: '16', cy: '16', r: '8' });
-    addSvg(svg, 'line', { x1: '16', y1: '4', x2: '16', y2: '28' });
-  } else if (kind === 'eye') {
+  } else if (kind === 'compass') {
+    // 02 Built With Intention: precision drafting compass & calibration arc
+    addSvg(svg, 'circle', { cx: '16', cy: '7', r: '2.6' });
+    addSvg(svg, 'path', { d: 'M14.5 9.5 L8 27 M17.5 9.5 L24 27' });
+    addSvg(svg, 'path', { d: 'M10.5 20.5 Q16 23.5 21.5 20.5', 'stroke-width': '1.8' });
+    addSvg(svg, 'line', { x1: '16', y1: '3', x2: '16', y2: '4.4' });
+  } else if (kind === 'duet') {
+    // 03 Open Human-AI Partnership: interlocking twin circles joined by a Phi stem
+    addSvg(svg, 'circle', { cx: '11.5', cy: '16', r: '6.8' });
+    addSvg(svg, 'circle', { cx: '20.5', cy: '16', r: '6.8' });
+    addSvg(svg, 'line', { x1: '16', y1: '5.5', x2: '16', y2: '26.5', 'stroke-width': '2.1' });
+  } else if (kind === 'openlock') {
+    // 04 Software Without Strings: unlocked padlock with lifted shackle
+    addSvg(svg, 'rect', { x: '7', y: '14', width: '18', height: '13', rx: '2.5' });
+    addSvg(svg, 'path', { d: 'M11 14 V10 A5 5 0 0 1 20.5 7.8' });
+    addSvg(svg, 'circle', { cx: '16', cy: '20.5', r: '1.8', fill: 'currentColor' });
+  } else if (kind === 'openbook') {
+    // 05 Shared Curiosity: open notebook spreads with rising discovery spark
+    addSvg(svg, 'path', { d: 'M16 12.5 C12.5 10.5 8 10.5 4.5 12 V25 C8 23.6 12.5 23.8 16 25.5' });
+    addSvg(svg, 'path', { d: 'M16 12.5 C19.5 10.5 24 10.5 27.5 12 V25 C24 23.6 19.5 23.8 16 25.5' });
+    addSvg(svg, 'line', { x1: '16', y1: '12.5', x2: '16', y2: '25.5' });
+    addSvg(svg, 'path', { d: 'M16 3.5 V7.5 M14 5.5 H18', 'stroke-width': '1.8' });
+  } else if (kind === 'balance') {
+    // 06 Frugal Elegance: minimalist balanced fulcrum beam
+    addSvg(svg, 'line', { x1: '5', y1: '12', x2: '27', y2: '12' });
+    addSvg(svg, 'polygon', { points: '16,13 11.5,25 20.5,25' });
+    addSvg(svg, 'path', { d: 'M5 12 L7.5 18 H2.5 Z M27 12 L29.5 18 H24.5 Z', 'stroke-width': '1.6' });
+  } else if (kind === 'kintsugi') {
+    // 07 Stronger at the Seam: ceramic vessel mended with a golden Kintsugi seam
+    addSvg(svg, 'path', { d: 'M5 11 H27 L24.5 22.5 C23.5 26 20 27.5 16 27.5 C12 27.5 8.5 26 7.5 22.5 Z' });
     addSvg(svg, 'path', {
-      d: 'M3 16 C7.5 8.5, 24.5 8.5, 29 16 C24.5 23.5, 7.5 23.5, 3 16 Z',
+      d: 'M15 11 L17.8 15.8 L13.8 20.5 L17 27.2',
+      stroke: '#ffd15c',
+      'stroke-width': '2.5',
     });
-    addSvg(svg, 'circle', { cx: '16', cy: '16', r: '4.5' });
-  } else if (kind === 'key') {
-    addSvg(svg, 'circle', { cx: '11', cy: '16', r: '6' });
-    addSvg(svg, 'path', { d: 'M17 16 L29 16 M24 16 L24 21 M28 16 L28 20' });
-  } else if (kind === 'lantern') {
-    addSvg(svg, 'path', { d: 'M12 7 L20 7 M10 11 L22 11 L20 24 L12 24 Z M16 14 L16 20' });
-  } else if (kind === 'prism') {
-    addSvg(svg, 'polygon', { points: '16,5 28,25 4,25' });
-  } else if (kind === 'shield') {
-    addSvg(svg, 'path', {
-      d: 'M16 4 L27 8.5 V16 C27 22.5 22.2 26.8 16 29 C9.8 26.8 5 22.5 5 16 V8.5 Z',
-    });
-    addSvg(svg, 'path', { d: 'M11 10 L17 15 L14 20 L21 25', stroke: '#ff295b' });
   } else {
-    addSvg(svg, 'circle', { cx: '16', cy: '16', r: '5.5' });
-    addSvg(svg, 'path', { d: 'M16 4 V7 M16 25 V28 M4 16 H7 M25 16 H28' });
+    // 08 Serious Tools, Playful Heart: crisp geometric heart with an engineering spark
+    addSvg(svg, 'path', {
+      d: 'M15.5 26.5 C9 21.8 5 18.2 5 13.5 A5.2 5.2 0 0 1 15.5 10.8 A5.2 5.2 0 0 1 26 13.5 C26 18.2 22 21.8 15.5 26.5 Z',
+    });
+    addSvg(svg, 'path', { d: 'M25.5 4 V8 M23.5 6 H27.5', 'stroke-width': '1.8' });
   }
   return svg;
 }
