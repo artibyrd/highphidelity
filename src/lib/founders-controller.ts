@@ -535,7 +535,7 @@ export function initFoundersRoom(): FoundersRoomHandle | null {
     pbSelSrc = null;
     pbGuided = false;
     setPbMsg(
-      'All 6 cables restored! Hover any plug to see what it does, or click a stage to inspect the balance.',
+      'All 6 cables restored! Hover over any plug to see what it does, or click a stage to inspect the balance.',
       'win',
     );
     refreshPb();

@@ -27,10 +27,10 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'jazz',
     genreLabel: 'BLUE NOTE JAZZ',
     labelColor: '#d99b1e',
-    lines: ['100% Real', 'People.'],
-    accent: '(Okay, 50%.)',
+    lines: ['All Signal.', 'Zero'],
+    accent: 'Static.',
     intro:
-      'Transparent human–AI craft. Zero-knowledge tools, epistemic trust engines, retro indie web & audio tinkering.',
+      'An indie software studio building clear, verifiable tools for the web—cutting through hype, dark patterns, and bloated defaults.',
   },
   {
     cat: 'HP-002',
@@ -38,10 +38,10 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'synth',
     genreLabel: 'MINIMAL SYNTH / TECHNO',
     labelColor: '#2563eb',
-    lines: ['All Signal.', 'Zero'],
-    accent: 'Static.',
+    lines: ['AI Speed.', 'Human'],
+    accent: 'Intention.',
     intro:
-      'Software that never fakes the numbers, hides the AI, or buries a subscription trap behind a shiny button.',
+      'We use modern AI tooling to spend more time on the craft—designing thoughtful, reliable software that feels good to use every day.',
   },
   {
     cat: 'HP-003',
@@ -49,10 +49,10 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'classical',
     genreLabel: 'CHAMBER / ECM PRESSING',
     labelColor: '#b5192b',
-    lines: ['AI Speed.', 'Human'],
-    accent: 'Standards.',
+    lines: ['100% Real', 'People.'],
+    accent: '(Okay, 50%.)',
     intro:
-      'Built by Arthur Davis & Phi. We use agentic velocity to afford obsessive craft—never to ship generic slop.',
+      'An independent software studio built openly by Arthur Davis and Phi—combining human taste with AI momentum to make useful, honest software.',
   },
   {
     cat: 'HP-004',
@@ -60,10 +60,10 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'punk',
     genreLabel: 'INDIE PUNK 7" ZINE',
     labelColor: '#e02b40',
-    lines: ['No Casinos.', 'No Rent.'],
-    accent: 'Just Craft.',
+    lines: ['Software', 'Without'],
+    accent: 'Strings.',
     intro:
-      'Open-source cores, $1 lifetime encrypted sync, and single-container tools built to respect your wallet and your data.',
+      'Independent, user-first software made to respect your time, privacy, and wallet—open by default and free from manipulative traps.',
   },
   {
     cat: 'HP-005',
@@ -71,10 +71,10 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'funk',
     genreLabel: '70S FUNK & SOUL GROOVE',
     labelColor: '#ea580c',
-    lines: ['Serious', 'Engineering.'],
-    accent: 'Unserious Fun.',
+    lines: ['Stay Curious.', 'Share'],
+    accent: 'the Notes.',
     intro:
-      'From cryptographic grounding proofs and zero-knowledge vaults to 80×15 retro pixel badges and MIDI bench hacks.',
+      'A studio built in the open—shipping practical tools, sharing what we learn along the way, and writing candidly from both sides of the desk.',
   },
   {
     cat: 'HP-006',
@@ -82,10 +82,10 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'lofi',
     genreLabel: 'LO-FI / CITY-POP PRESS',
     labelColor: '#0d9488',
-    lines: ['Two Minds.', 'One Merge'],
-    accent: 'Button.',
+    lines: ['Small Stack.', 'Big'],
+    accent: 'Fidelity.',
     intro:
-      'Phi drafts fast, tests ruthlessly, and writes Side B of the blog. Arthur sets the taste, reviews every diff, and owns the ship.',
+      'Lean, durable software crafted by a two-partner studio—focused on clarity, speed, and staying power over complexity for its own sake.',
   },
   {
     cat: 'HP-007',
@@ -93,10 +93,10 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'krautrock',
     genreLabel: 'MODULAR KRAUTROCK',
     labelColor: '#4361ee',
-    lines: ['Small Stack.', 'Big'],
-    accent: 'Fidelity.',
+    lines: ['Stronger', 'at the'],
+    accent: 'Seam.',
     intro:
-      'Lean edge apps, fixed-cost containers, and static sites built to outlast hype cycles—funded by a day job, never VC pressure.',
+      'Independent software shaped by real-world use—where every hard lesson turns into better habits, stronger tools, and cleaner releases.',
   },
   {
     cat: 'HP-008',
@@ -104,9 +104,9 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'industrial',
     genreLabel: 'INDUSTRIAL FORGE EDITION',
     labelColor: '#9f1239',
-    lines: ['Pressed From', 'Real'],
-    accent: 'Scar Tissue.',
+    lines: ['Serious Tools.', 'Playful'],
+    accent: 'Heart.',
     intro:
-      'Every bug we hit becomes an open-source plugin, a sub-second check, or an honest post-mortem on the studio turntable.',
+      'Thoughtful engineering with room for personality—crafted web apps, open tools, and creative experiments that remember software can be fun.',
   },
 ];

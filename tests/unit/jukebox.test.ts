@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RELEASES, RELEASE_CATEGORIES } from '../../src/data/releases';
+import { RELEASES, RELEASE_FILTER_TAGS } from '../../src/data/releases';
 import {
   computeJukeboxSlots,
   filterReleases,
@@ -21,7 +21,7 @@ describe('Releases Jukebox (2D-1) seam', () => {
       expect(rel.liveUrl.startsWith('https://')).toBe(true);
       expect(rel.repoUrl.startsWith('https://')).toBe(true);
     }
-    expect(RELEASE_CATEGORIES[0]).toBe('all');
+    expect(RELEASE_FILTER_TAGS[0]).toBe('all');
   });
 
   it('wraps circular index stepping cleanly in both directions', () => {
@@ -54,10 +54,10 @@ describe('Releases Jukebox (2D-1) seam', () => {
     expect(slots[3].interactive).toBe(false);
   });
 
-  it('filters All Releases catalog by category or returns all releases', () => {
+  it('filters All Releases catalog by shared tag or returns all releases', () => {
     expect(filterReleases(RELEASES, 'all')).toHaveLength(6);
-    const trust = filterReleases(RELEASES, 'Trust Engine');
-    expect(trust.map((r) => r.id)).toEqual(['credence']);
+    const python = filterReleases(RELEASES, 'Python');
+    expect(python.map((r) => r.id)).toEqual(['credence', 'powercord']);
     expect(filterReleases(RELEASES, 'Nonexistent')).toEqual([]);
   });
 });

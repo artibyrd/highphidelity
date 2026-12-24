@@ -10,7 +10,12 @@ describe('Core Values Lissajous Console (3F) seam', () => {
   it('defines all 8 locked Core Values from 1:1 Fundamental to 8:5 Golden Ratio Phi', () => {
     expect(CORE_VALUES).toHaveLength(8);
     expect(CORE_VALUES[0]).toMatchObject({ num: '01', fx: 1, fy: 1, title: 'High-Fidelity Truth' });
-    expect(CORE_VALUES[7]).toMatchObject({ num: '08', fx: 8, fy: 5, title: 'Solarpunk Optimism' });
+    expect(CORE_VALUES[7]).toMatchObject({
+      num: '08',
+      fx: 8,
+      fy: 5,
+      title: 'Serious Tools, Playful Heart',
+    });
   });
 
   it('wraps 8-station navigation forward and backward', () => {

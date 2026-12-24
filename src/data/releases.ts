@@ -1,10 +1,12 @@
-export type ReleaseCategory =
-  | 'Product'
-  | 'Trust Engine'
-  | 'Agent Tooling'
-  | 'Audio & Bot'
+export type ReleaseTag =
+  | 'Live'
+  | 'Web App'
+  | 'AI & Agents'
+  | 'Python'
+  | 'Framework & Tools'
   | 'Indie Web'
-  | 'Meta Studio';
+  | 'Open Core'
+  | 'Open Source';
 
 export type ReleaseSleeveStyle =
   | 'default'
@@ -18,10 +20,8 @@ export type ReleaseSleeveStyle =
 export interface StudioRelease {
   id: 'trycycle' | 'credence' | 'agy' | 'powercord' | 'badges' | 'highphidelity';
   num: string;
-  cat: ReleaseCategory;
-  status: string;
+  tags: readonly ReleaseTag[];
   name: string;
-  short: string;
   acc: string;
   acc2: string;
   desc: string;
@@ -34,112 +34,100 @@ export interface StudioRelease {
   sleeveSub?: string;
 }
 
-export const RELEASE_CATEGORIES: readonly ('all' | ReleaseCategory)[] = [
+export const RELEASE_FILTER_TAGS: readonly ('all' | ReleaseTag)[] = [
   'all',
-  'Product',
-  'Trust Engine',
-  'Agent Tooling',
-  'Audio & Bot',
+  'Live',
+  'Web App',
+  'AI & Agents',
+  'Python',
+  'Framework & Tools',
   'Indie Web',
-  'Meta Studio',
 ];
 
 export const RELEASES: readonly StudioRelease[] = [
   {
     id: 'trycycle',
     num: '01',
-    cat: 'Product',
-    status: 'LIVE · MIT OPEN CORE',
+    tags: ['Live', 'Web App', 'Open Core'],
     name: 'Trycycle',
-    short: 'Trycycle',
     acc: '#38bdf8',
     acc2: '#818cf8',
-    desc: 'Zero-knowledge AES-256-GCM daily rhythm tracker built around a 24-hour concentric donut clock and 5-stat cognitive-fatigue engine. Open-source core with a $1 lifetime encrypted sync unlock.',
+    desc: 'A private daily planner built around a 24-hour visual clock that tracks your energy alongside your schedule. Free and open-source locally, with a $1 one-time unlock for lifetime access across all your devices—always encrypted end-to-end, and never a monthly subscription.',
     liveUrl: 'https://trycycle.today',
     liveLabel: 'Visit trycycle.today ↗',
     repoUrl: 'https://github.com/artibyrd/trycycle',
     repoLabel: 'GitHub Source',
     sleeveStyle: 'ecm',
-    sleeveSub: 'DAILY RHYTHM · ZK',
+    sleeveSub: '24-HOUR DAILY RHYTHM',
   },
   {
     id: 'credence',
     num: '02',
-    cat: 'Trust Engine',
-    status: 'LIVE · OPEN SOURCE',
+    tags: ['Live', 'Web App', 'AI & Agents', 'Python'],
     name: 'Credence',
-    short: 'Credence',
     acc: '#10b981',
     acc2: '#00d4f5',
-    desc: 'Epistemic verification & P2P trust engine enforcing G=1.00 verbatim grounding, Ed25519 cryptographic receipts, and a FastMCP 2.0 server with zero-npm static docs.',
+    desc: 'A verification engine for AI and web claims that checks quotes word-for-word against their sources and seals the proof with a tamper-evident receipt—so you can focus on facts backed by evidence.',
     liveUrl: 'https://credence.run',
     liveLabel: 'Visit credence.run ↗',
-    repoUrl: 'https://github.com/artibyrd/credence',
-    repoLabel: 'GitHub Source',
+    repoUrl: 'https://github.com/stars/artibyrd/lists/credence-ecosystem',
+    repoLabel: 'GitHub Ecosystem',
     sleeveStyle: 'krautrock',
-    sleeveSub: 'G=1.00 // P2P TRUST',
+    sleeveSub: 'TRUTH ENGINE // SIGNED PROOF',
   },
   {
     id: 'agy',
     num: '03',
-    cat: 'Agent Tooling',
-    status: '21 MODULAR PLUGINS',
+    tags: ['AI & Agents', 'Framework & Tools', 'Open Source'],
     name: 'Antigravity Customizations',
-    short: 'AGY Plugins',
     acc: '#a855f7',
     acc2: '#00d4f5',
-    desc: 'À la carte plugin suite (19 skills + 2 hooks) codifying real engineering scar tissue—vertical-slice TDD, three-axis code reviews, and zero-mock reality checks.',
+    desc: 'A pick-and-choose collection of plugins and guardrails for AI coding agents—turning hard-won engineering habits like test-first workflows, multi-angle code reviews, and reality checks into reusable tools.',
     liveUrl: 'https://github.com/artibyrd/antigravity-customizations',
-    liveLabel: 'Browse 21 Plugins ↗',
+    liveLabel: 'Browse Plugins ↗',
     repoUrl: 'https://github.com/artibyrd/antigravity-customizations',
     repoLabel: 'GitHub Repo',
     sleeveStyle: 'vangelis',
-    sleeveSub: '21 MODULAR PLUGINS',
+    sleeveSub: 'MODULAR AGENT PLUGINS',
   },
   {
     id: 'powercord',
     num: '04',
-    cat: 'Audio & Bot',
-    status: 'SINGLE CONTAINER',
+    tags: ['Live', 'Python', 'Framework & Tools'],
     name: 'Powercord',
-    short: 'Powercord',
     acc: '#f59e0b',
     acc2: '#ff295b',
-    desc: '100% Python Discord bot + FastAPI + FastHTML framework running in one lean Docker container on a fixed-cost VM, powering community MIDI Library and Lutebot APIs.',
-    liveUrl: 'https://github.com/artibyrd/powercord',
-    liveLabel: 'Explore Powercord ↗',
-    repoUrl: 'https://github.com/artibyrd/powercord',
-    repoLabel: 'GitHub Repo',
+    desc: 'A full-stack Python framework for building Discord bots with a built-in web dashboard, API, and modular extensions—paired with a cross-platform companion app framework for desktop and mobile.',
+    liveUrl: 'https://powercord.rocks',
+    liveLabel: 'Visit powercord.rocks ↗',
+    repoUrl: 'https://github.com/stars/artibyrd/lists/powercord-ecosystem',
+    repoLabel: 'GitHub Ecosystem',
     sleeveStyle: 'doom',
-    sleeveSub: 'LUTEBOT · MIDI · PYTHON',
+    sleeveSub: 'DISCORD BOT & CLIENT FRAMEWORK',
   },
   {
     id: 'badges',
     num: '05',
-    cat: 'Indie Web',
-    status: 'CLOUDFLARE PAGES + D1',
+    tags: ['Live', 'Web App', 'Indie Web'],
     name: 'Web Badges World',
-    short: 'Web Badges',
     acc: '#ff295b',
     acc2: '#fbbf24',
-    desc: 'Modernized archival home for classic 80×15 retro pixel buttons running on Cloudflare Pages and D1—preserving the bright, handmade spirit of the early indie web.',
-    liveUrl: 'https://github.com/artibyrd/web-badges-world',
-    liveLabel: 'Explore Archive ↗',
+    desc: 'A searchable, living archive for the tiny 80×15 pixel buttons that decorated personal websites in the early 2000s—built to preserve the playful, handmade spirit of the indie web.',
+    liveUrl: 'https://web.badges.world',
+    liveLabel: 'Visit web.badges.world ↗',
     repoUrl: 'https://github.com/artibyrd/web-badges-world',
     repoLabel: 'GitHub Repo',
     sleeveStyle: 'chiptune',
-    sleeveSub: '80×15 INDIE WEB ARCHIVE',
+    sleeveSub: '80×15 PIXEL ARCHIVE',
   },
   {
     id: 'highphidelity',
     num: '06',
-    cat: 'Meta Studio',
-    status: 'YOU ARE HERE',
+    tags: ['Live', 'Web App', 'Indie Web', 'AI & Agents'],
     name: 'highphidelity.com',
-    short: 'This Site',
     acc: '#00d4f5',
     acc2: '#ff295b',
-    desc: 'Showcasing the showcase because engineers love recursive humor. Built openly by Arthur Davis & Phi as a tactile Hi-Fi static studio hub with zero trackers and zero ads.',
+    desc: 'Our studio home, pressed like a vintage vinyl gatefold—complete with an oscilloscope, patch panel, and turntable. Built openly by Arthur Davis & Phi as a fast, zero-tracker static site.',
     liveUrl: 'https://github.com/artibyrd/highphidelity',
     liveLabel: 'Inspect Studio Repo ↗',
     repoUrl: 'https://github.com/artibyrd/highphidelity',
