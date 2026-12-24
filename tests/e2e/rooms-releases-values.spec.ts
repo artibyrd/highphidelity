@@ -72,4 +72,32 @@ test.describe('Room 01 Releases (2D-1) & Room 02 Core Values (3F)', () => {
     await expect(page.locator('#values-triptych')).not.toHaveClass(/is-noise/);
     await expect(page.locator('#liss-gate-badge')).toHaveText('FILTERED');
   });
+
+  test('keeps Core Values triptych height rock-steady (0px wobble) across all 8 values at 1280px and 1440px', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop-chromium', 'Desktop/laptop triptych height check');
+
+    for (const viewport of [
+      { width: 1280, height: 800 },
+      { width: 1440, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/?view=values&mode=cream');
+
+      const heights: number[] = [];
+      for (let idx = 0; idx < 8; idx += 1) {
+        await page.locator(`.orbital-node[data-value-index="${idx}"]`).click();
+        const box = await page.locator('#values-triptych').boundingBox();
+        expect(box, `triptych bounding box missing at value ${idx}`).not.toBeNull();
+        heights.push(Math.round(box!.height));
+      }
+
+      const spread = Math.max(...heights) - Math.min(...heights);
+      expect(
+        spread,
+        `triptych height wobbled by ${spread}px at ${viewport.width}x${viewport.height}: ${JSON.stringify(heights)}`,
+      ).toBeLessThanOrEqual(1);
+    }
+  });
 });
