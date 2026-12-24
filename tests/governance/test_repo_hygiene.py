@@ -29,6 +29,7 @@ RESTRICTED_TERM_PATTERNS = (
     re.compile(r"\b" + "Art" + r"orius\b", re.IGNORECASE),
     re.compile(r"\bmagnum" + r"-opus\b", re.IGNORECASE),
     re.compile(r"\bS\.T\.E\.V\.E" + r"(?:\b|\.)", re.IGNORECASE),
+    re.compile(r"\bWay" + r"finder\b", re.IGNORECASE),
 )
 
 # Guard against unsafe DOM HTML-injection sinks in source code.
