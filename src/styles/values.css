@@ -114,10 +114,9 @@
 
 .val-wing-title--noise {
   font-family: var(--font-sans);
-  font-size: clamp(1.26rem, 0.96rem + 1.05cqi, 1.66rem);
+  font-size: clamp(1.36rem, 1.02rem + 1.08cqi, 1.78rem);
   font-weight: 900;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  letter-spacing: -0.025em;
   line-height: 1.08;
   color: var(--vermilion-deep);
 }
