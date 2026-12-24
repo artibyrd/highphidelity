@@ -313,15 +313,15 @@
 .album-jacket[data-genre='krautrock'] .jacket-hero-slot {
   justify-content: center;
   align-items: flex-start;
-  padding-inline-start: clamp(3.4rem, 10.2vw, 4.95rem);
+  padding-inline-start: clamp(4.8rem, 23%, 6.6rem);
 }
 .album-jacket[data-genre='krautrock'] .jacket-kicker {
-  font-size: 0.56rem;
-  letter-spacing: 0.08em;
+  font-size: 0.52rem;
+  letter-spacing: 0.06em;
 }
 .album-jacket[data-genre='krautrock'] .jacket-title {
   font-family: var(--font-sans);
-  font-size: clamp(1.75rem, 1rem + 2.4vw, 2.62rem);
+  font-size: clamp(1.65rem, 0.95rem + 2.2vw, 2.48rem);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -333,7 +333,7 @@
   color: var(--vermilion);
 }
 .album-jacket[data-genre='krautrock'] .jacket-intro {
-  max-inline-size: 32ch;
+  max-inline-size: 30ch;
 }
 
 /* 8. INDUSTRIAL FORGE EDITION — Centered-Bottom Hollow Gold-Stroke Type */
