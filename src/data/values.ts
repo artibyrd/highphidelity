@@ -56,7 +56,7 @@ export const CORE_VALUES: readonly CoreValue[] = [
       'Every interface and module is prototyped, tested hands-on, and refined piece by piece until the details hold up under everyday use.',
     noiseTitle: 'Rushed, Bloated Filler',
     noise:
-      'Bloated dependency trees for simple jobs, software shipped just to check a box, and half-baked "early access" betas that turn users into involuntary QA testers.',
+      'Bloated dependencies for simple jobs, box-checking releases, and half-baked "early access" betas that turn users into involuntary QA testers.',
     noiseCost:
       'Simple tools turn sluggish, maintenance slows to a crawl, and early adopters walk away burned out.',
   },
@@ -87,9 +87,9 @@ export const CORE_VALUES: readonly CoreValue[] = [
     icon: 'key',
     title: 'Software Without Strings',
     signal:
-      'Trust and support are earned, never extracted. We refuse dark patterns and subscription traps—and if we ever collect metrics, we state why up front and never use that data for anything else.',
+      'Trust and support are earned, never extracted. No dark patterns or subscription traps—and any metrics we collect are disclosed up front and never repurposed.',
     proof:
-      'Open-source cores, end-to-end encryption where privacy matters, fair one-time pricing where recurring rent isn’t justified, and plain-English data policies.',
+      'Open-source cores, end-to-end encryption for private data, fair one-time pricing where rent isn’t justified, and plain-English privacy terms.',
     noiseTitle: 'Predatory Pricing & Hidden Tracking',
     noise:
       'Surprise auto-renewals, hostile cancel flows, covert behavioral profiling, and selling user activity behind the scenes.',

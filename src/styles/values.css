@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(305px, 365px) minmax(0, 1fr);
   gap: clamp(1rem, 2.2cqi, 1.85rem);
   align-items: stretch;
-  min-block-size: 496px;
+  min-block-size: 438px;
 }
 
 @container stage (max-width: 960px) {
@@ -102,13 +102,13 @@
   align-items: center;
   gap: 0.95rem;
   margin-block-start: 0.15rem;
-  min-block-size: 84px;
+  min-block-size: 64px;
 }
 
 .val-wing-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.48rem, 1.1rem + 1.15cqi, 1.92rem);
+  font-size: clamp(1.44rem, 1.06rem + 1.1cqi, 1.86rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.06;
@@ -117,10 +117,10 @@
 
 .val-wing-title--noise {
   font-family: var(--font-sans);
-  font-size: clamp(1.28rem, 0.96rem + 0.95cqi, 1.62rem);
+  font-size: clamp(1.22rem, 0.92rem + 0.85cqi, 1.48rem);
   font-weight: 900;
   letter-spacing: -0.025em;
-  line-height: 1.08;
+  line-height: 1.1;
   color: var(--vermilion-deep);
 }
 
@@ -264,7 +264,7 @@
   border: 1px solid var(--line);
   border-inline-start: 3px solid var(--cobalt);
   background: rgba(16, 30, 71, 0.04);
-  min-block-size: 136px;
+  min-block-size: 112px;
   display: flex;
   flex-direction: column;
   justify-content: center;
