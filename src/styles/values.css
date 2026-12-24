@@ -7,11 +7,13 @@
   grid-template-columns: minmax(0, 1fr) minmax(305px, 365px) minmax(0, 1fr);
   gap: clamp(1rem, 2.2cqi, 1.85rem);
   align-items: stretch;
+  min-block-size: 496px;
 }
 
 @container stage (max-width: 960px) {
   .values-triptych {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-block-size: 0;
   }
   .liss-console {
     grid-column: 1 / -1;
@@ -100,6 +102,7 @@
   align-items: center;
   gap: 0.95rem;
   margin-block-start: 0.15rem;
+  min-block-size: 84px;
 }
 
 .val-wing-title {
@@ -114,7 +117,7 @@
 
 .val-wing-title--noise {
   font-family: var(--font-sans);
-  font-size: clamp(1.36rem, 1.02rem + 1.08cqi, 1.78rem);
+  font-size: clamp(1.28rem, 0.96rem + 0.95cqi, 1.62rem);
   font-weight: 900;
   letter-spacing: -0.025em;
   line-height: 1.08;
@@ -261,7 +264,7 @@
   border: 1px solid var(--line);
   border-inline-start: 3px solid var(--cobalt);
   background: rgba(16, 30, 71, 0.04);
-  min-block-size: 92px;
+  min-block-size: 136px;
   display: flex;
   flex-direction: column;
   justify-content: center;
