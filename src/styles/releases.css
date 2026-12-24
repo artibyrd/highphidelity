@@ -732,14 +732,52 @@
 }
 
 .rel-card-title {
-  margin: 0.18rem 0 0.25rem;
+  margin: 0.14rem 0 0.34rem;
   font-size: 1.05rem;
   font-weight: 900;
 }
 
-.rel-card-status {
+.info-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
+}
+
+.rel-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.rel-tag-pill {
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.14rem 0.44rem;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line);
+  background: rgba(18, 22, 42, 0.05);
   color: var(--muted);
-  font-size: 0.56rem;
+  white-space: nowrap;
+}
+
+:root[data-polarity='midnight'] .rel-tag-pill {
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5f0;
+}
+
+.rel-tag-pill--live {
+  border-color: rgba(24, 158, 76, 0.42);
+  background: rgba(24, 158, 76, 0.1);
+  color: #0e7a3a;
+}
+
+:root[data-polarity='midnight'] .rel-tag-pill--live {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
 }
 
 .rel-card-desc {

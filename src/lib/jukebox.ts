@@ -51,8 +51,8 @@ export function computeJukeboxSlots(count: number, activeIndex: number): Jukebox
 
 export function filterReleases(
   releases: readonly StudioRelease[],
-  category: string,
+  tag: string,
 ): StudioRelease[] {
-  if (category === 'all') return releases.slice();
-  return releases.filter((item) => item.cat === category);
+  if (tag === 'all') return releases.slice();
+  return releases.filter((item) => item.tags.some((t) => t === tag));
 }

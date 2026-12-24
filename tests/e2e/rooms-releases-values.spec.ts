@@ -22,14 +22,15 @@ test.describe('Room 01 Releases (2D-1) & Room 02 Core Values (3F)', () => {
     await page.locator('#juke-prev').click();
     await expect(page.locator('#juke-info .info-title')).toHaveText('highphidelity.com');
 
-    // Switch to All Releases grid and filter by category
+    // Switch to All Releases grid and filter by shared tag
     await page.locator('#rel-mode-all').click();
     await expect(page.locator('#rel-all-view')).toBeVisible();
     await expect(page.locator('#rel-all-grid .rel-catalog-card')).toHaveCount(6);
 
-    await page.locator('#rel-filters button', { hasText: 'Trust Engine' }).click();
-    await expect(page.locator('#rel-all-grid .rel-catalog-card')).toHaveCount(1);
-    await expect(page.locator('#rel-all-grid .rel-catalog-card')).toContainText('Credence');
+    await page.locator('#rel-filters button', { hasText: 'Python' }).click();
+    await expect(page.locator('#rel-all-grid .rel-catalog-card')).toHaveCount(2);
+    await expect(page.locator('#rel-all-grid')).toContainText('Credence');
+    await expect(page.locator('#rel-all-grid')).toContainText('Powercord');
 
     // Reset filter and click Spotlight on Powercord -> returns to Featured with Powercord centered
     await page.locator('#rel-filters button', { hasText: 'All (6)' }).click();
@@ -48,11 +49,12 @@ test.describe('Room 01 Releases (2D-1) & Room 02 Core Values (3F)', () => {
     await expect(page.locator('#liss-title')).toHaveText('High-Fidelity Truth');
     await expect(page.locator('#liss-index-label')).toHaveText('01 / 08');
     await expect(page.locator('#liss-scope-freq')).toHaveText('RATIO 1:1');
-    await expect(page.locator('#liss-status-val')).toHaveText('PHASE LOCKED');
+    await expect(page.locator('#liss-gate-badge')).toHaveText('FILTERED');
+    await expect(page.locator('#liss-noise-cost')).toContainText('lose trust');
 
     // Select orbital node 08 (8:5 Golden Ratio Phi)
     await page.locator('.orbital-node[data-value-index="7"]').click();
-    await expect(page.locator('#liss-title')).toHaveText('Solarpunk Optimism');
+    await expect(page.locator('#liss-title')).toHaveText('Serious Tools, Playful Heart');
     await expect(page.locator('#liss-scope-freq')).toHaveText('RATIO 8:5');
 
     // Step Next wraps cleanly back to 01
@@ -63,11 +65,11 @@ test.describe('Room 01 Releases (2D-1) & Room 02 Core Values (3F)', () => {
     await page.locator('#gate-noise').click();
     await expect(page.locator('#values-triptych')).toHaveClass(/is-noise/);
     await expect(page.locator('#liss-scope-freq')).toHaveText('NOISE FLOOR');
-    await expect(page.locator('#liss-status-val')).toHaveText('CLIPPING / NOISE');
+    await expect(page.locator('#liss-gate-badge')).toContainText('UNFILTERED');
 
     // Toggle back to Pure Signal
     await page.locator('#gate-signal').click();
     await expect(page.locator('#values-triptych')).not.toHaveClass(/is-noise/);
-    await expect(page.locator('#liss-status-val')).toHaveText('PHASE LOCKED');
+    await expect(page.locator('#liss-gate-badge')).toHaveText('FILTERED');
   });
 });

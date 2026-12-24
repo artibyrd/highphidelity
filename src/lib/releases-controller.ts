@@ -1,4 +1,4 @@
-import { RELEASES, RELEASE_CATEGORIES, type StudioRelease } from '../data/releases';
+import { RELEASES, RELEASE_FILTER_TAGS, type StudioRelease } from '../data/releases';
 import { computeJukeboxSlots, filterReleases, stepJukeboxIndex } from './jukebox';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -47,7 +47,7 @@ function buildProjectCoverNode(
         const catSpan = document.createElement('span');
         catSpan.textContent = `HP-${p.num}`;
         const subSpan = document.createElement('span');
-        subSpan.textContent = p.sleeveSub ?? p.cat;
+        subSpan.textContent = p.sleeveSub ?? p.tags.join(' · ');
         foot.append(catSpan, subSpan);
 
         overlay.append(title, foot);
@@ -64,7 +64,7 @@ function buildProjectCoverNode(
         const catSpan = document.createElement('span');
         catSpan.textContent = `CAT. HP-${p.num}`;
         const subSpan = document.createElement('span');
-        subSpan.textContent = p.sleeveSub ?? p.cat;
+        subSpan.textContent = p.sleeveSub ?? p.tags[0] ?? '';
         top.append(catSpan, subSpan);
 
         const title = document.createElement('div');
@@ -75,9 +75,9 @@ function buildProjectCoverNode(
         const foot = document.createElement('div');
         foot.className = 'sleeve-kr-foot mono';
         const fLeft = document.createElement('span');
-        fLeft.textContent = 'VERBATIM GROUNDING';
+        fLeft.textContent = 'VERIFIED PROOF';
         const fRight = document.createElement('span');
-        fRight.textContent = 'ED25519';
+        fRight.textContent = 'CREDENCE.RUN';
         foot.append(fLeft, fRight);
 
         overlay.append(band, foot);
@@ -96,7 +96,7 @@ function buildProjectCoverNode(
         rule.className = 'sleeve-vg-rule';
         const sub = document.createElement('div');
         sub.className = 'sleeve-vg-sub';
-        sub.textContent = words.slice(1).join(' ') || p.cat;
+        sub.textContent = words.slice(1).join(' ') || (p.tags[0] ?? '');
         top.append(title, rule, sub);
 
         const foot = document.createElement('div');
@@ -104,7 +104,7 @@ function buildProjectCoverNode(
         const fLeft = document.createElement('span');
         fLeft.textContent = `HP-${p.num}`;
         const fRight = document.createElement('span');
-        fRight.textContent = p.sleeveSub ?? p.cat;
+        fRight.textContent = p.sleeveSub ?? p.tags[0] ?? '';
         foot.append(fLeft, fRight);
 
         overlay.append(top, foot);
@@ -120,7 +120,7 @@ function buildProjectCoverNode(
         title.textContent = p.name;
         const sub = document.createElement('div');
         sub.className = 'sleeve-dm-sub mono';
-        sub.textContent = p.sleeveSub ?? p.cat;
+        sub.textContent = p.sleeveSub ?? p.tags[0] ?? '';
         top.append(title, sub);
 
         const foot = document.createElement('div');
@@ -128,7 +128,7 @@ function buildProjectCoverNode(
         const fLeft = document.createElement('span');
         fLeft.textContent = `HP-${p.num}`;
         const fRight = document.createElement('span');
-        fRight.textContent = 'SINGLE CONTAINER';
+        fRight.textContent = 'POWERCORD.ROCKS';
         foot.append(fLeft, fRight);
 
         overlay.append(top, foot);
@@ -144,7 +144,7 @@ function buildProjectCoverNode(
         title.textContent = p.name;
         const sub = document.createElement('div');
         sub.className = 'sleeve-ch-sub mono';
-        sub.textContent = p.sleeveSub ?? p.cat;
+        sub.textContent = p.sleeveSub ?? p.tags[0] ?? '';
         top.append(title, sub);
 
         const foot = document.createElement('div');
@@ -152,7 +152,7 @@ function buildProjectCoverNode(
         const fLeft = document.createElement('span');
         fLeft.textContent = `HP-${p.num}`;
         const fRight = document.createElement('span');
-        fRight.textContent = 'PAGES + D1';
+        fRight.textContent = 'WEB.BADGES.WORLD';
         foot.append(fLeft, fRight);
 
         overlay.append(top, foot);
@@ -168,7 +168,7 @@ function buildProjectCoverNode(
         title.textContent = 'High Phidelity';
         const sub = document.createElement('div');
         sub.className = 'sleeve-dr-sub mono';
-        sub.textContent = p.sleeveSub ?? p.status;
+        sub.textContent = p.sleeveSub ?? p.tags.join(' · ');
         top.append(title, sub);
 
         const foot = document.createElement('div');
@@ -187,7 +187,7 @@ function buildProjectCoverNode(
         const cat = document.createElement('span');
         cat.className = 'mono';
         cat.style.color = p.acc;
-        cat.textContent = `CAT. HP-${p.num} // ${p.cat}`;
+        cat.textContent = `CAT. HP-${p.num} // ${p.tags[0] ?? ''}`;
         const name = document.createElement('div');
         name.className = 'peek-cover-name';
         name.textContent = p.name;
@@ -317,7 +317,7 @@ function buildProjectCoverNode(
     'font-weight': 'bold',
     fill: p.acc,
   });
-  catTxt.textContent = `CAT. HP-${p.num} // ${p.cat.toUpperCase()}`;
+  catTxt.textContent = `CAT. HP-${p.num} // ${(p.tags[0] ?? '').toUpperCase()}`;
 
   const titleTxt = addSvg(svg, 'text', {
     x: '18',
@@ -444,10 +444,23 @@ export function initReleasesRoom(): void {
     infoDeck.replaceChildren();
 
     const left = document.createElement('div');
-    const kicker = document.createElement('div');
+    const metaRow = document.createElement('div');
+    metaRow.className = 'info-meta-row';
+
+    const kicker = document.createElement('span');
     kicker.className = 'mono';
     kicker.style.color = 'var(--cobalt)';
-    kicker.textContent = `RELEASE ${cur.num} OF 0${RELEASES.length} // ${cur.status}`;
+    kicker.textContent = `RELEASE ${cur.num} OF 0${RELEASES.length}`;
+
+    const tagList = document.createElement('div');
+    tagList.className = 'rel-tag-list';
+    for (const tag of cur.tags) {
+      const pill = document.createElement('span');
+      pill.className = `mono rel-tag-pill${tag === 'Live' ? ' rel-tag-pill--live' : ''}`;
+      pill.textContent = tag;
+      tagList.appendChild(pill);
+    }
+    metaRow.append(kicker, tagList);
 
     const h2 = document.createElement('h2');
     h2.className = 'info-title';
@@ -456,7 +469,7 @@ export function initReleasesRoom(): void {
     const desc = document.createElement('p');
     desc.className = 'info-desc';
     desc.textContent = cur.desc;
-    left.append(kicker, h2, desc);
+    left.append(metaRow, h2, desc);
 
     const row = document.createElement('div');
     row.className = 'btn-row';
@@ -499,17 +512,22 @@ export function initReleasesRoom(): void {
       const meta = document.createElement('div');
       const kicker = document.createElement('span');
       kicker.className = 'mono rel-card-kicker';
-      kicker.textContent = `HP-${p.num} · ${p.cat}`;
+      kicker.textContent = `CAT. HP-${p.num}`;
 
       const title = document.createElement('h3');
       title.className = 'rel-card-title';
       title.textContent = p.name;
 
-      const status = document.createElement('div');
-      status.className = 'mono rel-card-status';
-      status.textContent = p.status;
+      const tagsEl = document.createElement('div');
+      tagsEl.className = 'rel-tag-list rel-tag-list--card';
+      for (const tag of p.tags) {
+        const pill = document.createElement('span');
+        pill.className = `mono rel-tag-pill${tag === 'Live' ? ' rel-tag-pill--live' : ''}`;
+        pill.textContent = tag;
+        tagsEl.appendChild(pill);
+      }
 
-      meta.append(kicker, title, status);
+      meta.append(kicker, title, tagsEl);
       top.append(thumb, meta);
 
       const desc = document.createElement('p');
@@ -565,16 +583,16 @@ export function initReleasesRoom(): void {
   }
 
   const relFilterBtns: HTMLButtonElement[] = [];
-  for (const cat of RELEASE_CATEGORIES) {
+  for (const tag of RELEASE_FILTER_TAGS) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'rel-filter-btn';
-    btn.textContent = cat === 'all' ? `All (${RELEASES.length})` : cat;
-    btn.setAttribute('aria-pressed', String(cat === 'all'));
+    btn.textContent = tag === 'all' ? `All (${RELEASES.length})` : tag;
+    btn.setAttribute('aria-pressed', String(tag === 'all'));
     btn.addEventListener('click', () => {
-      relFilter = cat;
+      relFilter = tag;
       relFilterBtns.forEach((el, i) => {
-        el.setAttribute('aria-pressed', String(RELEASE_CATEGORIES[i] === relFilter));
+        el.setAttribute('aria-pressed', String(RELEASE_FILTER_TAGS[i] === relFilter));
       });
       renderAllReleasesGrid();
     });

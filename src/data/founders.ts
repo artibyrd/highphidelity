@@ -91,7 +91,7 @@ export const PATCH_SOURCES: readonly PatchSource[] = [
     ring: 'human',
     label: 'Ideas & Ethics',
     badge: 'ARTHUR (HUMAN)',
-    info: 'Chooses meaningful projects to build and guarantees honest, user-first pricing with zero trackers.',
+    info: 'Chooses meaningful projects to build and guarantees honest, user-first pricing with transparent, respectful data practices.',
   },
   {
     id: 'h-craft',

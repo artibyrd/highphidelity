@@ -10,25 +10,14 @@ export function createPressingDeck(
   search: string = '',
 ): PressingDeck {
   const deck = Array.from({ length: count }, (_, idx) => idx);
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    const tmp = deck[i];
-    deck[i] = deck[j];
-    deck[j] = tmp;
-  }
-
-  let position = 0;
+  let position = count > 0 ? Math.floor(rng() * count) % count : 0;
 
   try {
     const raw = new URLSearchParams(search).get('pressing');
     if (raw !== null) {
       const parsed = Number(raw);
       if (Number.isInteger(parsed) && parsed >= 1 && parsed <= count) {
-        const targetIdx = parsed - 1;
-        const foundPos = deck.indexOf(targetIdx);
-        if (foundPos !== -1) {
-          position = foundPos;
-        }
+        position = parsed - 1;
       }
     }
   } catch {

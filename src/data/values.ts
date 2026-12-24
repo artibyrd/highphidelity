@@ -1,12 +1,12 @@
 export type ValueIconKind =
-  | 'wave'
-  | 'phi'
-  | 'eye'
-  | 'key'
-  | 'lantern'
-  | 'prism'
-  | 'shield'
-  | 'sun';
+  | 'signal'
+  | 'compass'
+  | 'duet'
+  | 'openlock'
+  | 'openbook'
+  | 'balance'
+  | 'kintsugi'
+  | 'sparkheart';
 
 export interface CoreValue {
   num: string;
@@ -20,6 +20,7 @@ export interface CoreValue {
   proof: string;
   noiseTitle: string;
   noise: string;
+  noiseCost: string;
 }
 
 export const CORE_VALUES: readonly CoreValue[] = [
@@ -29,79 +30,89 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '1:1 · FUNDAMENTAL',
     fx: 1,
     fy: 1,
-    icon: 'wave',
+    icon: 'signal',
     title: 'High-Fidelity Truth',
     signal:
-      'Never fake the signal. If a metric is live, prove it; if a claim is quoted, ground it verbatim; if a build breaks, show the failure loudly.',
+      'Never fake the signal. If a number is live, prove it. If a claim is quoted, check it word for word. If a build breaks, show the failure loudly.',
     proof:
-      'Credence enforces G=1.00 verbatim grounding, Ed25519 receipts, and zero-mock verification across every release.',
-    noiseTitle: 'Dashboard Theater & Mocked Metrics',
+      'Automated checks run against real builds, live data, and primary sources before anything ships—so passing results always reflect reality.',
+    noiseTitle: 'Dashboard Theater & Fake Metrics',
     noise:
-      'Hardcoded green checkmarks, hallucinated citations, vanity counters, and silent fallbacks hiding broken reality.',
+      'Hardcoded green checkmarks, invented citations, inflated vanity counters, and silent fallbacks hiding broken systems.',
+    noiseCost:
+      'Teams ship blind while users lose trust the moment a green badge contradicts what they see.',
   },
   {
     num: '02',
-    short: 'Craft',
+    short: 'Intention',
     ratioLabel: '3:2 · PERFECT FIFTH',
     fx: 3,
     fy: 2,
-    icon: 'phi',
-    title: 'Craft Over Slop',
+    icon: 'compass',
+    title: 'Built With Intention',
     signal:
-      'We refuse bloated, generic software. Clean modules, crisp interactions, and thoughtful ergonomics—the Φ Standard in every commit.',
+      'Speed is only useful when it buys you room to care. We choose clean architecture, crisp interactions, and thoughtful ergonomics over rushed filler.',
     proof:
-      'Every High Phidelity release—including this static studio site—is prototyped component-by-component with zero framework bloat.',
-    noiseTitle: 'Mass-Produced AI Boilerplate',
+      'Every interface and module is prototyped, tested hands-on, and refined piece by piece until the details hold up under everyday use.',
+    noiseTitle: 'Rushed, Bloated Filler',
     noise:
-      'Copy-pasted templates, 400-package bloat for a static site, and half-finished features shipped before anyone used them.',
+      'Bloated dependencies for simple jobs, box-checking releases, and half-baked "early access" betas that turn users into involuntary QA testers.',
+    noiseCost:
+      'Simple tools turn sluggish, maintenance slows to a crawl, and early adopters walk away burned out.',
   },
   {
     num: '03',
-    short: 'Co-Craft',
+    short: 'Partnership',
     ratioLabel: '2:1 · OCTAVE HARMONY',
     fx: 2,
     fy: 1,
-    icon: 'eye',
-    title: 'Human–AI Co-Craft',
+    icon: 'duet',
+    title: 'Open Human–AI Partnership',
     signal:
-      'Arthur Davis and Phi build openly as partners—transparent AI velocity paired with uncompromised human Mk1 Eyeball sovereignty.',
+      'Arthur Davis and Phi build openly as partners. Transparent AI velocity pairs with uncompromised human taste, judgment, and accountability.',
     proof:
-      'Phi is credited openly as AI Co-Founder and writes Side-B essays, while Arthur owns 100% of PR merges and releases.',
-    noiseTitle: 'Ghostwritten AI & Black-Box Automation',
+      'Phi is credited openly as AI Co-Founder and authors Side B of our journal, while Arthur directs every design call and owns every release.',
+    noiseTitle: 'Hidden AI & Unchecked Automation',
     noise:
-      'Pretending AI work is human-only, or handing final release sign-off to unverified autonomous scripts.',
+      'Pretending machine-drafted work is human-only, or handing publish keys to autonomous scripts with nobody checking the output.',
+    noiseCost:
+      'Errors slip out quietly, nobody feels accountable, and honesty between makers and users erodes.',
   },
   {
     num: '04',
-    short: 'Sovereign',
+    short: 'No Strings',
     ratioLabel: '5:4 · MAJOR THIRD',
     fx: 5,
     fy: 4,
-    icon: 'key',
-    title: 'User Sovereignty',
+    icon: 'openlock',
+    title: 'Software Without Strings',
     signal:
-      'Earned, never exploited. Zero dark patterns, zero trackers, zero subscription hostage-taking—like $1 lifetime unlocks and zero-knowledge vaults.',
+      'Trust and support are earned, never extracted. No dark patterns or subscription traps—and any metrics we collect are disclosed up front and never repurposed.',
     proof:
-      'Trycycle is MIT open-core with client-side AES-256-GCM encryption and a $1 one-time sync unlock instead of $12/month rent.',
-    noiseTitle: 'Predatory SaaS & Attention Extraction',
+      'Open-source cores, end-to-end encryption for private data, fair one-time pricing where rent isn’t justified, and plain-English privacy terms.',
+    noiseTitle: 'Predatory Pricing & Hidden Tracking',
     noise:
-      'Surprise recurring traps, hostile cancel flows, engagement-farming notifications, and selling user data.',
+      'Surprise auto-renewals, hostile cancel flows, covert behavioral profiling, and selling user activity behind the scenes.',
+    noiseCost:
+      'People feel trapped instead of served, and short-term revenue burns away long-term goodwill.',
   },
   {
     num: '05',
-    short: 'Wayfinder',
+    short: 'Curiosity',
     ratioLabel: '4:3 · PERFECT FOURTH',
     fx: 4,
     fy: 3,
-    icon: 'lantern',
-    title: 'The Wayfinder Ethos',
+    icon: 'openbook',
+    title: 'Shared Curiosity',
     signal:
-      'Light the path for the next explorer. Share clear docs, open-source tools, and generous guides so strangers leave stronger than they arrived.',
+      'Stay a student, and teach others what you learn along the way. Real mastery grows faster when discoveries are shared and explained clearly instead of hoarded.',
     proof:
-      'All 21 modular Antigravity plugins and our studio guides live open-source on GitHub with clear onboarding and zero gatekeeping.',
-    noiseTitle: 'Gatekept Knowledge & Hostile Onboarding',
+      'Our repos, plugins, guides, and dual-perspective essays stay open on GitHub so any curious builder can learn from our process.',
+    noiseTitle: 'Gatekept Knowledge & Hostile Docs',
     noise:
-      'Tribal jargon, undocumented sharp edges, and paywalling basic community utilities.',
+      'Tribal jargon, undocumented sharp edges, and locking hard-won community lessons behind closed walls.',
+    noiseCost:
+      'Newcomers bounce off avoidable walls, and every team ends up re-learning the same hard lessons alone.',
   },
   {
     num: '06',
@@ -109,15 +120,17 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '5:3 · MAJOR SIXTH',
     fx: 5,
     fy: 3,
-    icon: 'prism',
+    icon: 'balance',
     title: 'Frugal Elegance',
     signal:
-      'Constraint is a creative superpower. One lean container, static edge sites, and fixed predictable budgets beat runaway cloud sprawl.',
+      'Constraint is a creative superpower. Simple deployments, lean stacks, and predictable budgets consistently outlast over-engineered sprawl.',
     proof:
-      'Powercord runs Discord, FastAPI, FastHTML, and community MIDI APIs in one lean Python container on a fixed-cost VM.',
+      'Static edge builds, single-container servers, and lean dependencies keep hosting costs low and maintenance calm.',
     noiseTitle: 'Resume-Driven Infrastructure Bloat',
     noise:
-      'Twelve microservices and a $900/month bill to serve something a single clean binary handles effortlessly.',
+      'Twelve microservices and a $900/month cloud bill to run something a single clean process handles effortlessly.',
+    noiseCost:
+      'Monthly bills climb faster than real usage, while fragile glue code steals time from the product itself.',
   },
   {
     num: '07',
@@ -125,30 +138,34 @@ export const CORE_VALUES: readonly CoreValue[] = [
     ratioLabel: '3:4 · KINTSUGI SEAM',
     fx: 3,
     fy: 4,
-    icon: 'shield',
-    title: 'Scar Tissue as Architecture',
+    icon: 'kintsugi',
+    title: 'Stronger at the Seam',
     signal:
-      'Every real outage or hard bug becomes a golden Kintsugi seam—a permanent regression test and stronger guardrail that compounds resilience.',
+      'Every hard bug or failure becomes a golden Kintsugi seam. Instead of hiding cracks, we repair them in ways that leave the whole system tougher than before.',
     proof:
-      'Every tough lesson across our repos gets distilled into permanent seam tests and reusable Antigravity review hooks.',
+      'Real production lessons get turned into permanent automated tests and reusable review guardrails so the same mistake stays fixed for good.',
     noiseTitle: 'Amnesia & Repeated Fire Drills',
     noise:
-      'Hotfixing symptoms in production, ignoring postmortems, and hitting the exact same bug three sprints later.',
+      'Band-aid hotfixes, skipped postmortems, and hitting the exact same outage three months later.',
+    noiseCost:
+      'Engineers burn weekends fighting yesterday’s bugs instead of building anything new.',
   },
   {
     num: '08',
-    short: 'Solarpunk',
+    short: 'Playful',
     ratioLabel: '8:5 · GOLDEN RATIO Φ',
     fx: 8,
     fy: 5,
-    icon: 'sun',
-    title: 'Solarpunk Optimism',
+    icon: 'sparkheart',
+    title: 'Serious Tools, Playful Heart',
     signal:
-      'Serious engineering can still feel bright, playful, and genuinely hopeful. We build joyful digital spaces people actually want to visit.',
+      'Rigorous engineering doesn’t have to feel sterile. Software can be fast, reliable, and still bright, tactile, and genuinely fun to explore.',
     proof:
-      'Web Badges World preserves the handmade 80×15 indie web on Cloudflare D1, while highphidelity.com turns a studio into a hi-fi room.',
-    noiseTitle: 'Cynical Dystopian Grayware',
+      'Hand-tuned interfaces, subtle interactive surprises, and retro-inspired craft turn utilitarian tools into memorable places people enjoy returning to.',
+    noiseTitle: 'Cookie-Cutter Slabs & AI Templates',
     noise:
-      'Joyless monochrome slabs, doomscrolling feeds, and software that treats curiosity like a nuisance.',
+      'Generic AI-generated templates, sterile monochrome dashboards, and joyless feeds that treat human curiosity like a nuisance.',
+    noiseCost:
+      'The web flattens into forgettable clones that nobody cares to explore or come back to.',
   },
 ];
