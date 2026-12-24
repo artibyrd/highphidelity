@@ -172,17 +172,12 @@ export function initValuesRoom(): ValuesRoomHandle | null {
     const noiseBodyEl = document.getElementById('liss-noise-body');
     if (noiseBodyEl) noiseBodyEl.textContent = v.noise;
 
-    const ratioEl = document.getElementById('liss-ratio-label');
-    if (ratioEl) ratioEl.textContent = v.ratioLabel;
+    const noiseCostEl = document.getElementById('liss-noise-cost');
+    if (noiseCostEl) noiseCostEl.textContent = v.noiseCost;
 
     const gateBadgeEl = document.getElementById('liss-gate-badge');
     if (gateBadgeEl) {
       gateBadgeEl.textContent = lissNoise ? '⚡ UNFILTERED' : 'FILTERED';
-    }
-
-    const statusEl = document.getElementById('liss-status-val');
-    if (statusEl) {
-      statusEl.textContent = lissNoise ? 'CLIPPING / NOISE' : 'PHASE LOCKED';
     }
   }
 

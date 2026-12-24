@@ -64,7 +64,7 @@
 }
 .album-jacket[data-genre='classical'] .jacket-art-scrim {
   background:
-    linear-gradient(180deg, rgba(6, 10, 24, 0.34) 0%, rgba(6, 10, 24, 0.12) 42%, rgba(6, 10, 24, 0.68) 100%);
+    linear-gradient(180deg, rgba(6, 10, 24, 0.56) 0%, rgba(6, 10, 24, 0.16) 36%, rgba(6, 10, 24, 0.72) 100%);
 }
 .album-jacket[data-genre='funk'] .jacket-art-scrim {
   background:
@@ -106,7 +106,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding-block: 0.65rem;
+  padding-block: 0.45rem;
   inline-size: 100%;
   text-align: left;
 }
@@ -116,17 +116,20 @@
 }
 
 .jacket-kicker {
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.82);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
 }
 
 .jacket-intro {
-  margin: 0.55rem 0 0;
-  font-size: 0.89rem;
-  line-height: 1.48;
-  color: #dbe6fc;
-  max-inline-size: 31ch;
-  text-shadow: 0 1px 10px rgba(4, 8, 22, 0.8);
+  margin: 0.6rem 0 0;
+  font-size: 0.91rem;
+  line-height: 1.5;
+  color: #e2ecff;
+  max-inline-size: 38ch;
+  text-wrap: pretty;
+  text-shadow: 0 1px 10px rgba(4, 8, 22, 0.84);
 }
 
 .genre-pill {
@@ -173,7 +176,7 @@
 }
 .album-jacket[data-genre='synth'] .jacket-intro {
   margin-inline: auto;
-  max-inline-size: 29ch;
+  max-inline-size: 35ch;
 }
 .album-jacket[data-genre='synth'] .jacket-title {
   font-family: var(--font-mono);
@@ -245,7 +248,7 @@
 .album-jacket[data-genre='punk'] .jacket-intro {
   margin-inline-start: auto;
   text-align: right;
-  max-inline-size: 27ch;
+  max-inline-size: 34ch;
 }
 
 /* 5. 70S FUNK & SOUL GROOVE — UPPER-RIGHT Aligned Display */
@@ -282,12 +285,12 @@
   justify-content: flex-end;
   align-items: flex-end;
   text-align: right;
-  padding-inline-start: 2.2rem;
-  padding-block-end: 0.7rem;
+  padding-inline-start: 1.75rem;
+  padding-block-end: 0.55rem;
 }
 .album-jacket[data-genre='lofi'] .jacket-intro {
   margin-inline-start: auto;
-  max-inline-size: 27ch;
+  max-inline-size: 34ch;
 }
 .album-jacket[data-genre='lofi'] .jacket-title {
   font-family: var(--font-sans);
@@ -310,7 +313,11 @@
 .album-jacket[data-genre='krautrock'] .jacket-hero-slot {
   justify-content: center;
   align-items: flex-start;
-  padding-inline-start: clamp(3.2rem, 11vw, 5.2rem);
+  padding-inline-start: clamp(3.4rem, 10.2vw, 4.95rem);
+}
+.album-jacket[data-genre='krautrock'] .jacket-kicker {
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
 }
 .album-jacket[data-genre='krautrock'] .jacket-title {
   font-family: var(--font-sans);
@@ -326,7 +333,7 @@
   color: var(--vermilion);
 }
 .album-jacket[data-genre='krautrock'] .jacket-intro {
-  max-inline-size: 25ch;
+  max-inline-size: 32ch;
 }
 
 /* 8. INDUSTRIAL FORGE EDITION — Centered-Bottom Hollow Gold-Stroke Type */
@@ -337,11 +344,11 @@
   justify-content: flex-end;
   align-items: center;
   text-align: center;
-  padding-block-end: 0.65rem;
+  padding-block-end: 0.55rem;
 }
 .album-jacket[data-genre='industrial'] .jacket-intro {
   margin-inline: auto;
-  max-inline-size: 30ch;
+  max-inline-size: 36ch;
 }
 .album-jacket[data-genre='industrial'] .jacket-title {
   font-family: var(--font-sans);

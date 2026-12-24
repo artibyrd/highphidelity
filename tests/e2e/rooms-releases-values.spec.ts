@@ -49,7 +49,8 @@ test.describe('Room 01 Releases (2D-1) & Room 02 Core Values (3F)', () => {
     await expect(page.locator('#liss-title')).toHaveText('High-Fidelity Truth');
     await expect(page.locator('#liss-index-label')).toHaveText('01 / 08');
     await expect(page.locator('#liss-scope-freq')).toHaveText('RATIO 1:1');
-    await expect(page.locator('#liss-status-val')).toHaveText('PHASE LOCKED');
+    await expect(page.locator('#liss-gate-badge')).toHaveText('FILTERED');
+    await expect(page.locator('#liss-noise-cost')).toContainText('lose trust');
 
     // Select orbital node 08 (8:5 Golden Ratio Phi)
     await page.locator('.orbital-node[data-value-index="7"]').click();
@@ -64,11 +65,11 @@ test.describe('Room 01 Releases (2D-1) & Room 02 Core Values (3F)', () => {
     await page.locator('#gate-noise').click();
     await expect(page.locator('#values-triptych')).toHaveClass(/is-noise/);
     await expect(page.locator('#liss-scope-freq')).toHaveText('NOISE FLOOR');
-    await expect(page.locator('#liss-status-val')).toHaveText('CLIPPING / NOISE');
+    await expect(page.locator('#liss-gate-badge')).toContainText('UNFILTERED');
 
     // Toggle back to Pure Signal
     await page.locator('#gate-signal').click();
     await expect(page.locator('#values-triptych')).not.toHaveClass(/is-noise/);
-    await expect(page.locator('#liss-status-val')).toHaveText('PHASE LOCKED');
+    await expect(page.locator('#liss-gate-badge')).toHaveText('FILTERED');
   });
 });

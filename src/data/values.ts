@@ -20,6 +20,7 @@ export interface CoreValue {
   proof: string;
   noiseTitle: string;
   noise: string;
+  noiseCost: string;
 }
 
 export const CORE_VALUES: readonly CoreValue[] = [
@@ -38,6 +39,8 @@ export const CORE_VALUES: readonly CoreValue[] = [
     noiseTitle: 'Dashboard Theater & Fake Metrics',
     noise:
       'Hardcoded green checkmarks, invented citations, inflated vanity counters, and silent fallbacks hiding broken systems.',
+    noiseCost:
+      'Teams ship blind while users lose trust the moment a green badge contradicts what they see.',
   },
   {
     num: '02',
@@ -54,6 +57,8 @@ export const CORE_VALUES: readonly CoreValue[] = [
     noiseTitle: 'Rushed, Bloated Filler',
     noise:
       'Bloated dependency trees for simple jobs, software shipped just to check a box, and half-baked "early access" betas that turn users into involuntary QA testers.',
+    noiseCost:
+      'Simple tools turn sluggish, maintenance slows to a crawl, and early adopters walk away burned out.',
   },
   {
     num: '03',
@@ -70,6 +75,8 @@ export const CORE_VALUES: readonly CoreValue[] = [
     noiseTitle: 'Hidden AI & Unchecked Automation',
     noise:
       'Pretending machine-drafted work is human-only, or handing publish keys to autonomous scripts with nobody checking the output.',
+    noiseCost:
+      'Errors slip out quietly, nobody feels accountable, and honesty between makers and users erodes.',
   },
   {
     num: '04',
@@ -86,6 +93,8 @@ export const CORE_VALUES: readonly CoreValue[] = [
     noiseTitle: 'Predatory Pricing & Hidden Tracking',
     noise:
       'Surprise auto-renewals, hostile cancel flows, covert behavioral profiling, and selling user activity behind the scenes.',
+    noiseCost:
+      'People feel trapped instead of served, and short-term revenue burns away long-term goodwill.',
   },
   {
     num: '05',
@@ -102,6 +111,8 @@ export const CORE_VALUES: readonly CoreValue[] = [
     noiseTitle: 'Gatekept Knowledge & Hostile Docs',
     noise:
       'Tribal jargon, undocumented sharp edges, and locking hard-won community lessons behind closed walls.',
+    noiseCost:
+      'Newcomers bounce off avoidable walls, and every team ends up re-learning the same hard lessons alone.',
   },
   {
     num: '06',
@@ -118,6 +129,8 @@ export const CORE_VALUES: readonly CoreValue[] = [
     noiseTitle: 'Resume-Driven Infrastructure Bloat',
     noise:
       'Twelve microservices and a $900/month cloud bill to run something a single clean process handles effortlessly.',
+    noiseCost:
+      'Monthly bills climb faster than real usage, while fragile glue code steals time from the product itself.',
   },
   {
     num: '07',
@@ -134,6 +147,8 @@ export const CORE_VALUES: readonly CoreValue[] = [
     noiseTitle: 'Amnesia & Repeated Fire Drills',
     noise:
       'Band-aid hotfixes, skipped postmortems, and hitting the exact same outage three months later.',
+    noiseCost:
+      'Engineers burn weekends fighting yesterday’s bugs instead of building anything new.',
   },
   {
     num: '08',
@@ -150,5 +165,7 @@ export const CORE_VALUES: readonly CoreValue[] = [
     noiseTitle: 'Cookie-Cutter Slabs & AI Templates',
     noise:
       'Generic AI-generated templates, sterile monochrome dashboards, and joyless feeds that treat human curiosity like a nuisance.',
+    noiseCost:
+      'The web flattens into forgettable clones that nobody cares to explore or come back to.',
   },
 ];

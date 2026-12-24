@@ -49,8 +49,8 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'classical',
     genreLabel: 'CHAMBER / ECM PRESSING',
     labelColor: '#b5192b',
-    lines: ['Human Taste.', 'AI'],
-    accent: 'Momentum.',
+    lines: ['Human Taste.'],
+    accent: 'AI Momentum.',
     intro:
       'An independent software studio built openly by Arthur Davis and Phi—combining human taste with AI momentum to make useful, honest software.',
   },
