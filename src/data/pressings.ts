@@ -49,8 +49,8 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'classical',
     genreLabel: 'CHAMBER / ECM PRESSING',
     labelColor: '#b5192b',
-    lines: ['100% Real', 'People.'],
-    accent: '(Okay, 50%.)',
+    lines: ['Human Taste.', 'AI'],
+    accent: 'Momentum.',
     intro:
       'An independent software studio built openly by Arthur Davis and Phi—combining human taste with AI momentum to make useful, honest software.',
   },
@@ -71,8 +71,8 @@ export const COVER_PRESSINGS: readonly CoverPressing[] = [
     genre: 'funk',
     genreLabel: '70S FUNK & SOUL GROOVE',
     labelColor: '#ea580c',
-    lines: ['Stay Curious.', 'Share'],
-    accent: 'the Notes.',
+    lines: ['Curious Minds.', 'Open'],
+    accent: 'Doors.',
     intro:
       'A studio built in the open—shipping practical tools, sharing what we learn along the way, and writing candidly from both sides of the desk.',
   },
