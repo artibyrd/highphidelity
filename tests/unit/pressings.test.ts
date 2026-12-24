@@ -27,23 +27,25 @@ describe('8-pressing deck seam', () => {
     ]);
   });
 
-  it('traverses all 8 pressings without repeating inside a full cycle using injected RNG', () => {
+  it('starts from injected RNG and advances sequentially through all 8 pressings before wrapping', () => {
     const deck = createPressingDeck(COVER_PRESSINGS.length, makeSeededRng(42));
-    const seen: number[] = [deck.currentIndex()];
+    const start = deck.currentIndex();
+    const seen: number[] = [start];
     for (let i = 1; i < COVER_PRESSINGS.length; i++) {
-      seen.push(deck.nextIndex());
+      const next = deck.nextIndex();
+      expect(next).toBe((start + i) % COVER_PRESSINGS.length);
+      seen.push(next);
     }
     expect(new Set(seen).size).toBe(8);
     // Wraps cleanly back to start of deck on the 9th draw
     expect(deck.nextIndex()).toBe(seen[0]);
   });
 
-  it('honors valid ?pressing=1..8 deep links and ignores out-of-range values', () => {
+  it('honors valid ?pressing=1..8 deep links sequentially and ignores out-of-range values', () => {
     const deck = createPressingDeck(COVER_PRESSINGS.length, makeSeededRng(7), '?pressing=5');
     expect(deck.currentIndex()).toBe(4);
     const nextSeven = Array.from({ length: 7 }, () => deck.nextIndex());
-    expect(nextSeven).not.toContain(4);
-    expect(new Set([4, ...nextSeven]).size).toBe(8);
+    expect(nextSeven).toEqual([5, 6, 7, 0, 1, 2, 3]);
 
     const invalidDeck = createPressingDeck(COVER_PRESSINGS.length, makeSeededRng(7), '?pressing=99');
     expect(invalidDeck.currentIndex()).toBeGreaterThanOrEqual(0);
